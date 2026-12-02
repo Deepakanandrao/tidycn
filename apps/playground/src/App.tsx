@@ -2,7 +2,6 @@ import { CheckIcon, CopyIcon, MoonIcon, SearchIcon, SunIcon } from "lucide-react
 import { useMemo, useState } from "react";
 import classesJson from "../../../classes.json";
 import mappingJson from "../../../mapping.json";
-import { Badge } from "../../../registry/ui/badge";
 import { Button } from "../../../registry/ui/button";
 import { Input } from "../../../registry/ui/input";
 import {
@@ -181,7 +180,7 @@ export function App() {
           <div className="p-4 border-b space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-base font-semibold tracking-tight">TidyCN</h1>
+                <h1 className="text-sm font-bold tracking-tight">TidyCN</h1>
                 <p className="text-xs text-muted-foreground">
                   {ALL_NAMES.length} Base UI · {ALL_CLASS_DOCS.length} classes
                 </p>
@@ -236,9 +235,9 @@ export function App() {
           <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-4">
             {groupedSidebar.map((group) => (
               <div key={group.id} className="space-y-1">
-                <div className="flex items-center justify-between px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <div className="flex items-center justify-between px-2.5 text-xs font-bold text-muted-foreground">
                   <span>{group.id}</span>
-                  <span className="font-mono text-[10px] opacity-75">
+                  <span className="font-mono font-normal opacity-75">
                     {group.matched.length}
                   </span>
                 </div>
@@ -282,7 +281,7 @@ export function App() {
               <header className="space-y-4 border-b pb-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-2xl font-semibold">
+                    <h2 className="text-xl font-bold">
                       Side-by-Side Live Gallery ({filteredDemos.length})
                     </h2>
                     <p className="text-sm text-muted-foreground">
@@ -325,11 +324,12 @@ export function App() {
                 {filteredDemos.map((demo) => (
                   <section key={demo.name} className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-base font-semibold">{demo.title}</h3>
-                        <Badge variant="secondary">{demo.category}</Badge>
-                        <span className="text-xs font-mono text-muted-foreground">
-                          {(CLASS_DOCS_BY_COMPONENT[demo.name]?.length ?? 0)} classes
+                      <div className="flex items-baseline gap-2.5">
+                        <h3 className="text-sm font-bold">{demo.title}</h3>
+                        <span className="text-xs text-muted-foreground">
+                          <strong className="font-semibold text-foreground">{demo.category}</strong>
+                          {" · "}
+                          {CLASS_DOCS_BY_COMPONENT[demo.name]?.length ?? 0} classes
                         </span>
                       </div>
                       <Button
@@ -364,11 +364,15 @@ export function App() {
             <div className="space-y-6 max-w-7xl">
               <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-4">
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-2xl font-semibold">{selectedMeta.title}</h2>
-                    <Badge variant="outline">{selectedName}</Badge>
-                    <Badge variant="secondary">{selectedCategory}</Badge>
-                    <Badge variant="secondary">{selectedClassDocs.length} classes</Badge>
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <h2 className="text-xl font-bold">{selectedMeta.title}</h2>
+                    <span className="text-xs text-muted-foreground">
+                      <strong className="font-mono font-bold text-foreground">{selectedName}</strong>
+                      {" · "}
+                      <strong className="font-semibold text-foreground">{selectedCategory}</strong>
+                      {" · "}
+                      {selectedClassDocs.length} classes
+                    </span>
                   </div>
                   <p className="text-sm text-muted-foreground">{selectedMeta.description}</p>
                 </div>
@@ -478,13 +482,15 @@ export function App() {
               <header className="space-y-3 border-b pb-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-2xl font-semibold">
+                    <h2 className="text-xl font-bold">
                       TidyCN Class Reference ({filteredAllClasses.length} / {ALL_CLASS_DOCS.length})
                     </h2>
                     <p className="text-sm text-muted-foreground">
                       Complete human- and AI-readable dictionary of all {ALL_CLASS_DOCS.length}{" "}
-                      <code>.tcn-*</code> classes and {TOTAL_ALIASES} Bootstrap/shadcn aliases. Also
-                      auto-generated to <code>CLASSES.md</code> and <code>classes.json</code>.
+                      <code className="font-bold text-foreground">.tcn-*</code> classes and{" "}
+                      {TOTAL_ALIASES} Bootstrap/shadcn aliases. Also auto-generated to{" "}
+                      <code className="font-bold text-foreground">CLASSES.md</code> and{" "}
+                      <code className="font-bold text-foreground">classes.json</code>.
                     </p>
                   </div>
                 </div>

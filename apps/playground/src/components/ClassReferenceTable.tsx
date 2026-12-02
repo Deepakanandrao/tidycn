@@ -24,13 +24,6 @@ export interface ClassDocEntry {
   utilityCount: number;
 }
 
-const KIND_STYLES: Record<ClassKind, string> = {
-  base: "bg-indigo-500/15 text-indigo-700 border-indigo-500/30 dark:text-indigo-300",
-  variant: "bg-amber-500/15 text-amber-800 border-amber-500/30 dark:text-amber-300",
-  slot: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30 dark:text-emerald-300",
-  modifier: "bg-purple-500/15 text-purple-700 border-purple-500/30 dark:text-purple-300",
-};
-
 interface ClassReferenceTableProps {
   entries: ClassDocEntry[];
   showComponentColumn?: boolean;
@@ -57,24 +50,24 @@ export function ClassReferenceTable({
 
   if (entries.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+      <div className="rounded-lg border border-dashed p-5 text-sm text-muted-foreground">
         No mapped classes match the current filter.
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border bg-card overflow-hidden">
+    <div className="rounded-lg border bg-card overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/40 hover:bg-muted/40">
-            {showComponentColumn && <TableHead className="w-36">Component</TableHead>}
-            <TableHead className="min-w-[190px]">Class</TableHead>
-            <TableHead className="min-w-[170px]">Aliases</TableHead>
-            <TableHead className="w-24">Type</TableHead>
-            <TableHead className="min-w-[180px]">Upstream Target</TableHead>
-            <TableHead className="min-w-[260px]">What It Represents</TableHead>
-            <TableHead className="min-w-[150px]">Tailwind Rules</TableHead>
+            {showComponentColumn && <TableHead className="w-36 text-xs font-semibold">Component</TableHead>}
+            <TableHead className="min-w-[190px] text-xs font-semibold">Class</TableHead>
+            <TableHead className="min-w-[170px] text-xs font-semibold">Aliases</TableHead>
+            <TableHead className="w-24 text-xs font-semibold">Type</TableHead>
+            <TableHead className="min-w-[180px] text-xs font-semibold">Upstream Target</TableHead>
+            <TableHead className="min-w-[260px] text-xs font-semibold">What It Represents</TableHead>
+            <TableHead className="min-w-[150px] text-xs font-semibold">Tailwind Rules</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -92,7 +85,7 @@ export function ClassReferenceTable({
                 }}
                 className={`${onSelectClass ? "cursor-pointer" : ""} ${
                   isSelected
-                    ? "bg-sky-500/10 hover:bg-sky-500/15"
+                    ? "bg-muted/70 hover:bg-muted/80"
                     : "hover:bg-muted/30"
                 }`}
               >
@@ -104,7 +97,7 @@ export function ClassReferenceTable({
                         e.stopPropagation();
                         onJumpToComponent?.(entry.component);
                       }}
-                      className="text-xs font-medium text-foreground hover:underline text-left"
+                      className="text-xs font-semibold text-foreground hover:underline text-left"
                     >
                       {entry.componentTitle}
                     </button>
@@ -114,10 +107,10 @@ export function ClassReferenceTable({
                 <TableCell className="align-top py-2.5">
                   <div className="flex items-center gap-1.5">
                     <code
-                      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-mono font-semibold ${
+                      className={`text-xs font-mono font-bold ${
                         isSelected
-                          ? "bg-sky-600 text-white border-sky-600"
-                          : "bg-sky-500/10 text-sky-800 border-sky-500/30 dark:text-sky-300"
+                          ? "text-foreground underline decoration-2 underline-offset-4"
+                          : "text-foreground"
                       }`}
                     >
                       .{entry.className}
@@ -137,38 +130,29 @@ export function ClassReferenceTable({
                   </div>
                 </TableCell>
 
-                <TableCell className="align-top py-2.5">
+                <TableCell className="align-top py-2.5 whitespace-normal">
                   {entry.aliases.length > 0 ? (
-                    <div className="flex flex-wrap gap-1">
-                      {entry.aliases.map((alias) => (
-                        <code
-                          key={alias}
-                          className="inline-flex items-center rounded-md border border-teal-500/30 bg-teal-500/10 px-1.5 py-0.5 text-[11px] font-mono text-teal-800 dark:text-teal-300"
-                        >
-                          .{alias}
-                        </code>
-                      ))}
-                    </div>
+                    <code className="text-xs font-mono font-semibold text-muted-foreground break-all">
+                      {entry.aliases.map((alias) => `.${alias}`).join(", ")}
+                    </code>
                   ) : (
                     <span className="text-xs text-muted-foreground">—</span>
                   )}
                 </TableCell>
 
                 <TableCell className="align-top py-2.5">
-                  <span
-                    className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${KIND_STYLES[entry.kind]}`}
-                  >
+                  <span className="text-xs font-bold text-foreground">
                     {entry.kind}
                   </span>
                 </TableCell>
 
                 <TableCell className="align-top py-2.5">
-                  <code className="text-[11px] font-mono text-muted-foreground whitespace-normal break-all">
+                  <code className="text-xs font-mono text-muted-foreground whitespace-normal break-all">
                     {entry.target}
                   </code>
                 </TableCell>
 
-                <TableCell className="align-top py-2.5 text-xs text-foreground whitespace-normal leading-relaxed">
+                <TableCell className="align-top py-2.5 text-sm text-foreground whitespace-normal leading-relaxed">
                   {entry.meaning}
                 </TableCell>
 
@@ -182,14 +166,14 @@ export function ClassReferenceTable({
                         [entry.className]: !prev[entry.className],
                       }));
                     }}
-                    className="text-[11px] font-mono text-muted-foreground hover:text-foreground underline underline-offset-2"
+                    className="text-xs font-mono font-semibold text-muted-foreground hover:text-foreground underline underline-offset-2"
                   >
                     {isExpanded
                       ? "Hide utilities"
                       : `${entry.utilityCount} ${entry.utilityCount === 1 ? "utility" : "utilities"}`}
                   </button>
                   {isExpanded && (
-                    <div className="mt-1.5 rounded-md border bg-muted/40 p-2 font-mono text-[11px] text-muted-foreground break-all">
+                    <div className="mt-1.5 rounded-md border bg-muted/40 p-2 font-mono text-xs text-muted-foreground break-all">
                       @apply {entry.utilities};
                     </div>
                   )}

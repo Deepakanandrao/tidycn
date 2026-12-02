@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Badge } from "../../../../registry/ui/badge";
 import { Button } from "../../../../registry/ui/button";
 
 interface DiffRow {
@@ -179,16 +178,16 @@ function renderTidyLine(text: string, highlightedClass: string | null) {
     }
     const isFocused = highlightedClass === part;
     return (
-      <mark
+      <strong
         key={idx}
-        className={`rounded px-1 py-0.25 font-semibold ${
+        className={
           isFocused
-            ? "bg-sky-600 text-white ring-2 ring-sky-400"
-            : "bg-sky-500/20 text-sky-900 dark:text-sky-200"
-        }`}
+            ? "font-bold underline decoration-2 underline-offset-2 text-foreground"
+            : "font-bold text-foreground"
+        }
       >
         {part}
-      </mark>
+      </strong>
     );
   });
 }
@@ -222,17 +221,21 @@ export function SideBySideDiff({
   const savedPct = upstreamChars > 0 ? Math.round((savedChars / upstreamChars) * 100) : 0;
 
   return (
-    <div className="rounded-xl border overflow-hidden bg-card">
+    <div className="rounded-lg border overflow-hidden bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-3 py-2 text-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">
+        <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
+          <span className="font-bold text-foreground">
             {changedRowCount} changed {changedRowCount === 1 ? "row" : "rows"}
-          </Badge>
-          <span className="text-muted-foreground font-mono">
+          </span>
+          <span>·</span>
+          <span className="font-mono">
             {upstreamChars.toLocaleString()} → {tidyChars.toLocaleString()} chars
           </span>
           {savedPct > 0 && (
-            <Badge variant="secondary">-{savedPct}% JSX size</Badge>
+            <>
+              <span>·</span>
+              <span className="font-bold text-foreground">-{savedPct}% JSX size</span>
+            </>
           )}
         </div>
         <div className="flex items-center gap-1.5">
@@ -253,14 +256,14 @@ export function SideBySideDiff({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 border-b bg-muted/20 text-[11px] font-medium text-muted-foreground">
+      <div className="grid grid-cols-2 border-b bg-muted/20 text-xs font-semibold text-muted-foreground">
         <div className="px-3 py-1.5 border-r flex items-center justify-between">
           <span>Upstream Base UI ({componentName}.tsx)</span>
-          <span className="text-red-600 dark:text-red-400">Removed utilities</span>
+          <span className="font-normal text-red-600 dark:text-red-400">Removed utilities</span>
         </div>
         <div className="px-3 py-1.5 flex items-center justify-between">
           <span>TidyCN (registry/ui/{componentName}.tsx)</span>
-          <span className="text-emerald-600 dark:text-emerald-400">Concise .tcn-* classes</span>
+          <span className="font-normal text-emerald-600 dark:text-emerald-400">Concise .tcn-* classes</span>
         </div>
       </div>
 
@@ -277,7 +280,7 @@ export function SideBySideDiff({
                 return (
                   <div
                     key={`sep-${idx}`}
-                    className="border-y bg-muted/40 px-3 py-1 text-center text-[11px] text-muted-foreground font-sans"
+                    className="border-y bg-muted/40 px-3 py-1 text-center text-xs text-muted-foreground font-sans"
                   >
                     ⋯ {item.skipped} unchanged {item.skipped === 1 ? "line" : "lines"} hidden ⋯
                   </div>
@@ -293,7 +296,7 @@ export function SideBySideDiff({
                   ? "bg-red-500/10 text-red-950 dark:text-red-200"
                   : "";
               const rightBg = isRowHighlighted
-                ? "bg-sky-500/15 text-foreground"
+                ? "bg-muted text-foreground"
                 : item.kind === "added" || item.kind === "modified"
                   ? "bg-emerald-500/10 text-emerald-950 dark:text-emerald-200"
                   : "";
@@ -301,7 +304,7 @@ export function SideBySideDiff({
               return (
                 <div key={idx} className="grid grid-cols-2 border-b border-border/30 last:border-b-0">
                   <div className={`flex border-r border-border/60 min-w-0 ${leftBg}`}>
-                    <span className="w-9 shrink-0 select-none px-2 text-right text-[10px] text-muted-foreground/70 border-r border-border/40">
+                    <span className="w-9 shrink-0 select-none px-2 text-right text-xs text-muted-foreground/70 border-r border-border/40">
                       {item.leftNum ?? ""}
                     </span>
                     <span className="w-4 shrink-0 select-none text-center text-red-600 dark:text-red-400">
@@ -313,7 +316,7 @@ export function SideBySideDiff({
                   </div>
 
                   <div className={`flex min-w-0 ${rightBg}`}>
-                    <span className="w-9 shrink-0 select-none px-2 text-right text-[10px] text-muted-foreground/70 border-r border-border/40">
+                    <span className="w-9 shrink-0 select-none px-2 text-right text-xs text-muted-foreground/70 border-r border-border/40">
                       {item.rightNum ?? ""}
                     </span>
                     <span className="w-4 shrink-0 select-none text-center text-emerald-600 dark:text-emerald-400">
