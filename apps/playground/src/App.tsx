@@ -4,6 +4,7 @@ import mappingJson from "../../../mapping.json";
 import { Badge } from "../../../registry/ui/badge";
 import { Button } from "../../../registry/ui/button";
 import { Input } from "../../../registry/ui/input";
+import { SideBySideDiff } from "./components/SideBySideDiff";
 import { ALL_DEMOS, DEMOS_BY_NAME, type DemoCategory } from "./demos";
 
 const tidyTsxModules = import.meta.glob("../../../registry/ui/*.tsx", {
@@ -93,7 +94,7 @@ export function App() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<"All" | DemoCategory>("All");
   const [selectedName, setSelectedName] = useState<string>("button");
-  const [codeTab, setCodeTab] = useState<"tidy" | "css" | "upstream">("tidy");
+  const [codeTab, setCodeTab] = useState<"diff" | "css">("diff");
   const [copied, setCopied] = useState(false);
 
   const filteredNames = useMemo(() => {
@@ -282,7 +283,7 @@ export function App() {
               </div>
             </>
           ) : (
-            <div className="space-y-6 max-w-6xl">
+            <div className="space-y-6 max-w-7xl">
               <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -357,10 +358,10 @@ export function App() {
                 <div className="flex items-center gap-2">
                   <Button
                     size="xs"
-                    variant={codeTab === "tidy" ? "default" : "outline"}
-                    onClick={() => setCodeTab("tidy")}
+                    variant={codeTab === "diff" ? "default" : "outline"}
+                    onClick={() => setCodeTab("diff")}
                   >
-                    TidyCN JSX (registry/ui/{selectedName}.tsx)
+                    Side-by-Side JSX Diff (Upstream vs TidyCN)
                   </Button>
                   <Button
                     size="xs"
@@ -369,23 +370,18 @@ export function App() {
                   >
                     Generated CSS (registry/styles/{selectedName}.css)
                   </Button>
-                  <Button
-                    size="xs"
-                    variant={codeTab === "upstream" ? "default" : "outline"}
-                    onClick={() => setCodeTab("upstream")}
-                  >
-                    Upstream JSX (base-nova)
-                  </Button>
                 </div>
-                <pre className="rounded-xl border bg-muted/30 p-4 text-xs font-mono overflow-x-auto max-h-[520px]">
-                  <code>
-                    {codeTab === "tidy"
-                      ? tidyCode
-                      : codeTab === "css"
-                        ? cssCode
-                        : upstreamCode}
-                  </code>
-                </pre>
+                {codeTab === "diff" ? (
+                  <SideBySideDiff
+                    componentName={selectedName}
+                    upstreamCode={upstreamCode}
+                    tidyCode={tidyCode}
+                  />
+                ) : (
+                  <pre className="rounded-xl border bg-muted/30 p-4 text-xs font-mono overflow-x-auto max-h-[560px]">
+                    <code>{cssCode}</code>
+                  </pre>
+                )}
               </section>
             </div>
           )}
