@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "TidyCN Mapping Configuration",
+  "type": "object",
+  "required": ["upstream", "prefix", "registry", "components"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "upstream": {
+      "type": "object",
+      "required": ["base", "style", "registryBaseUrl"],
+      "properties": {
+        "base": { "type": "string", "enum": ["base"] },
+        "style": { "type": "string" },
+        "registryBaseUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "prefix": { "type": "string" },
+    "registry": {
+      "type": "object",
+      "required": ["name", "homepage"],
+      "properties": {
+        "name": { "type": "string" },
+        "homepage": { "type": "string", "format": "uri" }
+      }
+    },
+    "hooks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["title", "description", "slots"],
+        "properties": {
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "cva": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["base"],
+              "properties": {
+                "base": { "$ref": "#/definitions/classRule" },
+                "variants": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": { "$ref": "#/definitions/classRule" }
+                  }
+                }
+              }
+            }
+          },
+          "slots": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/definitions/classRule" }
+          },
+          "modifiers": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/definitions/classRule" }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "classRule": {
+      "type": "object",
+      "required": ["className", "hash"],
+      "properties": {
+        "className": { "type": "string" },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "hash": { "type": "string" }
+      }
+    }
+  }
+}

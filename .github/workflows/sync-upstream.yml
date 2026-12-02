@@ -1,0 +1,76 @@
+name: Sync Upstream shadcn/ui Base UI
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tidycn
+        uses: actions/checkout@v4
+
+      - name: Check upstream shadcn-ui/ui commit SHA
+        id: upstream
+        run: |
+          LATEST_SHA=$(curl -fsSL "https://api.github.com/repos/shadcn-ui/ui/commits/main" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.sha);")
+          CURRENT_SHA=$(cat .upstream-sha 2>/dev/null || echo "")
+          echo "latest_sha=$LATEST_SHA" >> "$GITHUB_OUTPUT"
+          if [ "$LATEST_SHA" = "$CURRENT_SHA" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup pnpm
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: pnpm install --frozen-lockfile
+
+      - name: Fetch and transform Base UI components
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          pnpm run sync
+          echo "${{ steps.upstream.outputs.latest_sha }}" > .upstream-sha
+
+      - name: Validate registry, types, and playground build
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          pnpm run typecheck
+          pnpm run playground:build
+          pnpm run registry:validate
+
+      - name: Open Pull Request
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(registry): sync upstream shadcn/ui Base UI components"
+          branch: "chore/sync-upstream"
+          title: "chore(registry): sync upstream shadcn/ui Base UI updates"
+          body: |
+            Automated sync against upstream `shadcn-ui/ui` commit `${{ steps.upstream.outputs.latest_sha }}`.
+
+            - Re-ran `pnpm run sync` (Base UI `base-nova` style)
+            - Verified `pnpm run typecheck`
+            - Verified `pnpm run playground:build`
+            - Verified `pnpm run registry:validate`
+
+            Review `upstream-snapshot.json` for any drifted hashes or unmapped slot warnings.

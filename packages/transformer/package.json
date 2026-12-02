@@ -1,0 +1,25 @@
+{
+  "name": "@tidycn/transformer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bootstrap:extract": "tsx src/extract-bootstrap.ts",
+    "fetch": "tsx src/fetch-upstream.ts",
+    "fetch:all": "tsx src/fetch-upstream.ts --all",
+    "mappings:generate": "tsx src/generate-mappings.ts",
+    "transform": "tsx src/transform.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "postcss": "^8.5.3",
+    "postcss-selector-parser": "^7.1.0",
+    "ts-morph": "^25.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "bootstrap": "^5.3.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

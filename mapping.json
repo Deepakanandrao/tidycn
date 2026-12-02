@@ -1,0 +1,2424 @@
+{
+  "$schema": "./packages/transformer/mapping.schema.json",
+  "upstream": {
+    "base": "base",
+    "style": "base-nova",
+    "registryBaseUrl": "https://ui.shadcn.com/r/styles"
+  },
+  "prefix": "tcn",
+  "registry": {
+    "name": "tidycn",
+    "homepage": "https://github.com/Deepakanandrao/tidycn"
+  },
+  "components": {
+    "button": {
+      "title": "Button",
+      "description": "Base UI button component styled with concise Bootstrap-inspired .tcn-btn classes.",
+      "cva": {
+        "buttonVariants": {
+          "base": {
+            "className": "tcn-btn",
+            "hash": "305e02bddf4ca3abff5c15fd4c9dd89ac4f294c27af5173342da5c200bb7df85"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-btn-primary",
+                "aliases": [
+                  "tcn-btn-default"
+                ],
+                "hash": "967717793216847d2e94c26177af7a1d439323c584a1a32e1735729c5f035344"
+              },
+              "outline": {
+                "className": "tcn-btn-outline",
+                "hash": "1343f1c535770c7b30d84b46d24731deb0500a29a4a63efe3c50f2a008598f71"
+              },
+              "secondary": {
+                "className": "tcn-btn-secondary",
+                "hash": "4dc8e073a44401db2fde86f628a2f69e308baaeff714833b93420db0bd809094"
+              },
+              "ghost": {
+                "className": "tcn-btn-ghost",
+                "hash": "00d678fb2bb3ec68c155e8ba62ae9aa121ae8badaaac7095992c2ceb03c23524"
+              },
+              "destructive": {
+                "className": "tcn-btn-destructive",
+                "aliases": [
+                  "tcn-btn-danger"
+                ],
+                "hash": "0abd0d6bfefb0ef71652b62abdd1bb8518b464e17786d68e29b7a09b5db00f8e"
+              },
+              "link": {
+                "className": "tcn-btn-link",
+                "hash": "c751b4c590945c91b7e5e3a42724029d0f24a09a202b8a0e4e3b9f8e384ead0c"
+              }
+            },
+            "size": {
+              "default": {
+                "className": "tcn-btn-md",
+                "hash": "dbd62433c6249288bd4812420b77e32585f482e15d5254698e21bdc4c730c2d8"
+              },
+              "xs": {
+                "className": "tcn-btn-xs",
+                "hash": "8ac93a54f9b47413751e21a155f6d2a9b122e8f2444dfd9eb04ba58c5deb6c07"
+              },
+              "sm": {
+                "className": "tcn-btn-sm",
+                "hash": "98b7252835d51a549085631253600994340b62ce63acdbfdf90b15e1874d67df"
+              },
+              "lg": {
+                "className": "tcn-btn-lg",
+                "hash": "33be9d474baa27fde82a482000f23f375bb0f2bc704b3e5729ab0aed59e6a6ca"
+              },
+              "icon": {
+                "className": "tcn-btn-icon",
+                "hash": "ebd37e04d422aa5fd4ede2f9c95c02c04e0a22cc142556fccdbc860b608b9358"
+              },
+              "icon-xs": {
+                "className": "tcn-btn-icon-xs",
+                "hash": "4725018cb3bd9b2625217b45a836da10363521fc7d7a26b1013378341c910d43"
+              },
+              "icon-sm": {
+                "className": "tcn-btn-icon-sm",
+                "hash": "72f6a97899c9a32f632da7d9a82e95644253d4c2b48f89fd8c277bbddebb2455"
+              },
+              "icon-lg": {
+                "className": "tcn-btn-icon-lg",
+                "hash": "3ee10ef4c05750ed52055d8973dc37b80653a853d18ea1233e573296cb24f30b"
+              }
+            }
+          }
+        }
+      },
+      "slots": {}
+    },
+    "card": {
+      "title": "Card",
+      "description": "Card container and layout subcomponents styled with concise .tcn-card classes.",
+      "slots": {
+        "card": {
+          "className": "tcn-card",
+          "hash": "4d71594a50c38660fd2c52aa49964c025aea4bff2e459778dba081ee6c6304f8"
+        },
+        "card-header": {
+          "className": "tcn-card-header",
+          "hash": "01a41f64070ce15748955f42c329641c57304769133df5d6ac4db4b82338b21a"
+        },
+        "card-title": {
+          "className": "tcn-card-title",
+          "hash": "3dee833fe866386b74e60eb49b022b37b46e842352c6baf0227f8f3a92ab883f"
+        },
+        "card-description": {
+          "className": "tcn-card-description",
+          "aliases": [
+            "tcn-card-subtitle"
+          ],
+          "hash": "5a72bb168cce8f98ea39e389c01d426a872fe6e17995bb267ba2eec06ef84dad"
+        },
+        "card-action": {
+          "className": "tcn-card-action",
+          "hash": "db81b56125eff8b37e1befc244df05ce8edaeed08b3e1b0df53f07d65cad522f"
+        },
+        "card-content": {
+          "className": "tcn-card-body",
+          "aliases": [
+            "tcn-card-content"
+          ],
+          "hash": "f43e8d6a1c660e2b78f6e8c62998bae8a46cb9d861c022e8a1b4bf89606e7bf1"
+        },
+        "card-footer": {
+          "className": "tcn-card-footer",
+          "hash": "16629b0542223c9598fe5563d1ef354a9067e2c3f90de80d6bd9aa6825ff5bff"
+        }
+      }
+    },
+    "badge": {
+      "title": "Badge",
+      "description": "Base UI badge component styled with concise .tcn-badge classes.",
+      "cva": {
+        "badgeVariants": {
+          "base": {
+            "className": "tcn-badge",
+            "hash": "166e5ec6f58d9f20d51ecd05178a3323888daecc50986d223787de26491225d9"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-badge-primary",
+                "aliases": [
+                  "tcn-badge-default"
+                ],
+                "hash": "064c8b2afebf9e08898d7b4bc08d4072edf6de7b1955ff9ec00a79e0dc947c94"
+              },
+              "secondary": {
+                "className": "tcn-badge-secondary",
+                "hash": "baf78de9d890f261276d8245c947826b7afd3e922ae8e43e824d3256d8597e80"
+              },
+              "destructive": {
+                "className": "tcn-badge-destructive",
+                "aliases": [
+                  "tcn-badge-danger"
+                ],
+                "hash": "10d3c7cc2a7c5f731ce5acdb6b50a10b2a9ccbe3a54071ac035b39af4aee2f97"
+              },
+              "outline": {
+                "className": "tcn-badge-outline",
+                "hash": "a5376ced475a9927fa986016dd97fbea3efa45d863d1c539f836b5bf7b21f5b4"
+              },
+              "ghost": {
+                "className": "tcn-badge-ghost",
+                "hash": "4aa54b92d14c6970d8afb604da4634d6d11e46e70aab886532e37d856c012d08"
+              },
+              "link": {
+                "className": "tcn-badge-link",
+                "hash": "c751b4c590945c91b7e5e3a42724029d0f24a09a202b8a0e4e3b9f8e384ead0c"
+              }
+            }
+          }
+        }
+      },
+      "slots": {}
+    },
+    "input": {
+      "title": "Input",
+      "description": "Base UI text input styled with .tcn-form-control (.tcn-input alias).",
+      "slots": {
+        "input": {
+          "className": "tcn-form-control",
+          "aliases": [
+            "tcn-input"
+          ],
+          "hash": "38e00efe156265c1d709d01405ba49fca356c11ca0f792150157f7232b1db022"
+        }
+      }
+    },
+    "alert": {
+      "title": "Alert",
+      "description": "Alert banner and subcomponents styled with .tcn-alert classes.",
+      "cva": {
+        "alertVariants": {
+          "base": {
+            "className": "tcn-alert",
+            "hash": "3ca5d3723ea013213c476f50c96f2dd2864a4f267f498de9a98e26f07b8e3bc4"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-alert-default",
+                "hash": "00483e421d69739d272407b14531b9d649a9371ed4163230341a6371d5bfb6da"
+              },
+              "destructive": {
+                "className": "tcn-alert-destructive",
+                "aliases": [
+                  "tcn-alert-danger"
+                ],
+                "hash": "037f7e83da5921911861917b46cecafa5bfba52f401ecb09fd56f161c72ba10b"
+              }
+            }
+          }
+        }
+      },
+      "slots": {
+        "alert-title": {
+          "className": "tcn-alert-title",
+          "aliases": [
+            "tcn-alert-heading"
+          ],
+          "hash": "ae997188a2eed2a5fe98dcb909f37d156ff75db2eb2bfa6c91b8ad5fb2cefb61"
+        },
+        "alert-description": {
+          "className": "tcn-alert-description",
+          "hash": "1745d3b17ac736edf19af4481e9e252fc80dc2916b9c5b60ab21d9ad97231b68"
+        },
+        "alert-action": {
+          "className": "tcn-alert-action",
+          "hash": "457e5656e65fe8319b70c2ea163803aa4b00d9cbe37c4bc7b5076a7fca3e28f8"
+        }
+      }
+    },
+    "tabs": {
+      "title": "Tabs",
+      "description": "Base UI tabs styled with .tcn-tabs and Bootstrap-style .tcn-nav-tabs aliases.",
+      "cva": {
+        "tabsListVariants": {
+          "base": {
+            "className": "tcn-tabs-list",
+            "aliases": [
+              "tcn-nav-tabs"
+            ],
+            "hash": "79c457031d55aeaa0299c2bce41aa2b57e528bf91a63eaf37404008895ff5631"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-tabs-list-default",
+                "hash": "87ecb59f2d2d44e845f2f5e390eec7a9d28a1b4576d5636269fad008230210e0"
+              },
+              "line": {
+                "className": "tcn-tabs-list-line",
+                "hash": "ed19fbe0e9d28e863580802ddefbdbd99de1f61603a95d9311b5f32902d2ca37"
+              }
+            }
+          }
+        }
+      },
+      "slots": {
+        "tabs": {
+          "className": "tcn-tabs",
+          "hash": "8de0d9e4f0150a46ce0b0d16474e0b6d11eec7008cf57dd2061aaf50d92462ad"
+        },
+        "tabs-trigger": {
+          "className": "tcn-tabs-trigger",
+          "aliases": [
+            "tcn-nav-link"
+          ],
+          "hash": "f12c1d565b0a7630514878a05dbdf018c7e80a5752e539c97e84fc4a2863bc6f"
+        },
+        "tabs-content": {
+          "className": "tcn-tabs-content",
+          "aliases": [
+            "tcn-tab-pane"
+          ],
+          "hash": "99d153014c3426ec4c4131379bd81c5ec5b7246a655b8a596a417bfa0c5873c4"
+        }
+      }
+    },
+    "dialog": {
+      "title": "Dialog",
+      "description": "Base UI modal dialog styled with .tcn-modal-* and .tcn-dialog-* aliases.",
+      "slots": {
+        "dialog-overlay": {
+          "className": "tcn-modal-backdrop",
+          "aliases": [
+            "tcn-dialog-overlay"
+          ],
+          "hash": "4a9d9ead42cd03d6c5a92962ed861e42ea76f5ca2a6c27154d668e87ee4645b6"
+        },
+        "dialog-content": {
+          "className": "tcn-modal-content",
+          "aliases": [
+            "tcn-dialog-content"
+          ],
+          "hash": "e77d7da490fb3ee87863ee2255951e376ce23c0bf24eff0fb7a19c846714bd19"
+        },
+        "dialog-header": {
+          "className": "tcn-modal-header",
+          "aliases": [
+            "tcn-dialog-header"
+          ],
+          "hash": "7c5144aab0b5801b9287ef3780e904e586503101c909d2ff7a254c466271d041"
+        },
+        "dialog-footer": {
+          "className": "tcn-modal-footer",
+          "aliases": [
+            "tcn-dialog-footer"
+          ],
+          "hash": "a426b1f203b1dbec5c70d13641ae1dc965bc61cc360877ca6c37f72136a30ac4"
+        },
+        "dialog-title": {
+          "className": "tcn-modal-title",
+          "aliases": [
+            "tcn-dialog-title"
+          ],
+          "hash": "bc5cadc1e6e449baf8c2b8e4fd8be04a90614dcef7a03aa05da866a8df595b05"
+        },
+        "dialog-description": {
+          "className": "tcn-modal-description",
+          "aliases": [
+            "tcn-dialog-description"
+          ],
+          "hash": "d0b582ece8a4221bf0f81913ddc507d90f4a505b7aaf6ab97201e0066a7a2818"
+        }
+      }
+    },
+    "accordion": {
+      "title": "Accordion",
+      "description": "Base UI accordion component styled with concise .tcn-* classes.",
+      "slots": {
+        "accordion": {
+          "className": "tcn-accordion",
+          "hash": "c1f35121b32408beb10a9fbfd0d686e11349bd63c193496b12980f1009cf1865"
+        },
+        "accordion-item": {
+          "className": "tcn-accordion-item",
+          "hash": "49462c2f23f688edd6f1aba8de090a4a0f9ec6233070dac2c87800a792b0c863"
+        },
+        "accordion-trigger": {
+          "className": "tcn-accordion-trigger",
+          "aliases": [
+            "tcn-accordion-button"
+          ],
+          "hash": "9bdd1cb0a51e7acf895b93703b4885a89516a5d324ddbf92c73c16832b3dcea5"
+        },
+        "accordion-trigger-icon": {
+          "className": "tcn-accordion-trigger-icon",
+          "hash": "2d8e2fe086d38954eeff6de99362fad0ee3914660f74bfc137df7433e67f90d0"
+        },
+        "accordion-trigger-icon#2": {
+          "className": "tcn-accordion-trigger-icon-2",
+          "hash": "928511ae0dc79a60828afa379ba1b737016ee4f1bd6b0cce628f0e3b054ffcef"
+        },
+        "accordion-content": {
+          "className": "tcn-accordion-content",
+          "aliases": [
+            "tcn-accordion-body"
+          ],
+          "hash": "b405f30cac08282b8662c43c9abb56c186bbdcfab07d005033cf8063ff84f290"
+        }
+      }
+    },
+    "alert-dialog": {
+      "title": "Alert Dialog",
+      "description": "Base UI alert dialog component styled with concise .tcn-* classes.",
+      "slots": {
+        "alert-dialog-overlay": {
+          "className": "tcn-alert-dialog-overlay",
+          "hash": "4a9d9ead42cd03d6c5a92962ed861e42ea76f5ca2a6c27154d668e87ee4645b6"
+        },
+        "alert-dialog-content": {
+          "className": "tcn-alert-dialog-content",
+          "hash": "60d2f9b9c66e5f465328f78a0fbe3c95d1f0207b82178dac7cdc54d24f127f84"
+        },
+        "alert-dialog-header": {
+          "className": "tcn-alert-dialog-header",
+          "hash": "4ba1d25535b63521584c3b400b26ed04afd78a2deeee4506c6fa21ea1331bcdc"
+        },
+        "alert-dialog-footer": {
+          "className": "tcn-alert-dialog-footer",
+          "hash": "38d1a47862c9cb860b729f9081d2b06a9aa7d37b68f883538ada21d2de768563"
+        },
+        "alert-dialog-media": {
+          "className": "tcn-alert-dialog-media",
+          "hash": "c76086a905769b1d112f1b9af1248a9cac4763cc1a113d9f3c34774b25a1c5ca"
+        },
+        "alert-dialog-title": {
+          "className": "tcn-alert-dialog-title",
+          "hash": "7cb24181377ac0a46cdcd57fdae5cab503395debf71f4fba5811647a096137e5"
+        },
+        "alert-dialog-description": {
+          "className": "tcn-alert-dialog-description",
+          "hash": "44c14c86ff49961ad116b4280af597a3eacb047beeb33ab4042df5484c853228"
+        }
+      }
+    },
+    "aspect-ratio": {
+      "title": "Aspect Ratio",
+      "description": "Base UI aspect ratio component styled with concise .tcn-* classes.",
+      "slots": {
+        "aspect-ratio": {
+          "className": "tcn-aspect-ratio",
+          "hash": "dc8cd9e8b59423e3ed6439db05f4b8d640de2fb3feb73f3b78658fba8163a601"
+        }
+      }
+    },
+    "attachment": {
+      "title": "Attachment",
+      "description": "Base UI attachment component styled with concise .tcn-* classes.",
+      "slots": {
+        "attachment-content": {
+          "className": "tcn-attachment-content",
+          "hash": "8971d21a1dfcace4afc3dd602b6fb10beaba2d8b5094c56655721504dc478446"
+        },
+        "attachment-title": {
+          "className": "tcn-attachment-title",
+          "hash": "c97d412714e5e15174fa521e0e2f55873da8f073ffc7755802625aa377243a87"
+        },
+        "attachment-description": {
+          "className": "tcn-attachment-description",
+          "hash": "9a3ddd825ab8eba635a9b68923b9de650e790eaa0b60f215c8fca53fcb5695c1"
+        },
+        "attachment-actions": {
+          "className": "tcn-attachment-actions",
+          "hash": "d913c9af5df326ebae6bc82298a319e4f76aa5924923e50bbc5c27fa93ad7720"
+        },
+        "attachment-trigger": {
+          "className": "tcn-attachment-trigger",
+          "hash": "db5e5c564f3caee4dab826ff7de679c6af2a218812d20729ad272de7d357ce7a"
+        },
+        "attachment-group": {
+          "className": "tcn-attachment-group",
+          "hash": "f0aefbeb33288a328dc0fe67e8059f9943dd2b42dab1dd942da5543ab8b21bfc"
+        }
+      },
+      "cva": {
+        "attachmentVariants": {
+          "base": {
+            "className": "tcn-attachment",
+            "hash": "38f38c910ee0efc9d17c87e4bc581a63a9a6132b6d1a934bb29fb86924b9b341"
+          },
+          "variants": {
+            "size": {
+              "default": {
+                "className": "tcn-attachment-default",
+                "hash": "3ee55dea0440b5811b09cfe63dd45dd408410f34fa220cdad10e5dd4d6f26eef"
+              },
+              "sm": {
+                "className": "tcn-attachment-sm",
+                "hash": "77aa4ce34183ac05530b12e844a818f5193f292dec3183cf2e9367cd0f0ceded"
+              },
+              "xs": {
+                "className": "tcn-attachment-xs",
+                "hash": "a544d710626b526e6ae01b393f5cf3f5b0a3c1d40453481c1d042ce0944aa8a7"
+              }
+            },
+            "orientation": {
+              "horizontal": {
+                "className": "tcn-attachment-orientation-horizontal",
+                "hash": "be99bc3fa903febfcac4f0085190cb8f0369177542ff68a9b5da25eeebed1b29"
+              },
+              "vertical": {
+                "className": "tcn-attachment-orientation-vertical",
+                "hash": "b6151ed0861360d52b63359c89add48d78b65b78da60cca65ce9173aced8415c"
+              }
+            }
+          }
+        },
+        "attachmentMediaVariants": {
+          "base": {
+            "className": "tcn-attachment-media",
+            "hash": "29436708b1893cd9ca318b954e202b3afcf4a84fcc163d64744c96cb7b728538"
+          },
+          "variants": {
+            "variant": {
+              "image": {
+                "className": "tcn-attachment-media-image",
+                "hash": "d4d38939ee94773204037e5ec0dffa5d047273cb687420ec50dcb37c4b7a7ad1"
+              }
+            }
+          }
+        }
+      }
+    },
+    "avatar": {
+      "title": "Avatar",
+      "description": "Base UI avatar component styled with concise .tcn-* classes.",
+      "slots": {
+        "avatar": {
+          "className": "tcn-avatar",
+          "hash": "e5f719c0e260a33f703ca6f337b36b51a8256d0c7cf3a96e38381c449d27c632"
+        },
+        "avatar-image": {
+          "className": "tcn-avatar-image",
+          "hash": "343dbcef23f0dd134f574f96e7c2a4cebdac3ee797da52084642d70e11a7d1a8"
+        },
+        "avatar-fallback": {
+          "className": "tcn-avatar-fallback",
+          "hash": "130bc54488b7ea14afbc94349e7a10331ee9dba9f53c98993622412ffd860ecb"
+        },
+        "avatar-badge": {
+          "className": "tcn-avatar-badge",
+          "hash": "93cb7200f9b080c7059c4260f83e27f50cf9ef15f3b89b1ab8243cd4756d7335"
+        },
+        "avatar-group": {
+          "className": "tcn-avatar-group",
+          "hash": "ff8828fca6085f476bf452855e505448e6404cdc3d1d393065f2ec8c0156ad2e"
+        },
+        "avatar-group-count": {
+          "className": "tcn-avatar-group-count",
+          "hash": "2f0388e37b7bb5d0b8d821119c68c956f34424c2931c8f83485f204fcef054a1"
+        }
+      }
+    },
+    "breadcrumb": {
+      "title": "Breadcrumb",
+      "description": "Base UI breadcrumb component styled with concise .tcn-* classes.",
+      "slots": {
+        "breadcrumb-list": {
+          "className": "tcn-breadcrumb-list",
+          "hash": "dd0b8eaaf822503291bd8add674edc46914c3f1c1a6e9aa63b5d831f4b675e7e"
+        },
+        "breadcrumb-item": {
+          "className": "tcn-breadcrumb-item",
+          "hash": "ddea5aaeb2e37d79e57d8577ac38e1002b3aea40477aac57e085b946196c674f"
+        },
+        "breadcrumb-link": {
+          "className": "tcn-breadcrumb-link",
+          "hash": "76382f846813f817ab4cd4f69b85aa38777e5844b79811d2c1bddbc2b4104b8c"
+        },
+        "breadcrumb-page": {
+          "className": "tcn-breadcrumb-page",
+          "hash": "5ff6275ad34fb1f091733ecda42028a395af2603c72a69cd2785659cc77ec310"
+        },
+        "breadcrumb-separator": {
+          "className": "tcn-breadcrumb-separator",
+          "hash": "eb740dd32318431f26b0a4afb648c35b3ce7ae5bee5b89a9a4299e482046996c"
+        },
+        "breadcrumb-ellipsis": {
+          "className": "tcn-breadcrumb-ellipsis",
+          "hash": "9ce3ed986839d825d3712d61bfd7966df45747c6e532eb952dc0a9b6f799ba46"
+        }
+      }
+    },
+    "bubble": {
+      "title": "Bubble",
+      "description": "Base UI bubble component styled with concise .tcn-* classes.",
+      "slots": {
+        "bubble-group": {
+          "className": "tcn-bubble-group",
+          "hash": "27248d7d68b04baf34d12a67783f8e6c0cd8d3fca7efc20f041f7b6496aad434"
+        },
+        "bubble-content": {
+          "className": "tcn-bubble-content",
+          "hash": "9ac499a06bae7ee32993255840a50399f613923766a28c55ce6c4dcf5346873f"
+        }
+      },
+      "cva": {
+        "bubbleVariants": {
+          "base": {
+            "className": "tcn-bubble",
+            "hash": "1cce99b25e995c2fdc8e538917048858229914e981fca9f2e703f9601845506e"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-bubble-default",
+                "hash": "775534d3563dc65eae9153d3b4fcd29592fcf4834ef643d7adf437839fa74a9d"
+              },
+              "secondary": {
+                "className": "tcn-bubble-secondary",
+                "hash": "9c207c1bc8fc35527620195e370f9ff4987df815538fdb2a994b2af95faadc0e"
+              },
+              "muted": {
+                "className": "tcn-bubble-muted",
+                "hash": "570a04fcc38b3693c704b3ed14e5256e2f1ec2334f637069ed56e62b752faff0"
+              },
+              "tinted": {
+                "className": "tcn-bubble-tinted",
+                "hash": "7c9caa9d14555e2afd279cd3902ff54157b858225c4ca07d15acf0d1a8cd5a50"
+              },
+              "outline": {
+                "className": "tcn-bubble-outline",
+                "hash": "d635c7e4c6c61aee8e855c960f821dd9a68fc774f71f57780601b0b19440531d"
+              },
+              "ghost": {
+                "className": "tcn-bubble-ghost",
+                "hash": "6ea3a441d2aad65d2aa02bbef5f6f959dfc38a449338dcc1c4e33d5673bd845c"
+              },
+              "destructive": {
+                "className": "tcn-bubble-destructive",
+                "aliases": [
+                  "tcn-bubble-danger"
+                ],
+                "hash": "fa55fdda5f51dedd0a56e0d34484ed25dd6e1b0b1e43f0721796b04096214696"
+              }
+            }
+          }
+        },
+        "bubbleReactionsVariants": {
+          "base": {
+            "className": "tcn-bubble-reactions",
+            "hash": "921864762267a89a20b71d44e10da2c432712c0be9a8ccf5ba49ce5f8afeb28b"
+          },
+          "variants": {
+            "side": {
+              "top": {
+                "className": "tcn-bubble-reactions-side-top",
+                "hash": "94047b3d58d62a7118787271051bf022d503fc42418077df7cf8988d2cf3d280"
+              },
+              "bottom": {
+                "className": "tcn-bubble-reactions-side-bottom",
+                "hash": "dc31ac211acbdc3a04658afe89ff46683de11022e0c93ebb01458a91e267dbdf"
+              }
+            },
+            "align": {
+              "start": {
+                "className": "tcn-bubble-reactions-align-start",
+                "hash": "ea31f8b3a9586eaab857dc5c3fa4f8be5606b7df01e3f0b85dd90751c088713d"
+              },
+              "end": {
+                "className": "tcn-bubble-reactions-align-end",
+                "hash": "8b66d98296a5ec014d9210c77f0ee1a2226bc0ac34b9d3c463dbc935e76cf72a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "button-group": {
+      "title": "Button Group",
+      "description": "Base UI button group component styled with concise .tcn-* classes.",
+      "slots": {
+        "button-group-text": {
+          "className": "tcn-button-group-text",
+          "hash": "7d0d3fe27a5022141785148b0089645e1ad9eafdd2bd11a90420f69e47aeff67"
+        },
+        "button-group-separator": {
+          "className": "tcn-button-group-separator",
+          "hash": "0306ed724cf7d0c40cb196d270061337b3ac58f1b303a83f51bdaf937a465d2f"
+        }
+      },
+      "cva": {
+        "buttonGroupVariants": {
+          "base": {
+            "className": "tcn-btn-group",
+            "aliases": [
+              "tcn-button-group"
+            ],
+            "hash": "96a1a2fbee5cae5c6598d6182abcb24e5f5cd2139ebf5259b9cf6c2596a337c6"
+          },
+          "variants": {
+            "orientation": {
+              "horizontal": {
+                "className": "tcn-btn-group-orientation-horizontal",
+                "hash": "0bd3896b540be986b512ab173f5ebf1d5525bb0c442c22101ce38bca8e9746b0"
+              },
+              "vertical": {
+                "className": "tcn-btn-group-orientation-vertical",
+                "hash": "9b0a2616c66d9eb354e7e59858ae8eb8e5f8cfe56b65b9ae48d5a31a3904ac80"
+              }
+            }
+          }
+        }
+      }
+    },
+    "calendar": {
+      "title": "Calendar",
+      "description": "Base UI calendar component styled with concise .tcn-* classes.",
+      "slots": {}
+    },
+    "carousel": {
+      "title": "Carousel",
+      "description": "Base UI carousel component styled with concise .tcn-* classes.",
+      "slots": {
+        "carousel": {
+          "className": "tcn-carousel",
+          "hash": "d2d9e1f13413d3e07064d629ac3341a6e1d6a5eb0895e76a3c66df19307a56f0"
+        },
+        "carousel-content": {
+          "className": "tcn-carousel-inner",
+          "aliases": [
+            "tcn-carousel-content"
+          ],
+          "hash": "d5111d0e9f48b36e0bea76cd32e8f98af1e8b46f88e7f049aa6cec0e630a60bb"
+        },
+        "carousel-item": {
+          "className": "tcn-carousel-item",
+          "hash": "388cf0ffeaec393245d9368f91f28051a27635a50e025490be6da0cab236edba"
+        },
+        "carousel-previous": {
+          "className": "tcn-carousel-control-prev",
+          "aliases": [
+            "tcn-carousel-previous"
+          ],
+          "hash": "0c6508cfcc9f0a720a9ce03775fece61d4b00f61f4e942284e1c112403145faf"
+        },
+        "carousel-next": {
+          "className": "tcn-carousel-control-next",
+          "aliases": [
+            "tcn-carousel-next"
+          ],
+          "hash": "0c6508cfcc9f0a720a9ce03775fece61d4b00f61f4e942284e1c112403145faf"
+        }
+      },
+      "modifiers": {
+        "carousel-item?true:orientation === \"horizontal\"": {
+          "className": "tcn-carousel-item-horizontal",
+          "hash": "0c3bdb6376545358dc09532919604b0e728798545f3d1bd47e7159e84892d618"
+        },
+        "carousel-item?false:orientation === \"horizontal\"": {
+          "className": "tcn-carousel-item-vertical",
+          "hash": "5ca89c874a163ac40de23dbd95ba3d50f0209f610c87761312d9e107c6f85d27"
+        },
+        "carousel-previous?true:orientation === \"horizontal\"": {
+          "className": "tcn-carousel-previous-horizontal",
+          "hash": "2bcab2331986fcb5d757608623b3af834f85817e8447e93d91ddd5236cd1394c"
+        },
+        "carousel-previous?false:orientation === \"horizontal\"": {
+          "className": "tcn-carousel-previous-vertical",
+          "hash": "8e211dd44cd42adcd3617251187cd96f16e47bae2148791c799dbb9663ca5992"
+        },
+        "carousel-next?true:orientation === \"horizontal\"": {
+          "className": "tcn-carousel-next-horizontal",
+          "hash": "24a8d248695e563856e77ba7cf0b70773cafd30aa0082319592e4ca7e9ec00b4"
+        },
+        "carousel-next?false:orientation === \"horizontal\"": {
+          "className": "tcn-carousel-next-vertical",
+          "hash": "8a6084f3acfb33c5b5fe0d997d4a57d3065dc18c0d3bce8f5ade92e8230e479d"
+        }
+      }
+    },
+    "chart": {
+      "title": "Chart",
+      "description": "Base UI chart component styled with concise .tcn-* classes.",
+      "slots": {
+        "chart": {
+          "className": "tcn-chart",
+          "hash": "c61a89f3e2aca885f99f381fed7e0df2f1de8780f5888698b629168810735ace"
+        }
+      }
+    },
+    "checkbox": {
+      "title": "Checkbox",
+      "description": "Base UI checkbox component styled with concise .tcn-* classes.",
+      "slots": {
+        "checkbox": {
+          "className": "tcn-form-check-input",
+          "aliases": [
+            "tcn-checkbox"
+          ],
+          "hash": "7f97cdc8f3b4c6eb030696bd7ff3e16f3da36a33d65e7ab24ff505cda56139c3"
+        },
+        "checkbox-indicator": {
+          "className": "tcn-checkbox-indicator",
+          "hash": "e45eb73adbe9675f9c66b66495dfbddc3d9280ae35c01308b456dd59e5bdcc5c"
+        }
+      }
+    },
+    "code-block": {
+      "title": "Code Block",
+      "description": "Base UI code block component styled with concise .tcn-* classes.",
+      "slots": {
+        "code-block-header": {
+          "className": "tcn-code-block-header",
+          "hash": "db996315cfddfadf12c0a7ea76eed85eceabd91d1a196642fac7755610260764"
+        },
+        "code-block-title": {
+          "className": "tcn-code-block-title",
+          "hash": "8631636506d705d42007b20b84f277739ab86b28046fb4a8629e24572957560e"
+        },
+        "code-block-actions": {
+          "className": "tcn-code-block-actions",
+          "hash": "5cd1d694d81e258aa10bea5321e5d4e1f83fcac57c25346d1d1026bda0a88a80"
+        },
+        "code-block-content": {
+          "className": "tcn-code-block-content",
+          "hash": "eaa72240d64a45e7ec2cbca61e20d8525c7db13e61d647345e010d5c762a601b"
+        },
+        "code-block-code": {
+          "className": "tcn-code-block-code",
+          "hash": "433686a88281c4b5152b58087522c389e833ea196ab53738ebc4a60364ff44dd"
+        },
+        "code-block-line-content": {
+          "className": "tcn-code-block-line-content",
+          "hash": "184ddc11e5f9b0526c8e10db9689c9d58c6ff0e3a682bae22ba4553b3786bf87"
+        },
+        "code-block-footer": {
+          "className": "tcn-code-block-footer",
+          "hash": "c8a22af8c571623e452f179466be1f57909cf6d08487a25646c39981d4096a01"
+        }
+      },
+      "cva": {
+        "codeBlockVariants": {
+          "base": {
+            "className": "tcn-code-block",
+            "hash": "f91658cca160b810b7b3c314f2a3c8331dcaf476310ccb4cfebca767c3da2757"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-code-block-default",
+                "hash": "8abfcf74b6f5d9a54f6ea6942f82457aedc4dc4f73cd0dce36c41e0f3ecc7c2b"
+              },
+              "destructive": {
+                "className": "tcn-code-block-destructive",
+                "aliases": [
+                  "tcn-code-block-danger"
+                ],
+                "hash": "e17e0792ac2fd7dd877ef1afddc9eac9afae272631d8a1146303a462be44da6b"
+              }
+            }
+          }
+        },
+        "codeBlockLineVariants": {
+          "base": {
+            "className": "tcn-code-block-line",
+            "hash": "818defd9bf1ebf400c4c0bccdbbb971d7cef03e19868b7675d82ab9bcf797433"
+          },
+          "variants": {
+            "variant": {
+              "added": {
+                "className": "tcn-code-block-line-added",
+                "hash": "48901ea0358699ee5fe50a93583f9bc2744edd4a7811ff94ef0f24b7807780b4"
+              },
+              "removed": {
+                "className": "tcn-code-block-line-removed",
+                "hash": "6a1d424f5d44cef5a8f9a08cb51322c60e5414b14bd2aa0d68cf43fc1a7b3a68"
+              },
+              "highlighted": {
+                "className": "tcn-code-block-line-highlighted",
+                "hash": "87ecb59f2d2d44e845f2f5e390eec7a9d28a1b4576d5636269fad008230210e0"
+              }
+            }
+          }
+        }
+      }
+    },
+    "collapsible": {
+      "title": "Collapsible",
+      "description": "Base UI collapsible component styled with concise .tcn-* classes.",
+      "slots": {}
+    },
+    "combobox": {
+      "title": "Combobox",
+      "description": "Base UI combobox component styled with concise .tcn-* classes.",
+      "slots": {
+        "combobox-trigger": {
+          "className": "tcn-combobox-trigger",
+          "hash": "eb5ef2dbc2d434b15a90f224756f81896a651e55fe0d68cebf79e09ea8cd1e6e"
+        },
+        "input-group-button": {
+          "className": "tcn-input-group-button",
+          "hash": "fd637fc1cc9a31917cbff2283405f716c8496012ec9d1afddbb19f28a73cccbb"
+        },
+        "combobox-content": {
+          "className": "tcn-combobox-content",
+          "hash": "49d3ea52b11c10578c0049477eca6f158b6a4ce20111858dbe243ea1a60edd53"
+        },
+        "combobox-list": {
+          "className": "tcn-combobox-list",
+          "hash": "85bac11dab1e559fe66632e2394f165daf57cd94a87fcf50d673bd91160a3fe3"
+        },
+        "combobox-item": {
+          "className": "tcn-combobox-item",
+          "hash": "4277be9e77a8a1097387bdef21f1c78b95768a45567b8741f51e835404272e86"
+        },
+        "combobox-label": {
+          "className": "tcn-combobox-label",
+          "hash": "d9f047cb294c547dcf0cf19e5f8bbcfe340bc69d4f374957a5a6749657dbf322"
+        },
+        "combobox-empty": {
+          "className": "tcn-combobox-empty",
+          "hash": "a209fe41cf08953abdd8e3b5fd15676fff6085524e19d53b83786aa90039e1d8"
+        },
+        "combobox-separator": {
+          "className": "tcn-combobox-separator",
+          "hash": "b833d8d0759c838a035317eada7dc6140297c70515f60f9cfd48b514660f7ac1"
+        },
+        "combobox-chips": {
+          "className": "tcn-combobox-chips",
+          "hash": "1089c90e2ec3555778e068665a22ee61883057c0c7fab2197e8727bb24d763c9"
+        },
+        "combobox-chip": {
+          "className": "tcn-combobox-chip",
+          "hash": "10bda8aa99d2619169a994e9b320e2897eda25181417d8b29f8b658ccaae845e"
+        },
+        "combobox-chip-remove": {
+          "className": "tcn-combobox-chip-remove",
+          "hash": "c7ea03e8bbd956bf34fb862f63df8bc4d32a4ffb8a2d906691ed3d9f88724487"
+        },
+        "combobox-chip-input": {
+          "className": "tcn-combobox-chip-input",
+          "hash": "70e72997260e8b34d7b93abc54e9f0a7417d4e366319b066fad5face37becad0"
+        }
+      }
+    },
+    "command": {
+      "title": "Command",
+      "description": "Base UI command component styled with concise .tcn-* classes.",
+      "slots": {
+        "command": {
+          "className": "tcn-command",
+          "hash": "47386f14346b4f39662308d381b434734d6c375c18dfce0855e082a9be31d073"
+        },
+        "command-input-wrapper": {
+          "className": "tcn-command-input-wrapper",
+          "hash": "8c85b015ccae2ad37076b1e90188795e8f19dc0e2f070c41d9047c8845e01375"
+        },
+        "command-input": {
+          "className": "tcn-command-input",
+          "hash": "add3bb65119af9f1e2979214298af81fd08aafed253d952b250b7f304507c609"
+        },
+        "command-list": {
+          "className": "tcn-command-list",
+          "hash": "9b74a18aa0f064f279f982de496127efebb90d2814b459924a304cde340c1307"
+        },
+        "command-empty": {
+          "className": "tcn-command-empty",
+          "hash": "f16a092fc24fffd6f03a1038cd3e44c0b64b8209135cdba3d5a38a848d555657"
+        },
+        "command-group": {
+          "className": "tcn-command-group",
+          "hash": "0d6b647552da428eda8e2365e2c801479aaf21791a14b3f857807bae586e2d12"
+        },
+        "command-separator": {
+          "className": "tcn-command-separator",
+          "hash": "d8c90833a3a70ce2865aaec19075a3967efbe1dfa6ab9ff7956bd3aed15f7ce5"
+        },
+        "command-item": {
+          "className": "tcn-command-item",
+          "hash": "ee36624918753c77b6421cf964698df0132753ce239369acf1365d5c6010e20f"
+        },
+        "command-shortcut": {
+          "className": "tcn-command-shortcut",
+          "hash": "61a1b26e8a31844f26fa17fd3fb8faee9c2e5f7cc600355de60bb9e7f67a4b09"
+        }
+      }
+    },
+    "context-menu": {
+      "title": "Context Menu",
+      "description": "Base UI context menu component styled with concise .tcn-* classes.",
+      "slots": {
+        "context-menu-trigger": {
+          "className": "tcn-context-menu-trigger",
+          "hash": "78905c9e865c348562a49df25fce22d4ede00bd1b06df019b76f6227ff97a2e3"
+        },
+        "context-menu-content": {
+          "className": "tcn-context-menu-content",
+          "hash": "fce819064ecb41eba333f3da589d8b95b0308727642c0f15356a5f6255063364"
+        },
+        "context-menu-label": {
+          "className": "tcn-context-menu-label",
+          "hash": "496f18bb1e78d955c02b1aad533cee5c2e69501c3ea74f1f3644a92cce7b6a1e"
+        },
+        "context-menu-item": {
+          "className": "tcn-context-menu-item",
+          "hash": "1fdc3d2fb348624b0a017ef9902b71c8682685cb48e6d346f853d973cdd7eb04"
+        },
+        "context-menu-sub-trigger": {
+          "className": "tcn-context-menu-sub-trigger",
+          "hash": "8b9cb375cc637dd4e3a9544e66182e8a65e577ec348e0a6c9e330c7f84c91534"
+        },
+        "context-menu-sub-content": {
+          "className": "tcn-context-menu-sub-content",
+          "hash": "0d4ca75de41c9f540b3c4c6fbb6847f54d880ef0fe2e09763461c07df1acfb78"
+        },
+        "context-menu-checkbox-item": {
+          "className": "tcn-context-menu-checkbox-item",
+          "hash": "ffe440672e6a535a28a4e68888dc7afde615dab35f735ad66ce1ab4a9212ea1e"
+        },
+        "context-menu-radio-item": {
+          "className": "tcn-context-menu-radio-item",
+          "hash": "ffe440672e6a535a28a4e68888dc7afde615dab35f735ad66ce1ab4a9212ea1e"
+        },
+        "context-menu-separator": {
+          "className": "tcn-context-menu-separator",
+          "hash": "b833d8d0759c838a035317eada7dc6140297c70515f60f9cfd48b514660f7ac1"
+        },
+        "context-menu-shortcut": {
+          "className": "tcn-context-menu-shortcut",
+          "hash": "f11c335f5e92344f420782249ff0ccc9179e93de18a36866a470e40bb4bef038"
+        }
+      }
+    },
+    "direction": {
+      "title": "Direction",
+      "description": "Base UI direction component styled with concise .tcn-* classes.",
+      "slots": {}
+    },
+    "drawer": {
+      "title": "Drawer",
+      "description": "Base UI drawer component styled with concise .tcn-* classes.",
+      "slots": {
+        "drawer-overlay": {
+          "className": "tcn-drawer-overlay",
+          "hash": "cd8187af0d767c85570f6e658abaa859f32163b1056d2a6a0359b885adcf4f1f"
+        },
+        "drawer-swipe-handle": {
+          "className": "tcn-drawer-swipe-handle",
+          "hash": "85665f9c34473489afd7570621e97019d15af9dde5ff81158a3eab714b95375a"
+        },
+        "drawer-viewport": {
+          "className": "tcn-drawer-viewport",
+          "hash": "613740e8341d0086d7526cb258c71744c26bd49065011325d70297997ff34418"
+        },
+        "drawer-popup": {
+          "className": "tcn-drawer-popup",
+          "hash": "87117c01fb5c898f3b19abf1a686fbe421f28804e2a4a02de9ad39e3b106f5a0"
+        },
+        "drawer-content": {
+          "className": "tcn-drawer-content",
+          "hash": "81b0a67b96101ac3e32c88c5a5646508094d991e29f802c1ff46463e3e9159b5"
+        },
+        "drawer-header": {
+          "className": "tcn-drawer-header",
+          "hash": "c828c797047cbe2de1a119d6fe8ccaf7f561fd18a582c27d0145e0249cb02e6b"
+        },
+        "drawer-footer": {
+          "className": "tcn-drawer-footer",
+          "hash": "c2b7f470092e32c193c7c963486e39f52068aa9cff83d67809f8da00213d7a39"
+        },
+        "drawer-title": {
+          "className": "tcn-drawer-title",
+          "hash": "c3996220ae04a4d671ea287bfe595a261abc9bc939be8bbc09d0e8d38725b090"
+        },
+        "drawer-description": {
+          "className": "tcn-drawer-description",
+          "hash": "150ada9da2b9e2bde01b8f30dc534aa226086e75e783d67f0259a9eba14294d7"
+        }
+      }
+    },
+    "dropdown-menu": {
+      "title": "Dropdown Menu",
+      "description": "Base UI dropdown menu component styled with concise .tcn-* classes.",
+      "slots": {
+        "dropdown-menu-content": {
+          "className": "tcn-dropdown-menu",
+          "aliases": [
+            "tcn-dropdown-menu-content"
+          ],
+          "hash": "5590f4436b26165fa737531eaf50e086eed4c1e713eb97d26daf7bc639e167fe"
+        },
+        "dropdown-menu-label": {
+          "className": "tcn-dropdown-header",
+          "aliases": [
+            "tcn-dropdown-menu-label"
+          ],
+          "hash": "496f18bb1e78d955c02b1aad533cee5c2e69501c3ea74f1f3644a92cce7b6a1e"
+        },
+        "dropdown-menu-item": {
+          "className": "tcn-dropdown-item",
+          "aliases": [
+            "tcn-dropdown-menu-item"
+          ],
+          "hash": "65eebe26e9a2359558a6ecf196bcf636cb6598bcf5f8ff417d43d57551afa2d6"
+        },
+        "dropdown-menu-sub-trigger": {
+          "className": "tcn-dropdown-menu-sub-trigger",
+          "hash": "9341e096eb4edabc75b59be854f1fdcd6505f399c9b33a666cbda3630e359e6b"
+        },
+        "dropdown-menu-sub-content": {
+          "className": "tcn-dropdown-menu-sub-content",
+          "hash": "5157287483b6c9512c933b26b00f8eabdcf58726974b275a253ce51e36f0a693"
+        },
+        "dropdown-menu-checkbox-item": {
+          "className": "tcn-dropdown-menu-checkbox-item",
+          "hash": "645af9fc06d3ad7a2d8391d919c765a263681fa6fade11e720de112a8bebd3e9"
+        },
+        "dropdown-menu-checkbox-item-indicator": {
+          "className": "tcn-dropdown-menu-checkbox-item-indicator",
+          "hash": "02f14a77003d36869a362b7daaaab52884fc493cb3dc00f3c26e00f68d7fa204"
+        },
+        "dropdown-menu-radio-item": {
+          "className": "tcn-dropdown-menu-radio-item",
+          "hash": "645af9fc06d3ad7a2d8391d919c765a263681fa6fade11e720de112a8bebd3e9"
+        },
+        "dropdown-menu-radio-item-indicator": {
+          "className": "tcn-dropdown-menu-radio-item-indicator",
+          "hash": "02f14a77003d36869a362b7daaaab52884fc493cb3dc00f3c26e00f68d7fa204"
+        },
+        "dropdown-menu-separator": {
+          "className": "tcn-dropdown-divider",
+          "aliases": [
+            "tcn-dropdown-menu-separator"
+          ],
+          "hash": "b833d8d0759c838a035317eada7dc6140297c70515f60f9cfd48b514660f7ac1"
+        },
+        "dropdown-menu-shortcut": {
+          "className": "tcn-dropdown-menu-shortcut",
+          "hash": "658c62981c84caa67d64fdd359950a9e4f07abe384671022e558187c902dacce"
+        }
+      }
+    },
+    "empty": {
+      "title": "Empty",
+      "description": "Base UI empty component styled with concise .tcn-* classes.",
+      "slots": {
+        "empty": {
+          "className": "tcn-empty",
+          "hash": "3fc2d449adb3ef775d8de354325d9a4e14993d861b666c152bf79ba41bed473e"
+        },
+        "empty-header": {
+          "className": "tcn-empty-header",
+          "hash": "40412ae90612b2baaa1595a9176406eb890493f77a3bc77030d7707eb5a92ee7"
+        },
+        "empty-title": {
+          "className": "tcn-empty-title",
+          "hash": "78c27e80af9521ed26cc542b3bbf899762cc5b87bae27a122920274279ac3c1f"
+        },
+        "empty-description": {
+          "className": "tcn-empty-description",
+          "hash": "09aa4299e34168a72c0b5c930c2127d4e6a7294c1b95a6b7961c425761699984"
+        },
+        "empty-content": {
+          "className": "tcn-empty-content",
+          "hash": "fd52e472fa22a0976793c5d00a7605e36d58277f6f77f1221ed3ac7fd77e3834"
+        }
+      },
+      "cva": {
+        "emptyMediaVariants": {
+          "base": {
+            "className": "tcn-empty-media",
+            "hash": "f29842bd32b3dc8b6449f16752b4c5dae2c794fd3125aba207396ff8112312a9"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-empty-media-default",
+                "hash": "8fca9236d1910129b4e17f9bf63cdcf650f00986942f9d545d7c39587fa0e0a6"
+              },
+              "icon": {
+                "className": "tcn-empty-media-icon",
+                "hash": "2eb39d3e309da0d28964fa02ccf138d34fee6507ae0547e3fcba8de2fada713d"
+              }
+            }
+          }
+        }
+      }
+    },
+    "field": {
+      "title": "Field",
+      "description": "Base UI field component styled with concise .tcn-* classes.",
+      "slots": {
+        "field-set": {
+          "className": "tcn-field-set",
+          "hash": "e2b901707436ba9542e5578a48c0598ae4cdb772ac5c8dbbb7eaa1813e672e05"
+        },
+        "field-legend": {
+          "className": "tcn-field-legend",
+          "hash": "a3135d11d20aed6ab22800af7efb1fa4be179cbfad0847c0910474e20df0ecb3"
+        },
+        "field-group": {
+          "className": "tcn-field-group",
+          "hash": "ebb02012084b88e322ada69ae179c5f895e99e8273bea110baf8e49fa9953715"
+        },
+        "field-content": {
+          "className": "tcn-field-content",
+          "hash": "a5fb8ed1020cdfce366f9185a605446f95345618857630fc79441d9007af1388"
+        },
+        "field-label": {
+          "className": "tcn-field-label",
+          "hash": "b9bc8b96741822375ab87cfb1cd1e2848813008be44386de49d7156098853ee9"
+        },
+        "field-label#2": {
+          "className": "tcn-field-label-2",
+          "hash": "902053f07e0a0ead523b3961ccc6d9e2c1bd5e7d2b9e3ed756710f23c90e33b2"
+        },
+        "field-description": {
+          "className": "tcn-field-description",
+          "hash": "c06572af09dff3087e447efe0e18f50491b5d3e27e878a3086e8ee846068e8b2"
+        },
+        "field-separator": {
+          "className": "tcn-field-separator",
+          "hash": "11e21dc44feb364616ea1324bad53b7c8bbdd89f1ec28fd7378514c3080ce19d"
+        },
+        "field-separator-content": {
+          "className": "tcn-field-separator-content",
+          "hash": "13f1f7afb3afbda6406e4218712ec03dcd93e1a812cf8fa5bd7052f7a2a0c519"
+        },
+        "field-error": {
+          "className": "tcn-field-error",
+          "hash": "2ecd3d12c163686116c336a1e1e46ba67204f548a99472383e522e69175421f8"
+        }
+      },
+      "cva": {
+        "fieldVariants": {
+          "base": {
+            "className": "tcn-field",
+            "hash": "e6bea754cdd976aaa07f67f38a439ad1cf7a9943ad1f43d56877e15ff4560d22"
+          },
+          "variants": {
+            "orientation": {
+              "vertical": {
+                "className": "tcn-field-orientation-vertical",
+                "hash": "b4a99b85ea639ca1acbfe7a9d2988aa147721713944261e5663f952792974edb"
+              },
+              "horizontal": {
+                "className": "tcn-field-orientation-horizontal",
+                "hash": "8cdb87b96e64153fcb0a2ea93ea73846b349b197997035318f78d4bc50df8487"
+              },
+              "responsive": {
+                "className": "tcn-field-orientation-responsive",
+                "hash": "d2f022a379df6aa993ac4aba7424db4b01256b3c4e988b92363f2c468c661482"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hover-card": {
+      "title": "Hover Card",
+      "description": "Base UI hover card component styled with concise .tcn-* classes.",
+      "slots": {
+        "hover-card-content": {
+          "className": "tcn-hover-card-content",
+          "hash": "428030815d990269e074ff003b39b5c02d1a80c2bb4919074e5c795ceeb6d474"
+        }
+      }
+    },
+    "input-group": {
+      "title": "Input Group",
+      "description": "Base UI input group component styled with concise .tcn-* classes.",
+      "slots": {
+        "input-group": {
+          "className": "tcn-input-group",
+          "hash": "0bef96898b14d4b4614d602b81b5c2dd10e22dda23339bdde1842dfd38f484ea"
+        },
+        "input-group-control": {
+          "className": "tcn-input-group-control",
+          "hash": "35205ae46d4bc2446a62d4be0f5c4e1686af11b125c211a85376c85e1adc3ff4"
+        },
+        "input-group-control#2": {
+          "className": "tcn-input-group-control-2",
+          "hash": "5d5f68a6bd03e3cec927a2a2122d8c5a8db8ad84babf379d6aba8fa6feecc18c"
+        }
+      },
+      "cva": {
+        "inputGroupAddonVariants": {
+          "base": {
+            "className": "tcn-input-group-text",
+            "aliases": [
+              "tcn-input-group-addon"
+            ],
+            "hash": "eca099c0f88889817cf48c123bdc08871a3974db93101af67cf165cf6ed5ffb5"
+          },
+          "variants": {
+            "align": {
+              "inline-start": {
+                "className": "tcn-input-group-text-align-inline-start",
+                "hash": "cdc2ebd0ac3e751c15b9654c6622a6dbac0b991098b951f8ce342db72c9a0204"
+              },
+              "inline-end": {
+                "className": "tcn-input-group-text-align-inline-end",
+                "hash": "4ba87033174269ec32c84fe3ee9295c68e2ce53743053deb50cd5e3e71919ebd"
+              },
+              "block-start": {
+                "className": "tcn-input-group-text-align-block-start",
+                "hash": "2be822c117cd0942720fae55dc16c952425c6d56319a4627d601a9ec3fc843bd"
+              },
+              "block-end": {
+                "className": "tcn-input-group-text-align-block-end",
+                "hash": "32863e98cd6dd7680b4ab59476834932368325d2309fa3e97012d3eb949016d6"
+              }
+            }
+          }
+        },
+        "inputGroupButtonVariants": {
+          "base": {
+            "className": "tcn-input-group-button-2",
+            "hash": "089d7adb650e7616cbbb5297b7d611e522e0dc4db0724d86b52c195be7b7035a"
+          },
+          "variants": {
+            "size": {
+              "xs": {
+                "className": "tcn-input-group-button-2-xs",
+                "hash": "5c6425985f25894dd3ed3619de2a033b820079633ad8d6cf76a0976ab53a998b"
+              },
+              "icon-xs": {
+                "className": "tcn-input-group-button-2-icon-xs",
+                "hash": "5e50ef7b6853a43c84dc75b12e43fe60f3e1699ae66f3dd1c87bc62165af0910"
+              },
+              "icon-sm": {
+                "className": "tcn-input-group-button-2-icon-sm",
+                "hash": "52c4e146fa406340eda78591f808015665482d70b93fccddfc576df80dd890a2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "input-otp": {
+      "title": "Input Otp",
+      "description": "Base UI input otp component styled with concise .tcn-* classes.",
+      "slots": {
+        "input-otp": {
+          "className": "tcn-input-otp",
+          "hash": "db567af109b71bd8a92e8c3fb3ff1c710b735e3a98480742af052a91e87f69c5"
+        },
+        "input-otp-group": {
+          "className": "tcn-input-otp-group",
+          "hash": "26942bc69b521da6446746257e89b59eebc47f256c3df5ae95411efc5da579b7"
+        },
+        "input-otp-slot": {
+          "className": "tcn-input-otp-slot",
+          "hash": "f1c26ea7493272d42a3f8c5558ad0f911ccb55e76e019e51c0f643e48c49e1a7"
+        },
+        "input-otp-separator": {
+          "className": "tcn-input-otp-separator",
+          "hash": "10357a08d23dead9c1e076203c8fbecce44b209ed208d4b97b8f91a23d840ec1"
+        }
+      }
+    },
+    "item": {
+      "title": "Item",
+      "description": "Base UI item component styled with concise .tcn-* classes.",
+      "slots": {
+        "item-group": {
+          "className": "tcn-item-group",
+          "hash": "6c95d3d575fd704ecd6c61417334597637fa3a0fbba9b1167c48cb326bc9ee6e"
+        },
+        "item-separator": {
+          "className": "tcn-item-separator",
+          "hash": "9d9e0586f5e3ee8370405d12fbe393ccc283139edc90cf8e40f0271c0861b375"
+        },
+        "item-content": {
+          "className": "tcn-item-content",
+          "hash": "e3847f59cedd0ec37b7eeefd6d09ec670b2e587c31c00bf6896814234d069ded"
+        },
+        "item-title": {
+          "className": "tcn-item-title",
+          "hash": "68b1018a4d223e3c50c05c6249b8415502d931d2a84a0c5b4bc8f1818c3cea3a"
+        },
+        "item-description": {
+          "className": "tcn-item-description",
+          "hash": "5cf7ab37160cc4a5eb3de13a2c880950197b4907075e525ee68ce607ba635a45"
+        },
+        "item-actions": {
+          "className": "tcn-item-actions",
+          "hash": "00ebb85df64aceb1f25d88ca54325eaa6f4cfad0b1945be2dd3554be0a40d54b"
+        },
+        "item-header": {
+          "className": "tcn-item-header",
+          "hash": "c54ee63534adcc03ac4c4164f5a6fa59c8174eca1d2533439274eb1c336b92cd"
+        },
+        "item-footer": {
+          "className": "tcn-item-footer",
+          "hash": "c54ee63534adcc03ac4c4164f5a6fa59c8174eca1d2533439274eb1c336b92cd"
+        }
+      },
+      "cva": {
+        "itemVariants": {
+          "base": {
+            "className": "tcn-item",
+            "hash": "a641c1b6bdac069ae6cd245a8b9b81a226ba9a3ce04b99677dfbf7ea66ba4e26"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-item-default",
+                "hash": "e9c0d2f3599ed5d551fbd4801d71f7c856da6e7dc9b5d1cc6b99a854a97bd6d1"
+              },
+              "outline": {
+                "className": "tcn-item-outline",
+                "hash": "b1e6016d4f99eae2a2da27c96d3d8e51d1ce93b26d4748c5289b545d27174997"
+              },
+              "muted": {
+                "className": "tcn-item-muted",
+                "hash": "e6518f08076c685b427417960d15762b1af3617d295ab8ff8417a86df7569e02"
+              }
+            },
+            "size": {
+              "default": {
+                "className": "tcn-item-default-2",
+                "hash": "e0c4a2d528400fcafeb51ebcde2b6e2ef46bd1949a6d66578eb660f86af33a4a"
+              },
+              "sm": {
+                "className": "tcn-item-sm",
+                "hash": "e0c4a2d528400fcafeb51ebcde2b6e2ef46bd1949a6d66578eb660f86af33a4a"
+              },
+              "xs": {
+                "className": "tcn-item-xs",
+                "hash": "2107bbd22cc92062ab3aac5d23ec4be10c0c7f408822dc4cadfc760ed84076ff"
+              }
+            }
+          }
+        },
+        "itemMediaVariants": {
+          "base": {
+            "className": "tcn-item-media",
+            "hash": "cc4d6cfa53a12db86700e71b73fb3fdcbaff9de46c9a1bf81be7787265352151"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-item-media-default",
+                "hash": "8fca9236d1910129b4e17f9bf63cdcf650f00986942f9d545d7c39587fa0e0a6"
+              },
+              "icon": {
+                "className": "tcn-item-media-icon",
+                "hash": "eb5ef2dbc2d434b15a90f224756f81896a651e55fe0d68cebf79e09ea8cd1e6e"
+              },
+              "image": {
+                "className": "tcn-item-media-image",
+                "hash": "4f7d6a0b95ee4fab7057fcfe6e8bed7ca8439ce676df9869f221ba8e610c224b"
+              }
+            }
+          }
+        }
+      }
+    },
+    "kbd": {
+      "title": "Kbd",
+      "description": "Base UI kbd component styled with concise .tcn-* classes.",
+      "slots": {
+        "kbd": {
+          "className": "tcn-kbd",
+          "hash": "baf3b4f45baee932646ea144550a06ec2fb0ef3ec8e6bc5d83f1ce15bfdc22e3"
+        },
+        "kbd-group": {
+          "className": "tcn-kbd-group",
+          "hash": "ddea5aaeb2e37d79e57d8577ac38e1002b3aea40477aac57e085b946196c674f"
+        }
+      }
+    },
+    "label": {
+      "title": "Label",
+      "description": "Base UI label component styled with concise .tcn-* classes.",
+      "slots": {
+        "label": {
+          "className": "tcn-form-label",
+          "aliases": [
+            "tcn-label"
+          ],
+          "hash": "edd268861c4d88a7631be501b9e55304179415ceb236ce4d59a1785f3a40b2ca"
+        }
+      }
+    },
+    "marker": {
+      "title": "Marker",
+      "description": "Base UI marker component styled with concise .tcn-* classes.",
+      "slots": {
+        "marker-icon": {
+          "className": "tcn-marker-icon",
+          "hash": "2b5cd007d5a6fbeefef6c5b8c3f9237acab5c5a5c6d5ad723358d7bc04781a76"
+        },
+        "marker-content": {
+          "className": "tcn-marker-content",
+          "hash": "a163354980be8bbae9535e11c5603746ec7daeccc38bc51c43e999826315c6bd"
+        }
+      },
+      "cva": {
+        "markerVariants": {
+          "base": {
+            "className": "tcn-marker",
+            "hash": "e2e644ff7af11257344442e032c55932d35b3236ab4343dcec4ac1b141c283cf"
+          },
+          "variants": {
+            "variant": {
+              "separator": {
+                "className": "tcn-marker-separator",
+                "hash": "907a27af7ae7916c403101353b4730e48a326cb0e6f36d9176549910d8e93611"
+              },
+              "border": {
+                "className": "tcn-marker-border",
+                "hash": "3503f5eec3d6d37e669152a19059626a552b4a3fe799309e24930eb8f10a5124"
+              }
+            }
+          }
+        }
+      }
+    },
+    "menubar": {
+      "title": "Menubar",
+      "description": "Base UI menubar component styled with concise .tcn-* classes.",
+      "slots": {
+        "menubar": {
+          "className": "tcn-menubar",
+          "hash": "e580823613206f232670e2d46bb2f20cadce13b44ed30fb11a07f091dac1f568"
+        },
+        "menubar-trigger": {
+          "className": "tcn-menubar-trigger",
+          "hash": "bc7f7775fc4e08ccd520f85c5a232739b841653699cd070f1a6ea0ae95daace5"
+        },
+        "menubar-content": {
+          "className": "tcn-menubar-content",
+          "hash": "ea7c6d315733ac59d859b708b18727e585266fa73ad7c59fcf4c5d5976c9bf48"
+        },
+        "menubar-item": {
+          "className": "tcn-menubar-item",
+          "hash": "e230cd814ebefc02889b2437e89c263f5b5d232f751db1f66f4e3e8ef43036df"
+        },
+        "menubar-checkbox-item": {
+          "className": "tcn-menubar-checkbox-item",
+          "hash": "85d2e236bdc30d986a4eadb25b62eaa4ab1d174ecc77005003a8d8e58c52b8ee"
+        },
+        "menubar-radio-item": {
+          "className": "tcn-menubar-radio-item",
+          "hash": "e7b52e48a92c7c11a07eb9596a46afdcb976eeb0113c833cc1c3f0bed868ed94"
+        },
+        "menubar-label": {
+          "className": "tcn-menubar-label",
+          "hash": "9d835eb6923328a29828a3b7ede6383f2fcf28d3f285fc990124acb801a4f47d"
+        },
+        "menubar-separator": {
+          "className": "tcn-menubar-separator",
+          "hash": "b833d8d0759c838a035317eada7dc6140297c70515f60f9cfd48b514660f7ac1"
+        },
+        "menubar-shortcut": {
+          "className": "tcn-menubar-shortcut",
+          "hash": "18e8020641553a5c7e947baaeb51be96e48e035c751db556e78f46da9e815be1"
+        },
+        "menubar-sub-trigger": {
+          "className": "tcn-menubar-sub-trigger",
+          "hash": "6a725e5b07c8c61823e9af3a4d4db179d59e62ac1b885e7b1b5e3c6e8f172bb7"
+        },
+        "menubar-sub-content": {
+          "className": "tcn-menubar-sub-content",
+          "hash": "ad5b57dad224cf56eca7cab7d1ec47a2843d92d0b5325a0a12ad0879a658dcc0"
+        }
+      }
+    },
+    "message": {
+      "title": "Message",
+      "description": "Base UI message component styled with concise .tcn-* classes.",
+      "slots": {
+        "message-group": {
+          "className": "tcn-message-group",
+          "hash": "27248d7d68b04baf34d12a67783f8e6c0cd8d3fca7efc20f041f7b6496aad434"
+        },
+        "message": {
+          "className": "tcn-message",
+          "hash": "caef560d2fd57ad65c4ed3c2f0846dbcabfd91e108183f8acff955e0322c4ee7"
+        },
+        "message-avatar": {
+          "className": "tcn-message-avatar",
+          "hash": "a5679373a7f5e21c447e4d75b03caa827b7a5c37549cb1ca2d843601cdf124f2"
+        },
+        "message-content": {
+          "className": "tcn-message-content",
+          "hash": "55a07316dd4859673f6c2cabe20068a3fbd97afd45038f58fb424e99e70a1dfa"
+        },
+        "message-header": {
+          "className": "tcn-message-header",
+          "hash": "3b220f57d910c4785f246315a006c71207cc47175ab87aa8edf7f5b9d341082e"
+        },
+        "message-footer": {
+          "className": "tcn-message-footer",
+          "hash": "37109247b4115a874f334eb01e6c5e414705183556dfd88fea5c1c392c481dc8"
+        }
+      }
+    },
+    "message-scroller": {
+      "title": "Message Scroller",
+      "description": "Base UI message scroller component styled with concise .tcn-* classes.",
+      "slots": {
+        "message-scroller": {
+          "className": "tcn-message-scroller",
+          "hash": "5cbb082143ba193dd31b5e372472a407600b5025e1dd45f770862f3f087eb2f7"
+        },
+        "message-scroller-viewport": {
+          "className": "tcn-message-scroller-viewport",
+          "hash": "f941f5d6ddb3c67be85c239aa76444c3cf9527e1cc45e37d87a1e5a04dc87128"
+        },
+        "message-scroller-content": {
+          "className": "tcn-message-scroller-content",
+          "hash": "a918a2b834ab34056d2f9c37448626409244cd9411e235663de62a046ebb8c54"
+        },
+        "message-scroller-item": {
+          "className": "tcn-message-scroller-item",
+          "hash": "9d247f9c1554314e88dbb905661d5f460ae32dcb840c212ebce590ee8658f51a"
+        },
+        "message-scroller-button": {
+          "className": "tcn-message-scroller-button",
+          "hash": "ac39e1d4133cbe26d6010902dfb534dd59c07eefaf26733b2b95861816a43849"
+        }
+      }
+    },
+    "native-select": {
+      "title": "Native Select",
+      "description": "Base UI native select component styled with concise .tcn-* classes.",
+      "slots": {
+        "native-select-wrapper": {
+          "className": "tcn-native-select-wrapper",
+          "hash": "9e7f9ba0770997aaf96c1fda53dbcebc35af8c0227ec462995ced3cc78686060"
+        },
+        "native-select": {
+          "className": "tcn-native-select",
+          "hash": "8cbe59e31513605ce82f7b9a57ed7b0c583b02fa385534d71fb47df8cc7d93f4"
+        },
+        "native-select-icon": {
+          "className": "tcn-native-select-icon",
+          "hash": "b8e0fcd9d2d2a1d5afb7f1f7231c5c0b4ca612ccf516908a1ffaf3a20a6edf1f"
+        },
+        "native-select-option": {
+          "className": "tcn-native-select-option",
+          "hash": "4389a8650e93f52028b69ba0eb53734d70f33143c3eec1921af032ff0d329990"
+        },
+        "native-select-optgroup": {
+          "className": "tcn-native-select-optgroup",
+          "hash": "4389a8650e93f52028b69ba0eb53734d70f33143c3eec1921af032ff0d329990"
+        }
+      }
+    },
+    "navigation-menu": {
+      "title": "Navigation Menu",
+      "description": "Base UI navigation menu component styled with concise .tcn-* classes.",
+      "slots": {
+        "navigation-menu": {
+          "className": "tcn-navigation-menu",
+          "hash": "90a257be749b42fc4fbabfbf0b7ed6908fb1aa5b94576066ac26d3e1074b900d"
+        },
+        "navigation-menu-list": {
+          "className": "tcn-navigation-menu-list",
+          "hash": "c90573aec7265908bf541ef956570fd77e0a1166d38187ae444e5fb86a2c540e"
+        },
+        "navigation-menu-item": {
+          "className": "tcn-navigation-menu-item",
+          "hash": "d2d9e1f13413d3e07064d629ac3341a6e1d6a5eb0895e76a3c66df19307a56f0"
+        },
+        "navigation-menu-content": {
+          "className": "tcn-navigation-menu-content",
+          "hash": "102f940c6b04d8f4700f58fa92d1e2b3c1db9390b44ab3a2bbdaa979081736cb"
+        },
+        "navigation-menu-link": {
+          "className": "tcn-navigation-menu-link",
+          "hash": "3b3489577b517bfde8cf7d53a1cf65e2f255e91d996094536e945cef900335da"
+        },
+        "navigation-menu-indicator": {
+          "className": "tcn-navigation-menu-indicator",
+          "hash": "5e91c0e199f53ee4a3a31b11a4b3e0556ee6af03fa973ecd27d7af1c6cdf2b72"
+        }
+      },
+      "cva": {
+        "navigationMenuTriggerStyle": {
+          "base": {
+            "className": "tcn-navigation-menu-trigger",
+            "hash": "1260e2e4768cc5d39cfd9384a5ab5451caf4261a4a2a062400da640f45991d09"
+          }
+        }
+      }
+    },
+    "pagination": {
+      "title": "Pagination",
+      "description": "Base UI pagination component styled with concise .tcn-* classes.",
+      "slots": {
+        "pagination": {
+          "className": "tcn-pagination",
+          "hash": "f86e5e3e896b689eab41d3e621d99eed15fc636914dbbc6993446a2b0a32b3f4"
+        },
+        "pagination-content": {
+          "className": "tcn-pagination-content",
+          "hash": "a95e55b82aa8f417c8b4636e24bcf7d701a9d9af8efbe93f3f97b52f4268121a"
+        },
+        "pagination-ellipsis": {
+          "className": "tcn-pagination-ellipsis",
+          "hash": "a35c07a9faa02d2ae25c65de8749e9194f3470711f90d614935754f8cd8b1a8c"
+        }
+      }
+    },
+    "popover": {
+      "title": "Popover",
+      "description": "Base UI popover component styled with concise .tcn-* classes.",
+      "slots": {
+        "popover-content": {
+          "className": "tcn-popover",
+          "aliases": [
+            "tcn-popover-content"
+          ],
+          "hash": "cbd5b995399f449d204cb951a2cd9423d3842f8c172f30bde8ac6dbf1259fe75"
+        },
+        "popover-header": {
+          "className": "tcn-popover-header",
+          "hash": "8a9c573eb76531880c1418e184c21dded0c8ea97a40c16a3278d793b592305a1"
+        },
+        "popover-title": {
+          "className": "tcn-popover-header-2",
+          "aliases": [
+            "tcn-popover-title"
+          ],
+          "hash": "daaac3fbf55e9eb4e435a89377ebc101927fbeffb7a649e7a75d84a01c5708aa"
+        },
+        "popover-description": {
+          "className": "tcn-popover-description",
+          "hash": "35f35c41d134eef049b4d7f57fdcdaef847c2ea5bf46673c8d9ee628ceebe895"
+        }
+      }
+    },
+    "progress": {
+      "title": "Progress",
+      "description": "Base UI progress component styled with concise .tcn-* classes.",
+      "slots": {
+        "progress": {
+          "className": "tcn-progress",
+          "hash": "b24be85d7932c93ff95850799ed1f2c3c10661942a82c520bec8c3b38a59f656"
+        },
+        "progress-track": {
+          "className": "tcn-progress-track",
+          "hash": "d8b5ca1ce5d571d5349e484edc4ce4c8bc1582a8428b1ca25eb9fe7068ae1010"
+        },
+        "progress-indicator": {
+          "className": "tcn-progress-bar",
+          "aliases": [
+            "tcn-progress-indicator"
+          ],
+          "hash": "e51b28a59852559074cc9acb30b89b937c85586f9f6c39adbf2ce97527d4e697"
+        },
+        "progress-label": {
+          "className": "tcn-progress-label",
+          "hash": "444349becdc044512faf5df016c5aeffb4a8d963bf5e8608b892b7364ea3a92f"
+        },
+        "progress-value": {
+          "className": "tcn-progress-value",
+          "hash": "a3fc53fa95fbe29a20b5fd025af3c17e71e408e485a6e71e51a624a012e8bd85"
+        }
+      }
+    },
+    "questionnaire": {
+      "title": "Questionnaire",
+      "description": "Base UI questionnaire component styled with concise .tcn-* classes.",
+      "slots": {
+        "questionnaire": {
+          "className": "tcn-questionnaire",
+          "hash": "69e157875102ac3018ad94156b555932eb5033ff13ba1e10808b6bf8300118ef"
+        },
+        "questionnaire-progress": {
+          "className": "tcn-questionnaire-progress",
+          "hash": "17cf161429d97f15128d8aae23f99893b2b385e40990b88bfcf5aa300012ae01"
+        },
+        "questionnaire-item": {
+          "className": "tcn-questionnaire-item",
+          "hash": "fe3e81912310fcfb7344d5e76fa21420f9c1c8c4be9e63c09db8bd8fa2998224"
+        },
+        "questionnaire-title": {
+          "className": "tcn-questionnaire-title",
+          "hash": "fbc382dbad6079e6a838a447c29980fad1c4256f234b919335799484084f628c"
+        },
+        "questionnaire-description": {
+          "className": "tcn-questionnaire-description",
+          "hash": "c8a6ffb83398d9362f88dbb05189fa9642edf215e3be5e7251a20f223b45c0d1"
+        },
+        "questionnaire-choices": {
+          "className": "tcn-questionnaire-choices",
+          "hash": "7063164723e07effd82ab100c8516b995c7c074f4c661da9bb67c119bc296522"
+        },
+        "questionnaire-choice": {
+          "className": "tcn-questionnaire-choice",
+          "hash": "c431e454b554e60dcddf915b0d406e679b1b85d2a56cc60d65102e6bd84453fb"
+        },
+        "questionnaire-choice-input": {
+          "className": "tcn-questionnaire-choice-input",
+          "hash": "5348b807b80996822394701d2adff87425e0c3c4f671cd3dc738e4de48d6b8c0"
+        },
+        "questionnaire-choice-indicator": {
+          "className": "tcn-questionnaire-choice-indicator",
+          "hash": "32ae2495f327e47bc5e13aa46b973e5dda74b5661230571ae40f24a07d96ef30"
+        },
+        "questionnaire-choice-indicator-dot": {
+          "className": "tcn-questionnaire-choice-indicator-dot",
+          "hash": "eb8714438ae607d7909c9a04f37ac3c65e95c43b83c05096244da2a12d03c35b"
+        },
+        "questionnaire-choice-indicator-check": {
+          "className": "tcn-questionnaire-choice-indicator-check",
+          "hash": "7a0a4e23abb7c806e339e7ea7749e18f35559ef336d5597410773d6cfb58ec65"
+        },
+        "questionnaire-choice-label": {
+          "className": "tcn-questionnaire-choice-label",
+          "hash": "8f87e2d7bdbbc9ec2caed4bbf0cd644b5f503ed648d7774132ca3c460021e18e"
+        },
+        "questionnaire-choice-shortcut": {
+          "className": "tcn-questionnaire-choice-shortcut",
+          "hash": "8f506d49a1904e037e95a63e80eb3d35079f6bdd461ffcf98b51a4b55fb0442b"
+        },
+        "questionnaire-choice-description": {
+          "className": "tcn-questionnaire-choice-description",
+          "hash": "35f35c41d134eef049b4d7f57fdcdaef847c2ea5bf46673c8d9ee628ceebe895"
+        },
+        "questionnaire-input-wrapper": {
+          "className": "tcn-questionnaire-input-wrapper",
+          "hash": "3d72ee4d52635b8886fcf4f4acea2952389e5d20a725ace6999a258d48f71daf"
+        },
+        "questionnaire-input": {
+          "className": "tcn-questionnaire-input",
+          "hash": "a159febb529e5eac6eff6cf6911dd68b63a4aa04f3c7e0165cf13c24ff98533e"
+        },
+        "questionnaire-error": {
+          "className": "tcn-questionnaire-error",
+          "hash": "f0d687b9b9456cc5d9b44483fee4447a202e6956db0c4f707e0c2c819c0cdf42"
+        },
+        "questionnaire-actions": {
+          "className": "tcn-questionnaire-actions",
+          "hash": "dd2cf60ddd22b302f63969f5e69a402b1ff5e72d4523a086b3cfbeb680b28111"
+        },
+        "questionnaire-previous": {
+          "className": "tcn-questionnaire-previous",
+          "hash": "3553627ccd508ccb9db4e8ff893c387b1e4c0c6e451e2fff267d5009f7bb07a5"
+        },
+        "questionnaire-skip": {
+          "className": "tcn-questionnaire-skip",
+          "hash": "9c1bad497dac7277191a6366281d83a7ed50e3bad74da3143fd9f9653f8cf50e"
+        },
+        "questionnaire-next": {
+          "className": "tcn-questionnaire-next",
+          "hash": "91098da416493c27f131d93a8583362737255628c579a5e1f7cc319c160a1fb8"
+        },
+        "questionnaire-submit": {
+          "className": "tcn-questionnaire-submit",
+          "hash": "91098da416493c27f131d93a8583362737255628c579a5e1f7cc319c160a1fb8"
+        }
+      }
+    },
+    "radio-group": {
+      "title": "Radio Group",
+      "description": "Base UI radio group component styled with concise .tcn-* classes.",
+      "slots": {
+        "radio-group": {
+          "className": "tcn-radio-group",
+          "hash": "40a4bb1f95d5cee983451ac888aa1020c67b6f1e8b75883090efbf0cb48c70b2"
+        },
+        "radio-group-item": {
+          "className": "tcn-form-radio",
+          "aliases": [
+            "tcn-radio-group-item"
+          ],
+          "hash": "d784cc6424b5d9eb34b5991df3dd918cb108c80cdf9cf345a978c143a4f7ef2e"
+        },
+        "radio-group-indicator": {
+          "className": "tcn-radio-group-indicator",
+          "hash": "3047dd204e082486ed71804d84b8096e690fb1072e86fcb9d6f0c5d18b738513"
+        }
+      }
+    },
+    "resizable": {
+      "title": "Resizable",
+      "description": "Base UI resizable component styled with concise .tcn-* classes.",
+      "slots": {
+        "resizable-panel-group": {
+          "className": "tcn-resizable-panel-group",
+          "hash": "a14dc3a6ac52f3d2a9d21b2e9cd9cf0769e7779e48e399c05e266e5224c46dde"
+        },
+        "resizable-handle": {
+          "className": "tcn-resizable-handle",
+          "hash": "2121697db0a95079ad445f660a93dfc463e816a3df7697ba95d13a4b1debb48c"
+        }
+      }
+    },
+    "scroll-area": {
+      "title": "Scroll Area",
+      "description": "Base UI scroll area component styled with concise .tcn-* classes.",
+      "slots": {
+        "scroll-area": {
+          "className": "tcn-scroll-area",
+          "hash": "d2d9e1f13413d3e07064d629ac3341a6e1d6a5eb0895e76a3c66df19307a56f0"
+        },
+        "scroll-area-viewport": {
+          "className": "tcn-scroll-area-viewport",
+          "hash": "c4b78fb86993e0f5ab58b74566d52ab776804edd5fd3d9e248d1a91fd5e1ad4d"
+        },
+        "scroll-area-scrollbar": {
+          "className": "tcn-scroll-area-scrollbar",
+          "hash": "b2ec04ee03e0acaac73db6fa545510cfbd4c33327d0732ff4a71d34bba058969"
+        },
+        "scroll-area-thumb": {
+          "className": "tcn-scroll-area-thumb",
+          "hash": "2b5054879df097f21dac57c345265ec3ce13e7d98183058d142cba9f58cdfafa"
+        }
+      }
+    },
+    "select": {
+      "title": "Select",
+      "description": "Base UI select component styled with concise .tcn-* classes.",
+      "slots": {
+        "select-group": {
+          "className": "tcn-select-group",
+          "hash": "bbd178b32afa967ef0aebeda705aee07c4eb6e6f86e61a4d784f05d9ed696bc3"
+        },
+        "select-value": {
+          "className": "tcn-select-value",
+          "hash": "9431f6df6636332501ccf4db3488cd24ea3deed1a4ab83a50d135d473accf5b3"
+        },
+        "select-trigger": {
+          "className": "tcn-form-select",
+          "aliases": [
+            "tcn-select-trigger"
+          ],
+          "hash": "ece03ea030ed570def9d1bfe067ecbc88bc4a04ef0e43c0b3e0fe6aa64ed6031"
+        },
+        "select-content": {
+          "className": "tcn-select-content",
+          "hash": "11839b70ab4430aeafd2b90d5035e0c5f10598d7580e41fd810097b6a035c47e"
+        },
+        "select-label": {
+          "className": "tcn-select-label",
+          "hash": "6e849bd21e7caf9f57d83fb18c45f221ace194b0ea96d30830423b204dc904f9"
+        },
+        "select-item": {
+          "className": "tcn-select-item",
+          "hash": "fbb896edc6907dbfd361625fe5ae9c76173f7bbd52165f7d8f648b835e067355"
+        },
+        "select-separator": {
+          "className": "tcn-select-separator",
+          "hash": "5e1979664d9fd18735feca3ab0700e515cc0e46a093b5f5dd029fa2a51957ddf"
+        },
+        "select-scroll-up-button": {
+          "className": "tcn-select-scroll-up-button",
+          "hash": "1f124b55f08104ebcf72f208124e5d4ba3a021e33533df66b950f0ac15a0879b"
+        },
+        "select-scroll-down-button": {
+          "className": "tcn-select-scroll-down-button",
+          "hash": "e584945999ad8e6c6907ceb4b830f2832fd0139dccc6eb9e06204c58b5ec4d90"
+        }
+      }
+    },
+    "separator": {
+      "title": "Separator",
+      "description": "Base UI separator component styled with concise .tcn-* classes.",
+      "slots": {
+        "separator": {
+          "className": "tcn-separator",
+          "hash": "37fb7e6f867f31cabcea61b5ca279840cf9991023caaf221ec8743e1b80158bc"
+        }
+      }
+    },
+    "sheet": {
+      "title": "Sheet",
+      "description": "Base UI sheet component styled with concise .tcn-* classes.",
+      "slots": {
+        "sheet-overlay": {
+          "className": "tcn-offcanvas-backdrop",
+          "aliases": [
+            "tcn-sheet-overlay"
+          ],
+          "hash": "e667dd4debb7cbf9c6c1b956bd9dcc318ec4d3ba21822cbee6febeb87252b37b"
+        },
+        "sheet-content": {
+          "className": "tcn-offcanvas",
+          "aliases": [
+            "tcn-sheet-content"
+          ],
+          "hash": "85523cb52dfdc9da9774443fba2dd96bf418294b9f9df0eebfc73ee12027d33c"
+        },
+        "sheet-header": {
+          "className": "tcn-offcanvas-header",
+          "aliases": [
+            "tcn-sheet-header"
+          ],
+          "hash": "924e091814e403b531bac07ced92ddc060a5b9cbab5f6c37c6eb29e61279e5d2"
+        },
+        "sheet-footer": {
+          "className": "tcn-sheet-footer",
+          "hash": "b80975bd2ac64c308a15cdc0d4d0d176abd50c26030941f46e74d7f06cde617a"
+        },
+        "sheet-title": {
+          "className": "tcn-offcanvas-title",
+          "aliases": [
+            "tcn-sheet-title"
+          ],
+          "hash": "c3996220ae04a4d671ea287bfe595a261abc9bc939be8bbc09d0e8d38725b090"
+        },
+        "sheet-description": {
+          "className": "tcn-sheet-description",
+          "hash": "5a72bb168cce8f98ea39e389c01d426a872fe6e17995bb267ba2eec06ef84dad"
+        }
+      }
+    },
+    "sidebar": {
+      "title": "Sidebar",
+      "description": "Base UI sidebar component styled with concise .tcn-* classes.",
+      "slots": {
+        "sidebar-wrapper": {
+          "className": "tcn-sidebar-wrapper",
+          "hash": "2e082d94aaeb5d49f43805a6f33bed41442c984a96f77d074c24a0472f5973d0"
+        },
+        "sidebar": {
+          "className": "tcn-sidebar",
+          "hash": "7493e2ab75897d7e48426f2e7f3ee0bfe17c18dcd215af5bf211f848d6c6e344"
+        },
+        "sidebar#2": {
+          "className": "tcn-sidebar-2",
+          "hash": "c5bc8bb1560df54082c0d32a72f42f5f46c40b71fcb087d5ce3a6b8d84ff1ff2"
+        },
+        "sidebar#3": {
+          "className": "tcn-sidebar-3",
+          "hash": "c32512e337a2f0911a743c6907afadacff567840ec1993b81351e8ab64731a1c"
+        },
+        "sidebar-gap": {
+          "className": "tcn-sidebar-gap",
+          "hash": "5179a34320ddbbf6aa941f6778af58bb6ac7d56b96790f0c55d848cfe4be6f3c"
+        },
+        "sidebar-container": {
+          "className": "tcn-sidebar-container",
+          "hash": "91da825dadd347b36df94622bedec21fb5e5664575f77a919dc3802084cd92bc"
+        },
+        "sidebar-inner": {
+          "className": "tcn-sidebar-inner",
+          "hash": "c87c898990289577ccaf3758e0824c579eefc9e277994ebac5a82d63f54410be"
+        },
+        "sidebar-rail": {
+          "className": "tcn-sidebar-rail",
+          "hash": "b8646047fe7e31108d188fc5c4e545bbe18050d7e9bd7e285433d7c7e84faad4"
+        },
+        "sidebar-inset": {
+          "className": "tcn-sidebar-inset",
+          "hash": "b96300010483ecf327df9a5dc2dd5a95342097c9f2b1b7c1fdcd5ebc74eaff93"
+        },
+        "sidebar-input": {
+          "className": "tcn-sidebar-input",
+          "hash": "cf7f058f2f4090e54f344c8e61da6e0866d3fc98dfa988ce8c0c505d1e3e2703"
+        },
+        "sidebar-header": {
+          "className": "tcn-sidebar-header",
+          "hash": "3ee7f513618503e53e1d7bff2d7a1e286f06e12802e2b3404701f2766abbc3ed"
+        },
+        "sidebar-footer": {
+          "className": "tcn-sidebar-footer",
+          "hash": "3ee7f513618503e53e1d7bff2d7a1e286f06e12802e2b3404701f2766abbc3ed"
+        },
+        "sidebar-separator": {
+          "className": "tcn-sidebar-separator",
+          "hash": "d72fc636acfb04d42db54209b319e99aadc46bdfc0eb48aba0e325f0a22db079"
+        },
+        "sidebar-content": {
+          "className": "tcn-sidebar-content",
+          "hash": "7dc0611e6cac0d812df5cc60addc50f6d683fda6c646fa4b75be17d23c4c224e"
+        },
+        "sidebar-group": {
+          "className": "tcn-sidebar-group",
+          "hash": "72def349c5735cbd1e67dadf2da4fddac2a869ce139dd182a3c32bb16bc167ff"
+        },
+        "sidebar-group-label": {
+          "className": "tcn-sidebar-group-label",
+          "hash": "af46f80b4345e875b5f39ef7bade4f3515c9e88cc09a8564641d48fdb39e8f36"
+        },
+        "sidebar-group-action": {
+          "className": "tcn-sidebar-group-action",
+          "hash": "dcc72275e174ce54b79aaadd655b280e81e1f3b6bab23086470776d44734d1b3"
+        },
+        "sidebar-group-content": {
+          "className": "tcn-sidebar-group-content",
+          "hash": "0d2712d35184a9882082af62bbe8a04a0694f9630c2ec50fe0b88594c89aff87"
+        },
+        "sidebar-menu": {
+          "className": "tcn-sidebar-menu",
+          "hash": "d32305bed4f63d4f556e5e8be190cc8244b6c720a43aa67b11b08ad4348111a4"
+        },
+        "sidebar-menu-item": {
+          "className": "tcn-sidebar-menu-item",
+          "hash": "d2d9e1f13413d3e07064d629ac3341a6e1d6a5eb0895e76a3c66df19307a56f0"
+        },
+        "sidebar-menu-action": {
+          "className": "tcn-sidebar-menu-action",
+          "hash": "07a6f070b9c1f0ae6d332c0ad934559146476c9136971365975b71eba5186697"
+        },
+        "sidebar-menu-badge": {
+          "className": "tcn-sidebar-menu-badge",
+          "hash": "2531cc456f27dd90ff821dcb0c08d6f7daa65ec6dce5047832916db3da25cf2d"
+        },
+        "sidebar-menu-skeleton": {
+          "className": "tcn-sidebar-menu-skeleton",
+          "hash": "c00586cf13aebf6355fce7191ff4fc7863b7c7182602a12850a9890eabb7ec3f"
+        },
+        "sidebar-menu-sub": {
+          "className": "tcn-sidebar-menu-sub",
+          "hash": "ed262faf14b56a39c50735bb0189a6235a6ca0c02090e52ced5785a84c120f3f"
+        },
+        "sidebar-menu-sub-item": {
+          "className": "tcn-sidebar-menu-sub-item",
+          "hash": "d2d9e1f13413d3e07064d629ac3341a6e1d6a5eb0895e76a3c66df19307a56f0"
+        },
+        "sidebar-menu-sub-button": {
+          "className": "tcn-sidebar-menu-sub-button",
+          "hash": "e37683098e17c26c43d44b59838bf639668b79c00392435fed110b6e08162845"
+        }
+      },
+      "cva": {
+        "sidebarMenuButtonVariants": {
+          "base": {
+            "className": "tcn-sidebar-menu-button",
+            "hash": "c7437ea94f49e577555ed88d65e1c517eaa23102291f14ec1edfcd6a0c997983"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-sidebar-menu-button-default",
+                "hash": "55ddce5b7ff33cf859f788e5264d837b5b840a298632315b7eb4f8651a544c31"
+              },
+              "outline": {
+                "className": "tcn-sidebar-menu-button-outline",
+                "hash": "be4c6768b0db0b8d30b69e6b478067cbc8008a4f5cd5255afbd37bf1fbe1452e"
+              }
+            },
+            "size": {
+              "default": {
+                "className": "tcn-sidebar-menu-button-default-2",
+                "hash": "0f64fb9c6347b6d4d5ac09c905da3a5b3451f166fc0e430db45b7fecbd074ee2"
+              },
+              "sm": {
+                "className": "tcn-sidebar-menu-button-sm",
+                "hash": "aacbc598b816b89a1017b5a3c05939ee2052de6788e4f233942253260134204c"
+              },
+              "lg": {
+                "className": "tcn-sidebar-menu-button-lg",
+                "hash": "e84422dd9a05e9c27f09d4bf8b2ab5dddcbbd0230109aa5453fe7cc12c5952d1"
+              }
+            }
+          }
+        }
+      },
+      "modifiers": {
+        "sidebar-gap?true:variant === \"floating\" || variant === \"inset\"": {
+          "className": "tcn-sidebar-gap-floating",
+          "hash": "7a3117ba145c0ce027d95324a60587e9e0757d397991c801c56175d3c4c65b42"
+        },
+        "sidebar-gap?false:variant === \"floating\" || variant === \"inset\"": {
+          "className": "tcn-sidebar-gap-default",
+          "hash": "511f7b6b1c6f9ad0fd030835c91f4d02855a82b0b151772876d226afea044b48"
+        },
+        "sidebar-container?true:variant === \"floating\" || variant === \"inset\"": {
+          "className": "tcn-sidebar-container-floating",
+          "hash": "030518b7cb5f57c452ea2b40a94ee6aecb3f09ba84ebf410c9749880dd33bcf9"
+        },
+        "sidebar-container?false:variant === \"floating\" || variant === \"inset\"": {
+          "className": "tcn-sidebar-container-default",
+          "hash": "d2a21c9ef6cc87ce8ceaa8007cd79feb170fc9783380a95aaa575b6941012e62"
+        },
+        "sidebar-menu-action:showOnHover": {
+          "className": "tcn-sidebar-menu-action-show-on-hover",
+          "hash": "fcd67f9d0ed7894a2d64025db8f77e32389f613b585346b756a00aba0e18d665"
+        }
+      }
+    },
+    "skeleton": {
+      "title": "Skeleton",
+      "description": "Base UI skeleton component styled with concise .tcn-* classes.",
+      "slots": {
+        "skeleton": {
+          "className": "tcn-skeleton",
+          "hash": "c012f8f8fba1aa82ef07b805ba26234a838b773f3b907b49ff60dc045ba04af5"
+        }
+      }
+    },
+    "slider": {
+      "title": "Slider",
+      "description": "Base UI slider component styled with concise .tcn-* classes.",
+      "slots": {
+        "slider": {
+          "className": "tcn-slider",
+          "hash": "60fd135f1c3f79a7cc407672a0d4c023f48637f5fa2ef9ab9f1086f01d809e55"
+        },
+        "slider-track": {
+          "className": "tcn-form-range-track",
+          "aliases": [
+            "tcn-slider-track"
+          ],
+          "hash": "2546398c317387a7a9fa7e622cd5beb4b765781c227346248324b4c89c80b753"
+        },
+        "slider-range": {
+          "className": "tcn-slider-range",
+          "hash": "b2ad46f77dff7697b86ef1fa873bb113307309baa98dee7cddbe86a86a2f42c7"
+        },
+        "slider-thumb": {
+          "className": "tcn-form-range-thumb",
+          "aliases": [
+            "tcn-slider-thumb"
+          ],
+          "hash": "423f851d2986e44a36e0feacf6df74d9b03aa0dd1412deefc77e8ce43a18691f"
+        }
+      }
+    },
+    "sonner": {
+      "title": "Sonner",
+      "description": "Base UI sonner component styled with concise .tcn-* classes.",
+      "slots": {}
+    },
+    "spinner": {
+      "title": "Spinner",
+      "description": "Base UI spinner component styled with concise .tcn-* classes.",
+      "slots": {
+        "spinner": {
+          "className": "tcn-spinner",
+          "aliases": [
+            "tcn-spinner-border"
+          ],
+          "hash": "43705efa413c56fbff46070b126d110bca5bf877c4e3919d9fbbdd236f9d5a3b"
+        }
+      }
+    },
+    "switch": {
+      "title": "Switch",
+      "description": "Base UI switch component styled with concise .tcn-* classes.",
+      "slots": {
+        "switch": {
+          "className": "tcn-form-switch",
+          "aliases": [
+            "tcn-switch"
+          ],
+          "hash": "ae7d609946045a41bd9bec1da7c8e16f4f2f0b0ec7c785bbe1dc351b8509b09d"
+        },
+        "switch-thumb": {
+          "className": "tcn-switch-thumb",
+          "hash": "f76f712f1b5559d4ff714cc4eb2e2dfa5dea1e9a14f4e4942a1d3b1c0b853e51"
+        }
+      }
+    },
+    "table": {
+      "title": "Table",
+      "description": "Base UI table component styled with concise .tcn-* classes.",
+      "slots": {
+        "table-container": {
+          "className": "tcn-table-container",
+          "hash": "20b7fb7bbdad2be8bff1acd084aba15a8158be86609d91996606d41db7f4f7f9"
+        },
+        "table": {
+          "className": "tcn-table",
+          "hash": "bc7885252e5ad031e4b4606f486d8a28e748698e8f1707f5917b7d0772f09c74"
+        },
+        "table-header": {
+          "className": "tcn-table-header",
+          "hash": "b1a450761a78d65526d4b1e027a4170d564070d3821b84834004fcdf67bb7dd3"
+        },
+        "table-body": {
+          "className": "tcn-table-body",
+          "hash": "67612e93fbe6851ba9cd909496201dc6e19d3a144440b834967a5490687cc7a5"
+        },
+        "table-footer": {
+          "className": "tcn-table-footer",
+          "hash": "52762eb78b447872a56f22682eb567fcf4dce66d454252956fe6554864fe1c78"
+        },
+        "table-row": {
+          "className": "tcn-table-row",
+          "hash": "f660bf41873b8fa79b368985a1ec77ee06bbc7edaa7e9bb1e085aebfb8bd77f2"
+        },
+        "table-head": {
+          "className": "tcn-table-head",
+          "hash": "fdfb25026a155565c580b7a50297b79abcf439a287e912a3ffea7d181174c83b"
+        },
+        "table-cell": {
+          "className": "tcn-table-cell",
+          "hash": "992e9ec16be003f668d3ced48fe254eaab69cf97475d43864c9949b2336b45ae"
+        },
+        "table-caption": {
+          "className": "tcn-table-caption",
+          "hash": "866b3657c528cdf59e7a125d40928b745502456856f53bbf79ccd2cfb66d9876"
+        }
+      }
+    },
+    "textarea": {
+      "title": "Textarea",
+      "description": "Base UI textarea component styled with concise .tcn-* classes.",
+      "slots": {
+        "textarea": {
+          "className": "tcn-form-textarea",
+          "aliases": [
+            "tcn-textarea"
+          ],
+          "hash": "369404650f64781e5f72ee84bcf80c87f2f6c81ba18bdc3dd18baa363360f387"
+        }
+      }
+    },
+    "toast": {
+      "title": "Toast",
+      "description": "Base UI toast component styled with concise .tcn-* classes.",
+      "slots": {
+        "toast-viewport": {
+          "className": "tcn-toast-viewport",
+          "hash": "b8b84220dd7d915cf764d38667658a3f800aa7af48a86c48527f44bd48148337"
+        },
+        "toast": {
+          "className": "tcn-toast",
+          "hash": "28a64b59e3510b1a2fb6c0587eeab5534f9b36d7b57fb3d1a41692a5e4dc319d"
+        },
+        "toast-content": {
+          "className": "tcn-toast-content",
+          "hash": "3442094b5cb3d4788703db4eb3c09cc4a16d30921575d793e699729514b591b1"
+        },
+        "toast-title": {
+          "className": "tcn-toast-header",
+          "aliases": [
+            "tcn-toast-title"
+          ],
+          "hash": "444349becdc044512faf5df016c5aeffb4a8d963bf5e8608b892b7364ea3a92f"
+        },
+        "toast-description": {
+          "className": "tcn-toast-body",
+          "aliases": [
+            "tcn-toast-description"
+          ],
+          "hash": "5a72bb168cce8f98ea39e389c01d426a872fe6e17995bb267ba2eec06ef84dad"
+        },
+        "toast-action": {
+          "className": "tcn-toast-action",
+          "hash": "27ead27a81dfa3ed26b23ab0284057d801aece9fb7e47ce8d16d9fcd4aa3fd5a"
+        },
+        "toast-close": {
+          "className": "tcn-toast-close",
+          "hash": "7c67fb80a221cd15239317d31ba450bd6acde2f432ab924546eafcb2bd76c5b1"
+        },
+        "toast-icon": {
+          "className": "tcn-toast-icon",
+          "hash": "0c7e95a81e78d2e0b36b8fe128e5f5b5223ae7055c715cea58215098aa2bbaf4"
+        }
+      }
+    },
+    "toggle": {
+      "title": "Toggle",
+      "description": "Base UI toggle component styled with concise .tcn-* classes.",
+      "slots": {},
+      "cva": {
+        "toggleVariants": {
+          "base": {
+            "className": "tcn-toggle",
+            "hash": "f4b5f028af32aeec2319f4c96c9d4c1548c11ef344a8fcb0742a71b38d4d1e88"
+          },
+          "variants": {
+            "variant": {
+              "default": {
+                "className": "tcn-toggle-default",
+                "hash": "8fca9236d1910129b4e17f9bf63cdcf650f00986942f9d545d7c39587fa0e0a6"
+              },
+              "outline": {
+                "className": "tcn-toggle-outline",
+                "hash": "1c24575f8197af73c32589e099d540e08a37e0946ebcc7de966753ea27a497c6"
+              }
+            },
+            "size": {
+              "default": {
+                "className": "tcn-toggle-default-2",
+                "hash": "0c7db538b83955c9b4e866911523361a114938f601c3a894324abed5fb1f330d"
+              },
+              "sm": {
+                "className": "tcn-toggle-sm",
+                "hash": "d4ab1c105775b5e3e62fd048b0efb4fda43fe734390386cb02b194e73746c44c"
+              },
+              "lg": {
+                "className": "tcn-toggle-lg",
+                "hash": "3e15e04c7e7be2e0e37edbd3ee69aca45842afe651573369d26f38e496a137f8"
+              }
+            }
+          }
+        }
+      }
+    },
+    "toggle-group": {
+      "title": "Toggle Group",
+      "description": "Base UI toggle group component styled with concise .tcn-* classes.",
+      "slots": {
+        "toggle-group": {
+          "className": "tcn-toggle-group",
+          "hash": "13c47b1160487c80490d0a72a6eee2fbf7db83c213f6dc1180f849cbb172459a"
+        },
+        "toggle-group-item": {
+          "className": "tcn-toggle-group-item",
+          "hash": "90cbdad0581d86118810fbd257b1c05d28a4b1967e3727f1b26119cb10136c04"
+        }
+      }
+    },
+    "tooltip": {
+      "title": "Tooltip",
+      "description": "Base UI tooltip component styled with concise .tcn-* classes.",
+      "slots": {
+        "tooltip-content": {
+          "className": "tcn-tooltip",
+          "aliases": [
+            "tcn-tooltip-content"
+          ],
+          "hash": "f99be41424dc40d25cb71ddae036a73367d6ca8302106687ed200b88413c16bc"
+        }
+      }
+    },
+    "trace": {
+      "title": "Trace",
+      "description": "Base UI trace component styled with concise .tcn-* classes.",
+      "slots": {
+        "trace": {
+          "className": "tcn-trace",
+          "hash": "2abe93e01fa5a046b47be01957f08f6d513dda828330080d2a6a8a4d8320f089"
+        },
+        "trace-line": {
+          "className": "tcn-trace-line",
+          "hash": "2c97d5241eb642228d72347d406c186f5e0f10c51617d37546417b1a50b8b7fb"
+        },
+        "trace-icon": {
+          "className": "tcn-trace-icon",
+          "hash": "917911d21d2defdcb587e4dc857ae07d6afabb7b1dd4dce291a0af5f4888f840"
+        },
+        "trace-title": {
+          "className": "tcn-trace-title",
+          "hash": "12b815cdefa7ddb06e13d6b0125a5261f999ea056c1c808d10fe0860ce8faf71"
+        },
+        "trace-description": {
+          "className": "tcn-trace-description",
+          "hash": "8e4d80fc5c195a577ad51b5404a8b1bc536e6b4efa374f18cca3b61ee562c8f9"
+        },
+        "trace-collapsible": {
+          "className": "tcn-trace-collapsible",
+          "hash": "ce532f9dcb6065d7047d893e2e94c76f860756cab7df1d04bd3e7f279805a2b5"
+        },
+        "trace-collapsible-trigger": {
+          "className": "tcn-trace-collapsible-trigger",
+          "hash": "2d59e959feb471fffffa927ee3ee0cd26ee5b14a2be357171c30adfa9d18bde9"
+        },
+        "trace-collapsible-content": {
+          "className": "tcn-trace-collapsible-content",
+          "hash": "28235bcbfc737f97de2a910b166abc2fcc8addcbe6a93fd37945e1da24d0158d"
+        },
+        "trace-collapsible-content-inner": {
+          "className": "tcn-trace-collapsible-content-inner",
+          "hash": "ca6733b3bc665b7c05bcdac08369f11e6a735590243c2eb0688b98927afb81f2"
+        }
+      }
+    }
+  },
+  "hooks": [
+    "use-highlighted-code",
+    "use-mobile"
+  ]
+}

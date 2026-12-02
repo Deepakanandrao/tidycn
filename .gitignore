@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vite/
+.turbo/
+.env
+.env.*
+upstream-cache/
+.codebase-memory/
+.arktis/
+.DS_Store
+*.tsbuildinfo
