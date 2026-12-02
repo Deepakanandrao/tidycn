@@ -162,12 +162,42 @@ interface SideBySideDiffProps {
   componentName: string;
   upstreamCode: string;
   tidyCode: string;
+  highlightedClass?: string | null;
+}
+
+const TCN_TOKEN_RE = /(\btcn-[a-z0-9-]+\b)/g;
+
+function renderTidyLine(text: string, highlightedClass: string | null) {
+  if (!text.includes("tcn-")) {
+    return text;
+  }
+
+  const parts = text.split(TCN_TOKEN_RE);
+  return parts.map((part, idx) => {
+    if (!part.startsWith("tcn-")) {
+      return part;
+    }
+    const isFocused = highlightedClass === part;
+    return (
+      <mark
+        key={idx}
+        className={`rounded px-1 py-0.25 font-semibold ${
+          isFocused
+            ? "bg-sky-600 text-white ring-2 ring-sky-400"
+            : "bg-sky-500/20 text-sky-900 dark:text-sky-200"
+        }`}
+      >
+        {part}
+      </mark>
+    );
+  });
 }
 
 export function SideBySideDiff({
   componentName,
   upstreamCode,
   tidyCode,
+  highlightedClass = null,
 }: SideBySideDiffProps) {
   const [changesOnly, setChangesOnly] = useState(false);
 
@@ -254,12 +284,17 @@ export function SideBySideDiff({
                 );
               }
 
+              const isRowHighlighted =
+                Boolean(highlightedClass) &&
+                item.rightText.includes(highlightedClass!);
+
               const leftBg =
                 item.kind === "removed" || item.kind === "modified"
                   ? "bg-red-500/10 text-red-950 dark:text-red-200"
                   : "";
-              const rightBg =
-                item.kind === "added" || item.kind === "modified"
+              const rightBg = isRowHighlighted
+                ? "bg-sky-500/15 text-foreground"
+                : item.kind === "added" || item.kind === "modified"
                   ? "bg-emerald-500/10 text-emerald-950 dark:text-emerald-200"
                   : "";
 
@@ -285,7 +320,7 @@ export function SideBySideDiff({
                       {item.kind === "added" || item.kind === "modified" ? "+" : ""}
                     </span>
                     <pre className="flex-1 whitespace-pre-wrap break-all pr-2 py-0.5">
-                      {item.rightText}
+                      {renderTidyLine(item.rightText, highlightedClass)}
                     </pre>
                   </div>
                 </div>

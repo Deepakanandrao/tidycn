@@ -21,6 +21,7 @@ import {
   ToggleGroup as UpstreamToggleGroup,
   ToggleGroupItem as UpstreamToggleGroupItem,
 } from "../upstream/toggle-group";
+import { getComponentCategory } from "./categories";
 import type { ComponentDemo } from "./types";
 
 const BUTTON_VARIANTS = [
@@ -47,7 +48,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
   {
     name: "button",
     title: "Button",
-    category: "Actions",
+    category: getComponentCategory("button"),
     renderUpstream: () => (
       <div className="space-y-3">
         <div className="flex flex-wrap gap-2">
@@ -96,7 +97,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
   {
     name: "button-group",
     title: "Button Group",
-    category: "Actions",
+    category: getComponentCategory("button-group"),
     renderUpstream: () => (
       <UpstreamButtonGroup>
         <UpstreamButton variant="outline">Left</UpstreamButton>
@@ -115,7 +116,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
   {
     name: "badge",
     title: "Badge",
-    category: "Actions",
+    category: getComponentCategory("badge"),
     renderUpstream: () => (
       <div className="flex flex-wrap gap-2">
         {BADGE_VARIANTS.map((v) => (
@@ -138,7 +139,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
   {
     name: "toggle",
     title: "Toggle",
-    category: "Actions",
+    category: getComponentCategory("toggle"),
     renderUpstream: () => (
       <div className="flex items-center gap-2">
         <UpstreamToggle aria-label="Toggle bold">
@@ -165,7 +166,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
   {
     name: "toggle-group",
     title: "Toggle Group",
-    category: "Actions",
+    category: getComponentCategory("toggle-group"),
     renderUpstream: () => (
       <UpstreamToggleGroup variant="outline" defaultValue={["bold"]}>
         <UpstreamToggleGroupItem value="bold" aria-label="Bold">
@@ -196,7 +197,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
   {
     name: "kbd",
     title: "Kbd",
-    category: "Actions",
+    category: getComponentCategory("kbd"),
     renderUpstream: () => (
       <div className="flex items-center gap-3">
         <UpstreamKbdGroup>
@@ -219,7 +220,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
   {
     name: "spinner",
     title: "Spinner",
-    category: "Actions",
+    category: getComponentCategory("spinner"),
     renderUpstream: () => (
       <div className="flex items-center gap-3 text-sm">
         <UpstreamSpinner />
@@ -236,7 +237,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
   {
     name: "separator",
     title: "Separator",
-    category: "Actions",
+    category: getComponentCategory("separator"),
     renderUpstream: () => (
       <div className="space-y-2 text-sm">
         <div>TidyCN Base UI</div>

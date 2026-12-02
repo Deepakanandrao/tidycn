@@ -10,6 +10,7 @@ import {
   normalizeConditionKey,
   setStringLiteralValue,
 } from "./ast-helpers.js";
+import { buildClassCatalog, renderClassesMarkdown } from "./class-docs.js";
 import { sha256, splitMarkerAndUtilityTokens } from "./tokens.js";
 import type {
   ClassRuleMapping,
@@ -745,6 +746,19 @@ async function main(): Promise<void> {
   await writeFile(
     path.join(REPO_ROOT, "upstream-snapshot.json"),
     `${JSON.stringify(snapshot, null, 2)}\n`,
+    "utf8"
+  );
+
+  // Generate structured class reference (classes.json + CLASSES.md) for humans and AI
+  const classCatalog = buildClassCatalog(mapping, results);
+  await writeFile(
+    path.join(REPO_ROOT, "classes.json"),
+    `${JSON.stringify(classCatalog, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(REPO_ROOT, "CLASSES.md"),
+    renderClassesMarkdown(mapping, classCatalog),
     "utf8"
   );
 

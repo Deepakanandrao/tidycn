@@ -141,13 +141,14 @@ import {
   TableHeader as UpstreamTableHeader,
   TableRow as UpstreamTableRow,
 } from "../upstream/table";
+import { getComponentCategory } from "./categories";
 import type { ComponentDemo } from "./types";
 
 export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "card",
     title: "Card",
-    category: "Layout & Display",
+    category: getComponentCategory("card"),
     renderUpstream: () => (
       <UpstreamCard>
         <UpstreamCardHeader>
@@ -192,7 +193,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "accordion",
     title: "Accordion",
-    category: "Layout & Display",
+    category: getComponentCategory("accordion"),
     renderUpstream: () => (
       <UpstreamAccordion defaultValue={["item-1"]}>
         <UpstreamAccordionItem value="item-1">
@@ -229,7 +230,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "collapsible",
     title: "Collapsible",
-    category: "Layout & Display",
+    category: getComponentCategory("collapsible"),
     renderUpstream: () => (
       <UpstreamCollapsible defaultOpen className="space-y-2">
         <UpstreamCollapsibleTrigger
@@ -260,7 +261,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "avatar",
     title: "Avatar",
-    category: "Layout & Display",
+    category: getComponentCategory("avatar"),
     renderUpstream: () => (
       <div className="flex items-center gap-4">
         <UpstreamAvatar size="sm">
@@ -307,7 +308,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "table",
     title: "Table",
-    category: "Layout & Display",
+    category: getComponentCategory("table"),
     renderUpstream: () => (
       <UpstreamTable>
         <UpstreamTableHeader>
@@ -358,7 +359,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "progress",
     title: "Progress",
-    category: "Layout & Display",
+    category: getComponentCategory("progress"),
     renderUpstream: () => (
       <UpstreamProgress value={68}>
         <UpstreamProgressLabel>Registry Coverage</UpstreamProgressLabel>
@@ -375,7 +376,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "skeleton",
     title: "Skeleton",
-    category: "Layout & Display",
+    category: getComponentCategory("skeleton"),
     renderUpstream: () => (
       <div className="flex items-center gap-3">
         <UpstreamSkeleton className="size-10 rounded-full" />
@@ -398,7 +399,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "scroll-area",
     title: "Scroll Area",
-    category: "Layout & Display",
+    category: getComponentCategory("scroll-area"),
     renderUpstream: () => (
       <UpstreamScrollArea className="h-28 rounded-lg border p-3 text-sm">
         {Array.from({ length: 8 }, (_, i) => (
@@ -421,7 +422,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "empty",
     title: "Empty",
-    category: "Layout & Display",
+    category: getComponentCategory("empty"),
     renderUpstream: () => (
       <UpstreamEmpty className="border p-6">
         <UpstreamEmptyHeader>
@@ -448,7 +449,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "item",
     title: "Item",
-    category: "Layout & Display",
+    category: getComponentCategory("item"),
     renderUpstream: () => (
       <UpstreamItem variant="outline">
         <UpstreamItemMedia variant="icon">
@@ -479,7 +480,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "breadcrumb",
     title: "Breadcrumb",
-    category: "Layout & Display",
+    category: getComponentCategory("breadcrumb"),
     renderUpstream: () => (
       <UpstreamBreadcrumb>
         <UpstreamBreadcrumbList>
@@ -518,7 +519,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
   {
     name: "pagination",
     title: "Pagination",
-    category: "Layout & Display",
+    category: getComponentCategory("pagination"),
     renderUpstream: () => (
       <UpstreamPagination>
         <UpstreamPaginationContent>

@@ -1,11 +1,23 @@
 import { CheckIcon, CopyIcon, MoonIcon, SearchIcon, SunIcon } from "lucide-react";
 import { useMemo, useState } from "react";
+import classesJson from "../../../classes.json";
 import mappingJson from "../../../mapping.json";
 import { Badge } from "../../../registry/ui/badge";
 import { Button } from "../../../registry/ui/button";
 import { Input } from "../../../registry/ui/input";
+import {
+  ClassReferenceTable,
+  type ClassDocEntry,
+  type ClassKind,
+} from "./components/ClassReferenceTable";
 import { SideBySideDiff } from "./components/SideBySideDiff";
-import { ALL_DEMOS, DEMOS_BY_NAME, type DemoCategory } from "./demos";
+import {
+  ALL_DEMOS,
+  COMPONENT_GROUPS,
+  DEMOS_BY_NAME,
+  getComponentCategory,
+  type ComponentCategory,
+} from "./demos";
 
 const tidyTsxModules = import.meta.glob("../../../registry/ui/*.tsx", {
   query: "?raw",
@@ -25,53 +37,19 @@ const upstreamTsxModules = import.meta.glob("./upstream/*.tsx", {
   eager: true,
 }) as Record<string, string>;
 
-interface RuleEntry {
-  className: string;
-  aliases?: string[];
-  hash: string;
-}
-
 interface ComponentMeta {
   title: string;
   description: string;
-  cva?: Record<
-    string,
-    {
-      base: RuleEntry;
-      variants?: Record<string, Record<string, RuleEntry>>;
-    }
-  >;
-  slots: Record<string, RuleEntry>;
-  modifiers?: Record<string, RuleEntry>;
 }
 
 const COMPONENTS = mappingJson.components as Record<string, ComponentMeta>;
 const ALL_NAMES = Object.keys(COMPONENTS).sort();
+const ALL_CLASS_DOCS = (classesJson as { classes: ClassDocEntry[] }).classes;
+const TOTAL_ALIASES = (classesJson as { totalAliases: number }).totalAliases;
 
-function extractRules(meta: ComponentMeta): Array<{ label: string; selectors: string[] }> {
-  const list: Array<{ label: string; selectors: string[] }> = [];
-  const pushRule = (label: string, rule: RuleEntry) => {
-    list.push({
-      label,
-      selectors: [`.${rule.className}`, ...(rule.aliases ?? []).map((a) => `.${a}`)],
-    });
-  };
-
-  for (const [cvaName, cvaDef] of Object.entries(meta.cva ?? {})) {
-    pushRule(`${cvaName}.base`, cvaDef.base);
-    for (const [group, opts] of Object.entries(cvaDef.variants ?? {})) {
-      for (const [opt, rule] of Object.entries(opts)) {
-        pushRule(`${cvaName}.${group}.${opt}`, rule);
-      }
-    }
-  }
-  for (const [slot, rule] of Object.entries(meta.slots ?? {})) {
-    pushRule(`slot:${slot}`, rule);
-  }
-  for (const [mod, rule] of Object.entries(meta.modifiers ?? {})) {
-    pushRule(`mod:${mod}`, rule);
-  }
-  return list;
+const CLASS_DOCS_BY_COMPONENT: Record<string, ClassDocEntry[]> = {};
+for (const entry of ALL_CLASS_DOCS) {
+  (CLASS_DOCS_BY_COMPONENT[entry.component] ??= []).push(entry);
 }
 
 function getFileText(modules: Record<string, string>, name: string, ext: string): string {
@@ -80,31 +58,68 @@ function getFileText(modules: Record<string, string>, name: string, ext: string)
   return key ? modules[key] : "";
 }
 
-const GALLERY_CATEGORIES: Array<"All" | DemoCategory> = [
-  "All",
-  "Actions",
-  "Forms",
-  "Layout & Display",
-  "Overlays & Navigation",
+const DEMO_COUNT_BY_CATEGORY: Record<ComponentCategory, number> = Object.fromEntries(
+  COMPONENT_GROUPS.map((group) => [
+    group.id,
+    ALL_DEMOS.filter((d) => d.category === group.id).length,
+  ])
+) as Record<ComponentCategory, number>;
+
+const KIND_FILTERS: Array<"all" | ClassKind> = [
+  "all",
+  "base",
+  "variant",
+  "slot",
+  "modifier",
 ];
 
 export function App() {
   const [dark, setDark] = useState(false);
-  const [view, setView] = useState<"gallery" | "inspector">("gallery");
+  const [view, setView] = useState<"gallery" | "inspector" | "classes">("gallery");
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<"All" | DemoCategory>("All");
+  const [category, setCategory] = useState<"All" | ComponentCategory>("All");
   const [selectedName, setSelectedName] = useState<string>("button");
+  const [highlightedClass, setHighlightedClass] = useState<string | null>(null);
   const [codeTab, setCodeTab] = useState<"diff" | "css">("diff");
+  const [classKindFilter, setClassKindFilter] = useState<"all" | ClassKind>("all");
   const [copied, setCopied] = useState(false);
 
-  const filteredNames = useMemo(() => {
+  const groupedSidebar = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return ALL_NAMES;
-    return ALL_NAMES.filter(
-      (name) =>
-        name.toLowerCase().includes(q) ||
-        COMPONENTS[name].title.toLowerCase().includes(q)
-    );
+    const knownInGroups = new Set(COMPONENT_GROUPS.flatMap((g) => g.components));
+    const uncategorized = ALL_NAMES.filter((name) => !knownInGroups.has(name));
+
+    const groups = COMPONENT_GROUPS.map((group) => {
+      const matched = group.components.filter((name) => {
+        if (!COMPONENTS[name]) return false;
+        if (!q) return true;
+        return (
+          name.toLowerCase().includes(q) ||
+          COMPONENTS[name].title.toLowerCase().includes(q) ||
+          group.id.toLowerCase().includes(q)
+        );
+      });
+      return { ...group, matched };
+    }).filter((g) => g.matched.length > 0);
+
+    if (uncategorized.length > 0) {
+      const matched = uncategorized.filter(
+        (name) =>
+          !q ||
+          name.toLowerCase().includes(q) ||
+          COMPONENTS[name].title.toLowerCase().includes(q)
+      );
+      if (matched.length > 0) {
+        groups.push({
+          id: "Layout & Surfaces",
+          description: "Additional components",
+          components: uncategorized,
+          matched,
+        });
+      }
+    }
+
+    return groups;
   }, [search]);
 
   const filteredDemos = useMemo(() => {
@@ -120,14 +135,37 @@ export function App() {
     });
   }, [category, search]);
 
+  const filteredAllClasses = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return ALL_CLASS_DOCS.filter((entry) => {
+      if (classKindFilter !== "all" && entry.kind !== classKindFilter) return false;
+      if (!q) return true;
+      return (
+        entry.className.toLowerCase().includes(q) ||
+        entry.aliases.some((a) => a.toLowerCase().includes(q)) ||
+        entry.component.toLowerCase().includes(q) ||
+        entry.componentTitle.toLowerCase().includes(q) ||
+        entry.meaning.toLowerCase().includes(q) ||
+        entry.target.toLowerCase().includes(q)
+      );
+    });
+  }, [search, classKindFilter]);
+
   const selectedMeta = COMPONENTS[selectedName] ?? COMPONENTS.button;
+  const selectedCategory = getComponentCategory(selectedName);
   const selectedDemo = DEMOS_BY_NAME[selectedName];
-  const selectedRules = useMemo(() => extractRules(selectedMeta), [selectedMeta]);
+  const selectedClassDocs = CLASS_DOCS_BY_COMPONENT[selectedName] ?? [];
   const installCmd = `npx shadcn@latest add Deepakanandrao/tidycn/${selectedName}`;
 
   const tidyCode = getFileText(tidyTsxModules, selectedName, "tsx");
   const cssCode = getFileText(tidyCssModules, selectedName, "css");
   const upstreamCode = getFileText(upstreamTsxModules, selectedName, "tsx");
+
+  const selectComponent = (name: string) => {
+    setSelectedName(name);
+    setHighlightedClass(null);
+    setView("inspector");
+  };
 
   const copyCommand = () => {
     navigator.clipboard?.writeText(installCmd);
@@ -138,14 +176,14 @@ export function App() {
   return (
     <div className={dark ? "dark" : ""}>
       <div className="min-h-screen bg-background text-foreground flex">
-        {/* Left Sidebar: All 64 Components */}
-        <aside className="w-64 shrink-0 border-r bg-card/40 flex flex-col h-screen sticky top-0">
+        {/* Left Sidebar: All 64 Components Grouped into 8 Categories */}
+        <aside className="w-68 shrink-0 border-r bg-card/40 flex flex-col h-screen sticky top-0">
           <div className="p-4 border-b space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-base font-semibold tracking-tight">TidyCN</h1>
                 <p className="text-xs text-muted-foreground">
-                  {ALL_NAMES.length} Base UI · {ALL_DEMOS.length} Live Demos
+                  {ALL_NAMES.length} Base UI · {ALL_CLASS_DOCS.length} classes
                 </p>
               </div>
               <Button
@@ -162,84 +200,122 @@ export function App() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Filter 64 components..."
+                placeholder={
+                  view === "classes"
+                    ? "Search 427 classes or aliases..."
+                    : "Filter 64 components..."
+                }
                 className="pl-8 h-8 text-xs"
               />
             </div>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-3 gap-1">
               <Button
                 size="xs"
                 variant={view === "gallery" ? "default" : "outline"}
                 onClick={() => setView("gallery")}
               >
-                Live Gallery
+                Gallery
               </Button>
               <Button
                 size="xs"
                 variant={view === "inspector" ? "default" : "outline"}
                 onClick={() => setView("inspector")}
               >
-                Inspector (64)
+                Inspector
+              </Button>
+              <Button
+                size="xs"
+                variant={view === "classes" ? "default" : "outline"}
+                onClick={() => setView("classes")}
+              >
+                Classes
               </Button>
             </div>
           </div>
 
-          <nav className="flex-1 overflow-y-auto p-2 space-y-0.5">
-            {filteredNames.map((name) => {
-              const hasDemo = Boolean(DEMOS_BY_NAME[name]);
-              const active = view === "inspector" && selectedName === name;
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => {
-                    setSelectedName(name);
-                    setView("inspector");
-                  }}
-                  className={`w-full flex items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition-colors ${
-                    active
-                      ? "bg-primary text-primary-foreground font-medium"
-                      : "hover:bg-muted text-foreground"
-                  }`}
-                >
-                  <span className="truncate">{name}</span>
-                  {hasDemo && (
-                    <span
-                      title="Has interactive side-by-side preview"
-                      className={`size-1.5 rounded-full shrink-0 ${
-                        active ? "bg-primary-foreground" : "bg-emerald-500"
-                      }`}
-                    />
-                  )}
-                </button>
-              );
-            })}
+          <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-4">
+            {groupedSidebar.map((group) => (
+              <div key={group.id} className="space-y-1">
+                <div className="flex items-center justify-between px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span>{group.id}</span>
+                  <span className="font-mono text-[10px] opacity-75">
+                    {group.matched.length}
+                  </span>
+                </div>
+                <div className="space-y-0.5">
+                  {group.matched.map((name) => {
+                    const hasDemo = Boolean(DEMOS_BY_NAME[name]);
+                    const active = view === "inspector" && selectedName === name;
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        onClick={() => selectComponent(name)}
+                        className={`w-full flex items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition-colors ${
+                          active
+                            ? "bg-primary text-primary-foreground font-medium"
+                            : "hover:bg-muted text-foreground"
+                        }`}
+                      >
+                        <span className="truncate">{name}</span>
+                        {hasDemo && (
+                          <span
+                            title="Has interactive side-by-side preview"
+                            className={`size-1.5 rounded-full shrink-0 ${
+                              active ? "bg-primary-foreground" : "bg-emerald-500"
+                            }`}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </nav>
         </aside>
 
         {/* Main Content */}
         <main className="flex-1 min-w-0 p-6 md:p-8 space-y-6">
-          {view === "gallery" ? (
+          {view === "gallery" && (
             <>
-              <header className="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
-                <div>
-                  <h2 className="text-2xl font-semibold">
-                    Side-by-Side Live Gallery ({filteredDemos.length})
-                  </h2>
-                  <p className="text-sm text-muted-foreground">
-                    Upstream shadcn Base UI (base-nova) vs TidyCN (.tcn-*). Click any component in
-                    the sidebar to inspect all 64 components and their JSX/CSS output.
-                  </p>
+              <header className="space-y-4 border-b pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-2xl font-semibold">
+                      Side-by-Side Live Gallery ({filteredDemos.length})
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                      Upstream shadcn Base UI (base-nova) vs TidyCN (.tcn-*). Select any category
+                      below or click any of the 64 components in the grouped sidebar.
+                    </p>
+                  </div>
+                  <Button
+                    size="xs"
+                    variant="outline"
+                    onClick={() => setView("classes")}
+                  >
+                    Browse All {ALL_CLASS_DOCS.length} Classes →
+                  </Button>
                 </div>
+
+                {/* 8-Group Category Filter Bar */}
                 <div className="flex flex-wrap gap-1.5">
-                  {GALLERY_CATEGORIES.map((cat) => (
+                  <Button
+                    size="xs"
+                    variant={category === "All" ? "default" : "outline"}
+                    onClick={() => setCategory("All")}
+                  >
+                    All ({ALL_DEMOS.length})
+                  </Button>
+                  {COMPONENT_GROUPS.map((group) => (
                     <Button
-                      key={cat}
+                      key={group.id}
                       size="xs"
-                      variant={category === cat ? "default" : "outline"}
-                      onClick={() => setCategory(cat)}
+                      variant={category === group.id ? "default" : "outline"}
+                      onClick={() => setCategory(group.id)}
                     >
-                      {cat}
+                      {group.id} ({DEMO_COUNT_BY_CATEGORY[group.id]})
                     </Button>
                   ))}
                 </div>
@@ -252,16 +328,16 @@ export function App() {
                       <div className="flex items-center gap-2">
                         <h3 className="text-base font-semibold">{demo.title}</h3>
                         <Badge variant="secondary">{demo.category}</Badge>
+                        <span className="text-xs font-mono text-muted-foreground">
+                          {(CLASS_DOCS_BY_COMPONENT[demo.name]?.length ?? 0)} classes
+                        </span>
                       </div>
                       <Button
                         size="xs"
                         variant="ghost"
-                        onClick={() => {
-                          setSelectedName(demo.name);
-                          setView("inspector");
-                        }}
+                        onClick={() => selectComponent(demo.name)}
                       >
-                        Inspect JSX &amp; CSS →
+                        Inspect Classes &amp; JSX Diff →
                       </Button>
                     </div>
                     <div className="grid gap-4 lg:grid-cols-2">
@@ -282,14 +358,17 @@ export function App() {
                 ))}
               </div>
             </>
-          ) : (
+          )}
+
+          {view === "inspector" && (
             <div className="space-y-6 max-w-7xl">
               <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-2xl font-semibold">{selectedMeta.title}</h2>
                     <Badge variant="outline">{selectedName}</Badge>
-                    <Badge variant="secondary">{selectedRules.length} CSS rules</Badge>
+                    <Badge variant="secondary">{selectedCategory}</Badge>
+                    <Badge variant="secondary">{selectedClassDocs.length} classes</Badge>
                   </div>
                   <p className="text-sm text-muted-foreground">{selectedMeta.description}</p>
                 </div>
@@ -329,30 +408,37 @@ export function App() {
               ) : (
                 <div className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
                   This component is transformed, typechecked, and validated in{" "}
-                  <code>registry.json</code>. Inspect its mapped classes, JSX, and generated CSS
-                  below.
+                  <code>registry.json</code>. Inspect its Class Reference table, side-by-side JSX
+                  diff, and generated CSS below.
                 </div>
               )}
 
-              {selectedRules.length > 0 && (
-                <section className="space-y-2">
-                  <h3 className="text-sm font-medium text-muted-foreground">
-                    Mapped Classes &amp; Bootstrap Aliases
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedRules.map((rule) => (
-                      <div
-                        key={rule.label}
-                        className="rounded-md border bg-card px-2.5 py-1 text-xs font-mono flex items-center gap-1.5"
-                      >
-                        <span className="text-foreground font-medium">
-                          {rule.selectors.join(", ")}
-                        </span>
-                      </div>
-                    ))}
+              <section className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-semibold">
+                      Class Reference &amp; Bootstrap Aliases ({selectedClassDocs.length})
+                    </h3>
+                    <p className="text-xs text-muted-foreground">
+                      Click any row to highlight where that class is applied in the JSX diff below.
+                    </p>
                   </div>
-                </section>
-              )}
+                  {highlightedClass && (
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      onClick={() => setHighlightedClass(null)}
+                    >
+                      Clear highlight (.{highlightedClass})
+                    </Button>
+                  )}
+                </div>
+                <ClassReferenceTable
+                  entries={selectedClassDocs}
+                  selectedClass={highlightedClass}
+                  onSelectClass={setHighlightedClass}
+                />
+              </section>
 
               <section className="space-y-3">
                 <div className="flex items-center gap-2">
@@ -376,6 +462,7 @@ export function App() {
                     componentName={selectedName}
                     upstreamCode={upstreamCode}
                     tidyCode={tidyCode}
+                    highlightedClass={highlightedClass}
                   />
                 ) : (
                   <pre className="rounded-xl border bg-muted/30 p-4 text-xs font-mono overflow-x-auto max-h-[560px]">
@@ -383,6 +470,43 @@ export function App() {
                   </pre>
                 )}
               </section>
+            </div>
+          )}
+
+          {view === "classes" && (
+            <div className="space-y-5 max-w-7xl">
+              <header className="space-y-3 border-b pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-2xl font-semibold">
+                      TidyCN Class Reference ({filteredAllClasses.length} / {ALL_CLASS_DOCS.length})
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                      Complete human- and AI-readable dictionary of all {ALL_CLASS_DOCS.length}{" "}
+                      <code>.tcn-*</code> classes and {TOTAL_ALIASES} Bootstrap/shadcn aliases. Also
+                      auto-generated to <code>CLASSES.md</code> and <code>classes.json</code>.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {KIND_FILTERS.map((kind) => (
+                    <Button
+                      key={kind}
+                      size="xs"
+                      variant={classKindFilter === kind ? "default" : "outline"}
+                      onClick={() => setClassKindFilter(kind)}
+                    >
+                      {kind === "all" ? "All Types" : kind}
+                    </Button>
+                  ))}
+                </div>
+              </header>
+
+              <ClassReferenceTable
+                entries={filteredAllClasses}
+                showComponentColumn
+                onJumpToComponent={selectComponent}
+              />
             </div>
           )}
         </main>

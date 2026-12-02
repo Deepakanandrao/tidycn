@@ -131,13 +131,14 @@ import {
   TooltipProvider as UpstreamTooltipProvider,
   TooltipTrigger as UpstreamTooltipTrigger,
 } from "../upstream/tooltip";
+import { getComponentCategory } from "./categories";
 import type { ComponentDemo } from "./types";
 
 export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "alert",
     title: "Alert",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("alert"),
     renderUpstream: () => (
       <div className="space-y-3">
         <UpstreamAlert>
@@ -170,7 +171,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "tabs",
     title: "Tabs",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("tabs"),
     renderUpstream: () => (
       <UpstreamTabs defaultValue="account">
         <UpstreamTabsList>
@@ -203,7 +204,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "dialog",
     title: "Dialog",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("dialog"),
     renderUpstream: () => (
       <UpstreamDialog>
         <UpstreamDialogTrigger render={<UpstreamButton variant="outline" />}>
@@ -240,7 +241,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "alert-dialog",
     title: "Alert Dialog",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("alert-dialog"),
     renderUpstream: () => (
       <UpstreamAlertDialog>
         <UpstreamAlertDialogTrigger render={<UpstreamButton variant="destructive" />}>
@@ -283,7 +284,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "sheet",
     title: "Sheet (Offcanvas)",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("sheet"),
     renderUpstream: () => (
       <UpstreamSheet>
         <UpstreamSheetTrigger render={<UpstreamButton variant="outline" />}>
@@ -316,7 +317,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "popover",
     title: "Popover",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("popover"),
     renderUpstream: () => (
       <UpstreamPopover>
         <UpstreamPopoverTrigger render={<UpstreamButton variant="outline" />}>
@@ -351,7 +352,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "tooltip",
     title: "Tooltip",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("tooltip"),
     renderUpstream: () => (
       <UpstreamTooltipProvider>
         <UpstreamTooltip>
@@ -376,7 +377,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "hover-card",
     title: "Hover Card",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("hover-card"),
     renderUpstream: () => (
       <UpstreamHoverCard>
         <UpstreamHoverCardTrigger render={<UpstreamButton variant="link" />}>
@@ -401,7 +402,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
   {
     name: "dropdown-menu",
     title: "Dropdown Menu",
-    category: "Overlays & Navigation",
+    category: getComponentCategory("dropdown-menu"),
     renderUpstream: () => (
       <UpstreamDropdownMenu>
         <UpstreamDropdownMenuTrigger render={<UpstreamButton variant="outline" />}>

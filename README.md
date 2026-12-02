@@ -14,7 +14,7 @@ npx shadcn@latest add Deepakanandrao/tidycn/dialog
 
 Each item injects only its own component CSS rules into your Tailwind v4 stylesheet. To install all generated styles as one bundle, add `tidycn-styles`.
 
-## Class Naming & Aliases
+## Class Naming, Aliases & Reference
 
 All generated classes use the `tcn-` prefix to prevent collisions with third-party stylesheets. Where Bootstrap and shadcn use different names, TidyCN emits the shadcn-aligned class in JSX and defines both selectors in CSS:
 
@@ -22,6 +22,11 @@ All generated classes use the `tcn-` prefix to prevent collisions with third-par
 - `CardContent` -> `.tcn-card-body, .tcn-card-content`
 - `Input` -> `.tcn-form-control, .tcn-input`
 - `DialogContent` -> `.tcn-modal-content, .tcn-dialog-content`
+
+See the auto-generated tabular reference for all 427 classes and 50 aliases:
+
+- Human-readable Markdown tables: [`CLASSES.md`](./CLASSES.md)
+- Machine-readable JSON catalog (for AI tools & editors): [`classes.json`](./classes.json)
 
 ## Overriding Styles
 

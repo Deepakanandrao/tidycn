@@ -79,7 +79,7 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "input",
     title: "Input",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <div className="space-y-2">
         <UpstreamInput placeholder="email@example.com" />
@@ -96,14 +96,14 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "textarea",
     title: "Textarea",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => <UpstreamTextarea placeholder="Write your message here..." rows={3} />,
     renderTidy: () => <TidyTextarea placeholder="Write your message here..." rows={3} />,
   },
   {
     name: "checkbox",
     title: "Checkbox & Label",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <div className="space-y-2">
         <div className="flex items-center gap-2">
@@ -132,7 +132,7 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "switch",
     title: "Switch",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <div className="flex items-center gap-6">
         <div className="flex items-center gap-2">
@@ -161,7 +161,7 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "radio-group",
     title: "Radio Group",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <UpstreamRadioGroup defaultValue="base">
         <div className="flex items-center gap-2">
@@ -190,14 +190,14 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "slider",
     title: "Slider",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => <UpstreamSlider defaultValue={[45]} max={100} step={1} />,
     renderTidy: () => <TidySlider defaultValue={[45]} max={100} step={1} />,
   },
   {
     name: "select",
     title: "Select",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <UpstreamSelect defaultValue="nova">
         <UpstreamSelectTrigger className="w-56">
@@ -226,7 +226,7 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "native-select",
     title: "Native Select",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <UpstreamNativeSelect defaultValue="base">
         <UpstreamNativeSelectOption value="base">Base UI</UpstreamNativeSelectOption>
@@ -243,7 +243,7 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "input-group",
     title: "Input Group",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <UpstreamInputGroup>
         <UpstreamInputGroupAddon>
@@ -264,7 +264,7 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "input-otp",
     title: "Input OTP",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <UpstreamInputOTP maxLength={6} defaultValue="482910">
         <UpstreamInputOTPGroup>
@@ -299,7 +299,7 @@ export const FORM_DEMOS: ComponentDemo[] = [
   {
     name: "field",
     title: "Field",
-    category: "Forms",
+    category: "Forms & Inputs",
     renderUpstream: () => (
       <UpstreamField>
         <UpstreamFieldLabel htmlFor="up-field-name">Registry Name</UpstreamFieldLabel>
