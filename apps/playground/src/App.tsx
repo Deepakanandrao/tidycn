@@ -10,7 +10,9 @@ import {
   type ClassKind,
 } from "./components/ClassReferenceTable";
 import { CssComparisonView } from "./components/CssComparisonView";
+import { HomePage } from "./components/HomePage";
 import { SideBySideDiff } from "./components/SideBySideDiff";
+import { SiteFooter } from "./components/SiteFooter";
 import {
   ALL_DEMOS,
   COMPONENT_GROUPS,
@@ -75,7 +77,7 @@ const KIND_FILTERS: Array<"all" | ClassKind> = [
 
 export function App() {
   const [dark, setDark] = useState(false);
-  const [view, setView] = useState<"gallery" | "inspector" | "classes">("gallery");
+  const [view, setView] = useState<"home" | "gallery" | "inspector" | "classes">("home");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<"All" | ComponentCategory>("All");
   const [selectedName, setSelectedName] = useState<string>("button");
@@ -180,12 +182,16 @@ export function App() {
         <aside className="w-68 shrink-0 border-r bg-card/40 flex flex-col h-screen sticky top-0">
           <div className="p-4 border-b space-y-3">
             <div className="flex items-center justify-between">
-              <div>
+              <button
+                type="button"
+                onClick={() => setView("home")}
+                className="text-left hover:opacity-80 transition-opacity"
+              >
                 <h1 className="text-sm font-bold tracking-tight">TidyCN</h1>
                 <p className="text-xs text-muted-foreground">
                   {ALL_NAMES.length} Base UI · {ALL_CLASS_DOCS.length} classes
                 </p>
-              </div>
+              </button>
               <Button
                 variant="outline"
                 size="icon-sm"
@@ -208,7 +214,14 @@ export function App() {
                 className="pl-8 h-8 text-xs"
               />
             </div>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-2 gap-1.5">
+              <Button
+                size="xs"
+                variant={view === "home" ? "default" : "outline"}
+                onClick={() => setView("home")}
+              >
+                Home
+              </Button>
               <Button
                 size="xs"
                 variant={view === "gallery" ? "default" : "outline"}
@@ -279,7 +292,20 @@ export function App() {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 min-w-0 p-6 md:p-8 space-y-6">
+        <main className="flex-1 min-w-0 p-6 md:p-8 flex flex-col">
+          <div className="flex-1 space-y-6">
+          {view === "home" && (
+            <HomePage
+              totalComponents={ALL_NAMES.length}
+              totalLiveDemos={ALL_DEMOS.length}
+              totalClasses={ALL_CLASS_DOCS.length}
+              totalAliases={TOTAL_ALIASES}
+              onOpenGallery={() => setView("gallery")}
+              onOpenInspector={(name) => selectComponent(name ?? selectedName)}
+              onOpenClasses={() => setView("classes")}
+            />
+          )}
+
           {view === "gallery" && (
             <>
               <header className="space-y-4 border-b pb-4">
@@ -520,9 +546,11 @@ export function App() {
                 showComponentColumn
                 onJumpToComponent={selectComponent}
               />
-            </div>
-          )}
-        </main>
+              </div>
+              )}
+              </div>
+              <SiteFooter />
+              </main>
       </div>
     </div>
   );
