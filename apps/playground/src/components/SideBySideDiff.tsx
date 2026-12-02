@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Button } from "../../../../registry/ui/button";
+import { useShikiLines } from "../hooks/use-shiki-lines";
 
 interface DiffRow {
   leftNum: number | null;
@@ -199,6 +200,8 @@ export function SideBySideDiff({
   highlightedClass = null,
 }: SideBySideDiffProps) {
   const [changesOnly, setChangesOnly] = useState(false);
+  const leftHighlighted = useShikiLines(upstreamCode, "tsx");
+  const rightHighlighted = useShikiLines(tidyCode, "tsx");
 
   const rows = useMemo(
     () => computeSideBySideRows(upstreamCode, tidyCode),
@@ -293,13 +296,23 @@ export function SideBySideDiff({
 
               const leftBg =
                 item.kind === "removed" || item.kind === "modified"
-                  ? "bg-red-500/10 text-red-950 dark:text-red-200"
+                  ? "bg-red-500/8"
                   : "";
               const rightBg = isRowHighlighted
-                ? "bg-muted text-foreground"
+                ? "bg-amber-500/15 ring-1 ring-inset ring-amber-500/40"
                 : item.kind === "added" || item.kind === "modified"
-                  ? "bg-emerald-500/10 text-emerald-950 dark:text-emerald-200"
+                  ? "bg-emerald-500/8"
                   : "";
+
+              const leftContent =
+                item.leftNum !== null && leftHighlighted?.[item.leftNum - 1]
+                  ? leftHighlighted[item.leftNum - 1]
+                  : item.leftText;
+
+              const rightContent =
+                item.rightNum !== null && rightHighlighted?.[item.rightNum - 1]
+                  ? rightHighlighted[item.rightNum - 1]
+                  : renderTidyLine(item.rightText, highlightedClass);
 
               return (
                 <div key={idx} className="grid grid-cols-2 border-b border-border/30 last:border-b-0">
@@ -311,7 +324,7 @@ export function SideBySideDiff({
                       {item.kind === "removed" || item.kind === "modified" ? "−" : ""}
                     </span>
                     <pre className="flex-1 whitespace-pre-wrap break-all pr-2 py-0.5">
-                      {item.leftText}
+                      {leftContent}
                     </pre>
                   </div>
 
@@ -322,8 +335,12 @@ export function SideBySideDiff({
                     <span className="w-4 shrink-0 select-none text-center text-emerald-600 dark:text-emerald-400">
                       {item.kind === "added" || item.kind === "modified" ? "+" : ""}
                     </span>
-                    <pre className="flex-1 whitespace-pre-wrap break-all pr-2 py-0.5">
-                      {renderTidyLine(item.rightText, highlightedClass)}
+                    <pre
+                      className={`flex-1 whitespace-pre-wrap break-all pr-2 py-0.5 ${
+                        isRowHighlighted ? "font-semibold" : ""
+                      }`}
+                    >
+                      {rightContent}
                     </pre>
                   </div>
                 </div>

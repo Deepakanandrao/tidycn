@@ -9,6 +9,7 @@ import {
   type ClassDocEntry,
   type ClassKind,
 } from "./components/ClassReferenceTable";
+import { CssComparisonView } from "./components/CssComparisonView";
 import { SideBySideDiff } from "./components/SideBySideDiff";
 import {
   ALL_DEMOS,
@@ -232,9 +233,12 @@ export function App() {
             </div>
           </div>
 
-          <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-4">
+          <nav className="flex-1 overflow-y-auto px-2 py-4 space-y-6">
             {groupedSidebar.map((group) => (
-              <div key={group.id} className="space-y-1">
+              <div
+                key={group.id}
+                className="space-y-1.5 pt-4 border-t border-border/50 first:pt-0 first:border-t-0"
+              >
                 <div className="flex items-center justify-between px-2.5 text-xs font-bold text-muted-foreground">
                   <span>{group.id}</span>
                   <span className="font-mono font-normal opacity-75">
@@ -424,7 +428,7 @@ export function App() {
                       Class Reference &amp; Bootstrap Aliases ({selectedClassDocs.length})
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                      Click any row to highlight where that class is applied in the JSX diff below.
+                      Click any row to highlight that class in the JSX Diff and CSS Comparison below.
                     </p>
                   </div>
                   {highlightedClass && (
@@ -458,21 +462,24 @@ export function App() {
                     variant={codeTab === "css" ? "default" : "outline"}
                     onClick={() => setCodeTab("css")}
                   >
-                    Generated CSS (registry/styles/{selectedName}.css)
+                    CSS Comparison (TidyCN CSS vs Upstream / Registry)
                   </Button>
-                </div>
-                {codeTab === "diff" ? (
+                  </div>
+                  {codeTab === "diff" ? (
                   <SideBySideDiff
                     componentName={selectedName}
                     upstreamCode={upstreamCode}
                     tidyCode={tidyCode}
                     highlightedClass={highlightedClass}
                   />
-                ) : (
-                  <pre className="rounded-xl border bg-muted/30 p-4 text-xs font-mono overflow-x-auto max-h-[560px]">
-                    <code>{cssCode}</code>
-                  </pre>
-                )}
+                  ) : (
+                  <CssComparisonView
+                    componentName={selectedName}
+                    cssCode={cssCode}
+                    entries={selectedClassDocs}
+                    highlightedClass={highlightedClass}
+                  />
+                  )}
               </section>
             </div>
           )}
