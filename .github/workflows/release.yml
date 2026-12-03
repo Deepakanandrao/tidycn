@@ -14,7 +14,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: release
@@ -25,16 +24,23 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VERSION: ${{ inputs.version }}
-      # Optional personal access token (contents and workflows: write). The
-      # default token may not push a release that changes .github/workflows.
+      # A personal access token of the repository owner (contents and
+      # workflows: write). A ruleset lets only the owner update main, so the
+      # token GitHub gives this workflow cannot publish. See RELEASING.md.
       HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN != '' }}
     steps:
+      - name: Check that the release token is set
+        if: env.HAS_RELEASE_TOKEN != 'true'
+        run: |
+          echo "::error::Add a repository secret named RELEASE_TOKEN, or release by hand. Only the repository owner can update main. See RELEASING.md."
+          exit 1
+
       - name: Checkout dev
         uses: actions/checkout@v4
         with:
           ref: dev
           fetch-depth: 0
-          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+          token: ${{ secrets.RELEASE_TOKEN }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -68,14 +74,7 @@ jobs:
           pnpm run test:install -- --all
           pnpm run test:compare
 
-      # All three refs move together or not at all.
+      # All three refs move together or not at all. The push to main is made
+      # with the owner's token, so it also starts the site deploy.
       - name: Publish tag, dev and main
         run: git push --atomic origin "v$VERSION" HEAD:dev HEAD:main
-
-      # A push made with the default token does not start other workflows, so
-      # the site deploy is started here. With RELEASE_TOKEN the push starts it.
-      - name: Deploy the site
-        if: env.HAS_RELEASE_TOKEN != 'true'
-        run: gh workflow run deploy-pages.yml --ref main
-        env:
-          GH_TOKEN: ${{ github.token }}
