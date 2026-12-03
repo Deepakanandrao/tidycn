@@ -1,0 +1,81 @@
+name: Release
+
+# Publishes the dev branch as a release: checks it, tags it and fast-forwards
+# main, which is what the install commands on the site resolve to.
+# See RELEASING.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, for example 0.2.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      # Optional personal access token (contents and workflows: write). The
+      # default token may not push a release that changes .github/workflows.
+      HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN != '' }}
+    steps:
+      - name: Checkout dev
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check that main can fast-forward to dev
+        run: git merge-base --is-ancestor origin/main HEAD
+
+      - name: Prepare the release commit and tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/release.mjs "$VERSION"
+
+      - name: Check the release
+        run: |
+          pnpm run typecheck
+          pnpm run test
+          pnpm run playground:build
+          pnpm run registry:validate
+          pnpm run test:install -- --all
+          pnpm run test:compare
+
+      # All three refs move together or not at all.
+      - name: Publish tag, dev and main
+        run: git push --atomic origin "v$VERSION" HEAD:dev HEAD:main
+
+      # A push made with the default token does not start other workflows, so
+      # the site deploy is started here. With RELEASE_TOKEN the push starts it.
+      - name: Deploy the site
+        if: env.HAS_RELEASE_TOKEN != 'true'
+        run: gh workflow run deploy-pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

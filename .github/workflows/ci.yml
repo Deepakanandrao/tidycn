@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+  push:
+    branches:
+      - dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Transformer unit tests
+        run: pnpm run test
+
+      - name: Build playground
+        run: pnpm run playground:build
+
+      - name: Validate registry
+        run: pnpm run registry:validate
+
+      # Installs every component into a fresh Vite app and builds it.
+      - name: Install test (all components)
+        run: pnpm run test:install -- --all
+
+      # Renders each component next to the upstream one in Chrome and compares
+      # computed styles, including hover, focus, active, invalid and disabled.
+      - name: Style comparison against upstream
+        run: pnpm run test:compare

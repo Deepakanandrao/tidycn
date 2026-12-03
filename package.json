@@ -17,7 +17,8 @@
     "test:compare": "node scripts/compare-styles.mjs",
     "playground:dev": "pnpm --filter @tidycn/playground run dev",
     "playground:build": "pnpm --filter @tidycn/playground run build",
-    "typecheck": "pnpm -r run typecheck"
+    "typecheck": "pnpm -r run typecheck",
+    "release:prepare": "node scripts/release.mjs"
   },
   "devDependencies": {
     "@base-ui/react": "^1.9.0",

@@ -13,8 +13,12 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout tidycn
+      # Scheduled runs start from the default branch (main, the released
+      # code). Day-to-day work happens on dev, so sync that branch.
+      - name: Checkout tidycn (dev)
         uses: actions/checkout@v4
+        with:
+          ref: dev
 
       - name: Check upstream shadcn-ui/ui commit SHA
         id: upstream
@@ -51,28 +55,67 @@ jobs:
           pnpm run sync
           echo "${{ steps.upstream.outputs.latest_sha }}" > .upstream-sha
 
-      - name: Validate registry, types, and playground build
+      # Each check keeps going on failure so the pull request still opens and
+      # shows what the upstream change broke.
+      - name: Typecheck
+        id: typecheck
         if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        run: |
-          pnpm run typecheck
-          pnpm run playground:build
-          pnpm run registry:validate
-          pnpm run test:install
+        continue-on-error: true
+        run: pnpm run typecheck
+
+      - name: Transformer unit tests
+        id: unit
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run test
+
+      - name: Build playground
+        id: build
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run playground:build
+
+      - name: Validate registry
+        id: validate
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run registry:validate
+
+      - name: Install test (all components)
+        id: install
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run test:install -- --all
+
+      # --write-report refreshes compare-report.json, which the site quotes.
+      - name: Style comparison against upstream
+        id: compare
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run test:compare -- --write-report
 
       - name: Open Pull Request
         if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: peter-evans/create-pull-request@v7
         with:
+          base: dev
           commit-message: "chore(registry): sync upstream shadcn/ui Base UI components"
           branch: "chore/sync-upstream"
           title: "chore(registry): sync upstream shadcn/ui Base UI updates"
           body: |
             Automated sync against upstream `shadcn-ui/ui` commit `${{ steps.upstream.outputs.latest_sha }}`.
 
-            - Re-ran `pnpm run sync` (Base UI `base-nova` style)
-            - Verified `pnpm run typecheck`
-            - Verified `pnpm run playground:build`
-            - Verified `pnpm run registry:validate`
-            - Verified `pnpm run test:install` (fresh Vite app installs Tidycn, not upstream, components)
+            Re-ran `pnpm run sync` (Base UI `base-nova` style) on `dev`. Checks run by this workflow:
 
-            Review `upstream-snapshot.json` for any drifted hashes or unmapped slot warnings.
+            | Check | Result |
+            | --- | --- |
+            | `pnpm run typecheck` | ${{ steps.typecheck.outcome }} |
+            | `pnpm run test` | ${{ steps.unit.outcome }} |
+            | `pnpm run playground:build` | ${{ steps.build.outcome }} |
+            | `pnpm run registry:validate` | ${{ steps.validate.outcome }} |
+            | `pnpm run test:install -- --all` | ${{ steps.install.outcome }} |
+            | `pnpm run test:compare -- --write-report` | ${{ steps.compare.outcome }} |
+
+            Pull requests opened by this workflow do not start the CI workflow, so the table above is the check result. Look at the workflow run for the log of anything that failed.
+
+            Review `upstream-snapshot.json` for drifted hashes and warnings (unmapped slots, `merge-order`). Merging this into `dev` does not change what users install. That happens on the next release (see `RELEASING.md`).
