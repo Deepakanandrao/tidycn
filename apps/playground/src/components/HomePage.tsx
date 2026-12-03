@@ -6,6 +6,11 @@ import {
   TagIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import {
+  BUTTON_SAMPLE_JSX,
+  TIDYCN_BUTTON_CLASSES,
+  UPSTREAM_BUTTON_CLASSES,
+} from "../data/button-sample";
 import { href } from "../hooks/use-hash-route";
 import { BMC_URL, BuyMeACoffeeButton } from "./BuyMeACoffeeButton";
 import { InstallCommand } from "./InstallCommand";
@@ -19,25 +24,16 @@ interface HomePageProps {
 
 const QUICK_INSTALL_CMD = "npx shadcn@latest add Deepakanandrao/tidycn/button";
 
-const NORMAL_USAGE_SNIPPET = `import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-
-export function DeleteAccount() {
+function RenderedButtonSample({ label, classes }: { label: string; classes: string[] }) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Delete account</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Input placeholder="Type DELETE to confirm" />
-      </CardContent>
-      <CardFooter>
-        <Button variant="destructive">Delete</Button>
-      </CardFooter>
-    </Card>
-  )
-}`;
+    <div className="space-y-2">
+      <div className="font-sans text-body font-semibold text-band-muted">{label}</div>
+      <pre className="font-mono text-body leading-relaxed break-words whitespace-pre-wrap text-white">
+        <code>{`<button class="${classes.join(" ")}">\n  Delete\n</button>`}</code>
+      </pre>
+    </div>
+  );
+}
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
@@ -105,11 +101,10 @@ export function HomePage({
               Bootstrap-style classes for shadcn/ui Base UI
             </h1>
             <p className="max-w-[58ch] text-body font-normal text-ink-body">
-              Tidycn transforms upstream shadcn/ui Base UI components with{" "}
-              <code className="site-code">ts-morph</code>, moving long Tailwind utility strings into{" "}
-              <code className="site-code">@layer components</code> as short{" "}
-              <code className="site-code">.tcn-*</code> classes. A daily GitHub Actions workflow
-              keeps the registry up to date with upstream.
+              Tidycn takes the shadcn/ui Base UI components and moves their long Tailwind utility
+              strings into <code className="site-code">@layer components</code> as short{" "}
+              <code className="site-code">.tcn-*</code> classes. A scheduled workflow checks
+              upstream every day and opens a pull request when a component changes.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a href={href.docs()} className="site-btn-primary">
@@ -120,6 +115,13 @@ export function HomePage({
               </a>
             </div>
             <InstallCommand command={QUICK_INSTALL_CMD} className="max-w-2xl" />
+            <p className="max-w-[58ch] text-body font-normal text-ink-muted">
+              For shadcn/ui projects on Base UI with the Nova preset, Tailwind CSS v4 and React 19.{" "}
+              <a href={href.docs("getting-started")} className="site-link">
+                Requirements
+                <span className="site-link-chevron">›</span>
+              </a>
+            </p>
           </div>
         </div>
       </section>
@@ -140,17 +142,24 @@ export function HomePage({
           <div className="space-y-6">
             <SectionHeading
               onDark
-              title="Keep code ownership without 50 utilities per element"
-              lead="With shadcn/ui you own the component source, but JSX packed with dozens of Tailwind classes per element gets noisy fast. Moving components into an npm package cleans up the markup at the cost of direct source control. Tidycn keeps plain TypeScript files in your repo and moves the visual rules into per-component CSS."
+              title={`${TIDYCN_BUTTON_CLASSES.length} classes on a button instead of ${UPSTREAM_BUTTON_CLASSES.length}`}
+              lead={
+                <>
+                  This is <code className="site-code">{BUTTON_SAMPLE_JSX}</code>{" "}
+                  as it renders. With shadcn/ui you own the component source, and that source
+                  carries every style as Tailwind utilities on the element. Tidycn keeps the same
+                  TypeScript files in your repository and moves the utilities into one CSS file per
+                  component, behind short class names.
+                </>
+              }
             />
             <a href={href.docs("why-tidycn")} className="site-btn-primary">
               Read why it exists
             </a>
           </div>
-          <div className="overflow-x-auto rounded-lg bg-band-raised p-6">
-            <pre className="font-mono text-body leading-relaxed text-white">
-              <code>{NORMAL_USAGE_SNIPPET}</code>
-            </pre>
+          <div className="space-y-6 rounded-lg bg-band-raised p-6">
+            <RenderedButtonSample label="shadcn/ui" classes={UPSTREAM_BUTTON_CLASSES} />
+            <RenderedButtonSample label="Tidycn" classes={TIDYCN_BUTTON_CLASSES} />
           </div>
         </div>
       </section>
@@ -207,10 +216,11 @@ export function HomePage({
             lead="You install components with the standard shadcn CLI and keep plain TypeScript files in your repository."
           />
           <div className="grid gap-6 md:grid-cols-2">
-            <FeatureCard icon={<ShieldCheckIcon className="size-6" />} title="Zero logic drift">
+            <FeatureCard icon={<ShieldCheckIcon className="size-6" />} title="Same component code">
               Base UI primitives, exported <code className="site-code">*Variants</code> helpers,{" "}
               <code className="site-code">data-slot</code> attributes, and TypeScript prop
-              interfaces match upstream.
+              interfaces match upstream. The files differ only in their class strings and import
+              paths.
             </FeatureCard>
             <FeatureCard icon={<LayersIcon className="size-6" />} title="Per-component CSS">
               Installing <code className="site-code">button</code> adds only the button rules to
@@ -240,7 +250,7 @@ export function HomePage({
           <div className="space-y-6">
             <SectionHeading
               title="Daily upstream sync"
-              lead="A scheduled GitHub Actions workflow checks shadcn-ui/ui every day and opens a pull request when upstream components change."
+              lead="A scheduled GitHub Actions workflow checks shadcn-ui/ui every day and opens a pull request when upstream components change. A person reviews it, and the change reaches the install commands with the next release."
             />
             <a href={href.docs("how-sync-works")} className="site-link">
               How the sync works
@@ -263,7 +273,7 @@ export function HomePage({
               },
               {
                 title: "Verify and open a PR",
-                body: "Regenerates registry.json, CLASSES.md, and classes.json, runs tsc --noEmit, compiles with Tailwind v4, validates the registry, and opens a pull request.",
+                body: "Regenerates registry.json, CLASSES.md, and classes.json, then typechecks, builds with Tailwind v4, validates the registry, installs every component into a fresh app, and compares each component's computed styles with upstream in Chrome. The pull request lists the result of each check.",
               },
             ].map((step, i) => (
               <li key={step.title} className="grid gap-4 sm:grid-cols-[3rem_1fr]">

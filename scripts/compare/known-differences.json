@@ -8,5 +8,15 @@
     "component": "sidebar",
     "slot": "sheet-header",
     "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+  },
+  {
+    "component": "sidebar",
+    "slot": "sheet-title",
+    "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+  },
+  {
+    "component": "sidebar",
+    "slot": "sheet-description",
+    "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
   }
 ]

@@ -1,0 +1,596 @@
+{
+  "generatedAt": "2026-12-03T05:13:02.909Z",
+  "upstreamStyle": "base-nova",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "totals": {
+    "components": 64,
+    "compared": 64,
+    "identical": 64,
+    "elements": 2211,
+    "statesChecked": 1172,
+    "knownDifferences": 38,
+    "classes": 441,
+    "classesRendered": 441
+  },
+  "classesNotRendered": [],
+  "components": {
+    "accordion": {
+      "elements": 18,
+      "statesChecked": 28,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "alert": {
+      "elements": 26,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "alert-dialog": {
+      "elements": 4,
+      "statesChecked": 28,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "aspect-ratio": {
+      "elements": 8,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "attachment": {
+      "elements": 75,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "avatar": {
+      "elements": 30,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "badge": {
+      "elements": 8,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "breadcrumb": {
+      "elements": 35,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "bubble": {
+      "elements": 30,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "button": {
+      "elements": 32,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "button-group": {
+      "elements": 16,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "calendar": {
+      "elements": 247,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "card": {
+      "elements": 12,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "carousel": {
+      "elements": 48,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "chart": {
+      "elements": 370,
+      "statesChecked": 36,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "checkbox": {
+      "elements": 13,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "code-block": {
+      "elements": 131,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "collapsible": {
+      "elements": 7,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "combobox": {
+      "elements": 23,
+      "statesChecked": 36,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "command": {
+      "elements": 66,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "context-menu": {
+      "elements": 2,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "dialog": {
+      "elements": 2,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "direction": {
+      "elements": 36,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "drawer": {
+      "elements": 4,
+      "statesChecked": 28,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "dropdown-menu": {
+      "elements": 4,
+      "statesChecked": 28,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "empty": {
+      "elements": 20,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "field": {
+      "elements": 40,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "hover-card": {
+      "elements": 2,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "input": {
+      "elements": 4,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "input-group": {
+      "elements": 26,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "input-otp": {
+      "elements": 15,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "item": {
+      "elements": 34,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "kbd": {
+      "elements": 6,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "label": {
+      "elements": 15,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "marker": {
+      "elements": 13,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "menubar": {
+      "elements": 6,
+      "statesChecked": 36,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "message": {
+      "elements": 25,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "message-scroller": {
+      "elements": 56,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "native-select": {
+      "elements": 17,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "navigation-menu": {
+      "elements": 18,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "pagination": {
+      "elements": 31,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "popover": {
+      "elements": 2,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "progress": {
+      "elements": 7,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "questionnaire": {
+      "elements": 60,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "radio-group": {
+      "elements": 12,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "resizable": {
+      "elements": 27,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "scroll-area": {
+      "elements": 13,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "select": {
+      "elements": 12,
+      "statesChecked": 28,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "separator": {
+      "elements": 10,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "sheet": {
+      "elements": 4,
+      "statesChecked": 28,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "sidebar": {
+      "elements": 304,
+      "statesChecked": 88,
+      "differences": 0,
+      "knownDifferences": [
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "inline-size",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "perspective-origin",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "transform-origin",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "width",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "inline-size",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "perspective-origin",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "transform-origin",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "width",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "block-size",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "bottom",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "height",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "inline-size",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "inset-block-end",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "inset-inline-end",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "padding-block-end",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "padding-block-start",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "padding-bottom",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "padding-inline-end",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "padding-inline-start",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "padding-left",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "padding-right",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "padding-top",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "perspective-origin",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "right",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "transform-origin",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sheet-header]",
+          "property": "width",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "h2[data-slot=sheet-title] \"Sidebar\"",
+          "property": "inline-size",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "h2[data-slot=sheet-title] \"Sidebar\"",
+          "property": "perspective-origin",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "h2[data-slot=sheet-title] \"Sidebar\"",
+          "property": "transform-origin",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "h2[data-slot=sheet-title] \"Sidebar\"",
+          "property": "width",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "p[data-slot=sheet-description] \"Displays the mobile side\"",
+          "property": "inline-size",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "p[data-slot=sheet-description] \"Displays the mobile side\"",
+          "property": "perspective-origin",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "p[data-slot=sheet-description] \"Displays the mobile side\"",
+          "property": "transform-origin",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "p[data-slot=sheet-description] \"Displays the mobile side\"",
+          "property": "width",
+          "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "inline-size",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "perspective-origin",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "transform-origin",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        },
+        {
+          "element": "div[data-slot=sidebar-separator]",
+          "property": "width",
+          "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+        }
+      ]
+    },
+    "skeleton": {
+      "elements": 6,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "slider": {
+      "elements": 7,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "sonner": {
+      "elements": 3,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "spinner": {
+      "elements": 5,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "switch": {
+      "elements": 12,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "table": {
+      "elements": 36,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "tabs": {
+      "elements": 12,
+      "statesChecked": 44,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "textarea": {
+      "elements": 2,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "toast": {
+      "elements": 4,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "toggle": {
+      "elements": 30,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "toggle-group": {
+      "elements": 14,
+      "statesChecked": 12,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "tooltip": {
+      "elements": 2,
+      "statesChecked": 20,
+      "differences": 0,
+      "knownDifferences": []
+    },
+    "trace": {
+      "elements": 52,
+      "statesChecked": 28,
+      "differences": 0,
+      "knownDifferences": []
+    }
+  }
+}
