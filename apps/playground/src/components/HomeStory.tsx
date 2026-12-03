@@ -48,7 +48,7 @@ function SourcePanel({
 
 const REASONS = [
   {
-    title: "A file you can read",
+    title: "Shorter component files",
     body: (
       <>
         The component shows the element, its props and one class name. The styles are in a CSS
@@ -60,8 +60,8 @@ const REASONS = [
     title: "One definition per component",
     body: (
       <>
-        When styles are a list on each element, the quick fix is to edit the list in front of you,
-        and the copies drift apart. A class is one named definition. Change{" "}
+        With a list of utilities on each element, it is easy to fix things on the spot, and the
+        copies drift apart. A class is one named definition. Change{" "}
         <code className="site-code">.tcn-btn</code> and every button follows. For one exception,
         pass a utility in <code className="site-code">className</code> and it overrides the class.
       </>
@@ -95,12 +95,13 @@ export function HomeStory() {
         <div className="max-w-3xl space-y-4">
           <h2 className="text-title font-bold text-ink">Why I made this</h2>
           <p className="max-w-[60ch] text-body font-normal text-ink-body">
-            I made Tidycn for myself, and I use it in my own work. Believe it or not, some of us
-            still read code and have to maintain it.
+            Many of our projects at Huesion and Arktis are built on shadcn/ui components. Believe
+            it or not, we still read that code and have to maintain it, so I made Tidycn for myself
+            first.
           </p>
           <p className="max-w-[60ch] text-body font-normal text-ink-body">
-            Tailwind CSS is good, but a component written with it often looks like the first file
-            below.
+            Tailwind CSS is good, and I&apos;m keeping it. A component written with it can get
+            long-winded, though, like the first file below.
           </p>
         </div>
 
@@ -129,27 +130,29 @@ export function HomeStory() {
           <p className="max-w-[65ch] text-body font-normal text-ink-body">
             That <code className="site-code">className</code> is {UPSTREAM_INPUT_UTILITY_COUNT}{" "}
             utilities on one line, {UPSTREAM_INPUT_CLASS_STRING.length} characters long. Tidycn
-            moves the line into a stylesheet under one class name. The utilities are still
-            Tailwind.
+            moves the line into a stylesheet under one class name, and the utilities stay Tailwind.
           </p>
         </div>
 
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-4">
             <h3 className="text-heading font-semibold text-ink">
-              We left inline styles behind for good reasons
+              What we learned from inline styles
             </h3>
             <p className="max-w-[60ch] text-body font-normal text-ink-body">
-              Inline styles made markup hard to read. The same declarations were copied onto every
-              element, so one design change meant finding every copy. A style attribute also says
-              how an element looks without saying what it is; a class name like{" "}
-              <code className="site-code">btn-danger</code> says both.
+              Years ago most of us stopped writing inline styles. They made markup hard to read,
+              and the same declarations were copied onto every element, so one design change meant
+              finding every copy. A style attribute also says how an element looks without saying
+              what it is. A class name like <code className="site-code">btn-danger</code> says
+              both.
             </p>
             <p className="max-w-[60ch] text-body font-normal text-ink-body">
-              Tailwind added what inline styles could not do, such as hover states and breakpoints,
-              and it gave everyone a shared scale. The styles are back in the markup all the same,
-              in a syntax I find harder to read than the CSS it replaces.
-              {UPSTREAM_ARBITRARY_VALUE_CLASS && " This is one class on the secondary button in shadcn/ui:"}
+              Tailwind fixed a lot of that. It added hover states and breakpoints, which inline
+              styles never had, and it gave everyone a shared scale. The styles do live in the
+              markup again, though, and I find some of the syntax harder to read than the CSS
+              behind it.
+              {UPSTREAM_ARBITRARY_VALUE_CLASS &&
+                " My favourite example is one class on the secondary button in shadcn/ui:"}
             </p>
             {UPSTREAM_ARBITRARY_VALUE_CLASS && (
               <>
@@ -157,8 +160,8 @@ export function HomeStory() {
                   <code>{UPSTREAM_ARBITRARY_VALUE_CLASS}</code>
                 </pre>
                 <p className="max-w-[60ch] text-body font-normal text-ink-body">
-                  It is a CSS function written inside a class name, with underscores where the
-                  spaces were.
+                  That is a CSS function inside a class name, with underscores where the spaces
+                  were. It works fine, and it takes me a while to read.
                 </p>
               </>
             )}
@@ -180,9 +183,9 @@ export function HomeStory() {
         <div className="site-card space-y-4 md:p-10">
           <h3 className="text-heading font-semibold text-ink">This is an opinionated project</h3>
           <p className="max-w-[65ch] text-body font-normal text-ink-body">
-            Tidycn is one opinion about where styles belong. Use it if you need it and you agree
-            with that opinion. If utilities in the markup suit you, shadcn/ui is good as it ships
-            and you can ignore this project.
+            Tidycn is one opinion about where styles belong, and it is mostly a matter of taste.
+            Use it if you need it and you like the idea. If utilities in the markup suit you,
+            shadcn/ui is good as it ships and you can skip Tidycn with a clear conscience.
           </p>
           <a href={href.docs("trade-offs")} className="site-link">
             Read the trade-offs
