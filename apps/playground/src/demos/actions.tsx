@@ -83,14 +83,16 @@ export const ACTION_DEMOS: ComponentDemo[] = [
             </TidyButton>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-t pt-2">
-          <TidyButton className="bg-blue-600 text-white hover:bg-blue-700">
-            Utility Override
-          </TidyButton>
-          <button type="button" className="tcn-btn tcn-btn-danger tcn-btn-md">
-            .tcn-btn-danger alias
-          </button>
-        </div>
+      </div>
+    ),
+    tidyExtras: () => (
+      <div className="mt-3 flex flex-wrap items-center gap-2 border-t pt-3">
+        <TidyButton className="bg-blue-600 text-white hover:bg-blue-700">
+          Utility Override
+        </TidyButton>
+        <button type="button" className="tcn-btn tcn-btn-danger tcn-btn-md">
+          .tcn-btn-danger alias
+        </button>
       </div>
     ),
   },
@@ -224,13 +226,13 @@ export const ACTION_DEMOS: ComponentDemo[] = [
     renderUpstream: () => (
       <div className="flex items-center gap-3 text-sm">
         <UpstreamSpinner />
-        <span>Loading upstream data...</span>
+        <span>Loading data...</span>
       </div>
     ),
     renderTidy: () => (
       <div className="flex items-center gap-3 text-sm">
         <TidySpinner />
-        <span>Loading Tidycn data...</span>
+        <span>Loading data...</span>
       </div>
     ),
   },

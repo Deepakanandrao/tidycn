@@ -103,7 +103,15 @@ export function GalleryPage({ demos, classCountByComponent }: GalleryPageProps) 
                 </a>
               </div>
             </div>
-            <ComparisonPanels upstream={demo.renderUpstream()} tidy={demo.renderTidy()} />
+            <ComparisonPanels
+              upstream={demo.renderUpstream()}
+              tidy={
+                <>
+                  {demo.renderTidy()}
+                  {demo.tidyExtras?.()}
+                </>
+              }
+            />
           </section>
         ))}
       </div>

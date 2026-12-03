@@ -77,7 +77,15 @@ export function ComponentPage({
           <section className="space-y-4 pt-12">
             <h2 className="text-heading font-semibold text-ink">Upstream vs Tidycn</h2>
             {demo ? (
-              <ComparisonPanels upstream={demo.renderUpstream()} tidy={demo.renderTidy()} />
+              <ComparisonPanels
+              upstream={demo.renderUpstream()}
+              tidy={
+                <>
+                  {demo.renderTidy()}
+                  {demo.tidyExtras?.()}
+                </>
+              }
+            />
             ) : (
               <div className="rounded-lg bg-surface-alt p-6 text-body text-ink-muted">
                 This component is transformed, typechecked, and validated in{" "}

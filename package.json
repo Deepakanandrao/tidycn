@@ -13,6 +13,7 @@
     "sync:all": "pnpm run sync:fetch:all && pnpm run mappings:generate && pnpm run sync:transform",
     "registry:validate": "pnpm dlx shadcn@latest registry validate ./registry.json",
     "test:install": "node scripts/smoke-install.mjs",
+    "test:compare": "node scripts/compare-styles.mjs",
     "playground:dev": "pnpm --filter @tidycn/playground run dev",
     "playground:build": "pnpm --filter @tidycn/playground run build",
     "typecheck": "pnpm -r run typecheck"
@@ -30,6 +31,7 @@
     "input-otp": "^1.4.2",
     "lucide-react": "^0.487.0",
     "next-themes": "^0.4.6",
+    "playwright-core": "^1.65.2",
     "react": "^19.0.0",
     "react-day-picker": "^9.6.6",
     "react-dom": "^19.0.0",

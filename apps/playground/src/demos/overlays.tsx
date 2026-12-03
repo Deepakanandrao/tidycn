@@ -144,7 +144,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
         <UpstreamAlert>
           <AlertCircleIcon />
           <UpstreamAlertTitle>Heads up!</UpstreamAlertTitle>
-          <UpstreamAlertDescription>Upstream Base UI alert banner.</UpstreamAlertDescription>
+          <UpstreamAlertDescription>Base UI alert banner.</UpstreamAlertDescription>
         </UpstreamAlert>
         <UpstreamAlert variant="destructive">
           <AlertCircleIcon />
@@ -158,7 +158,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
         <TidyAlert>
           <AlertCircleIcon />
           <TidyAlertTitle>Heads up!</TidyAlertTitle>
-          <TidyAlertDescription>Tidycn alert banner.</TidyAlertDescription>
+          <TidyAlertDescription>Base UI alert banner.</TidyAlertDescription>
         </TidyAlert>
         <TidyAlert variant="destructive">
           <AlertCircleIcon />
@@ -179,10 +179,10 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           <UpstreamTabsTrigger value="password">Password</UpstreamTabsTrigger>
         </UpstreamTabsList>
         <UpstreamTabsContent value="account" className="pt-2">
-          Upstream account settings panel.
+          Account settings panel.
         </UpstreamTabsContent>
         <UpstreamTabsContent value="password" className="pt-2">
-          Upstream password settings panel.
+          Password settings panel.
         </UpstreamTabsContent>
       </UpstreamTabs>
     ),
@@ -193,10 +193,10 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           <TidyTabsTrigger value="password">Password</TidyTabsTrigger>
         </TidyTabsList>
         <TidyTabsContent value="account" className="pt-2">
-          Tidycn account settings panel.
+          Account settings panel.
         </TidyTabsContent>
         <TidyTabsContent value="password" className="pt-2">
-          Tidycn password settings panel.
+          Password settings panel.
         </TidyTabsContent>
       </TidyTabs>
     ),
@@ -208,11 +208,11 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
     renderUpstream: () => (
       <UpstreamDialog>
         <UpstreamDialogTrigger render={<UpstreamButton variant="outline" />}>
-          Open Upstream Dialog
+          Open dialog
         </UpstreamDialogTrigger>
         <UpstreamDialogContent>
           <UpstreamDialogHeader>
-            <UpstreamDialogTitle>Upstream Dialog</UpstreamDialogTitle>
+            <UpstreamDialogTitle>Dialog title</UpstreamDialogTitle>
             <UpstreamDialogDescription>
               Rendered with Base UI Dialog primitives.
             </UpstreamDialogDescription>
@@ -224,13 +224,13 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
     renderTidy: () => (
       <TidyDialog>
         <TidyDialogTrigger render={<TidyButton variant="outline" />}>
-          Open Tidycn Dialog
+          Open dialog
         </TidyDialogTrigger>
         <TidyDialogContent>
           <TidyDialogHeader>
-            <TidyDialogTitle>Tidycn Dialog</TidyDialogTitle>
+            <TidyDialogTitle>Dialog title</TidyDialogTitle>
             <TidyDialogDescription>
-              Rendered with .tcn-modal-* classes and Base UI primitives.
+              Rendered with Base UI Dialog primitives.
             </TidyDialogDescription>
           </TidyDialogHeader>
           <TidyDialogFooter showCloseButton />
@@ -288,11 +288,11 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
     renderUpstream: () => (
       <UpstreamSheet>
         <UpstreamSheetTrigger render={<UpstreamButton variant="outline" />}>
-          Open Upstream Sheet
+          Open sheet
         </UpstreamSheetTrigger>
         <UpstreamSheetContent>
           <UpstreamSheetHeader>
-            <UpstreamSheetTitle>Upstream Sheet</UpstreamSheetTitle>
+            <UpstreamSheetTitle>Sheet title</UpstreamSheetTitle>
             <UpstreamSheetDescription>Side drawer using Base UI Dialog.</UpstreamSheetDescription>
           </UpstreamSheetHeader>
         </UpstreamSheetContent>
@@ -301,14 +301,12 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
     renderTidy: () => (
       <TidySheet>
         <TidySheetTrigger render={<TidyButton variant="outline" />}>
-          Open Tidycn Sheet
+          Open sheet
         </TidySheetTrigger>
         <TidySheetContent>
           <TidySheetHeader>
-            <TidySheetTitle>Tidycn Sheet</TidySheetTitle>
-            <TidySheetDescription>
-              Styled via .tcn-offcanvas (.tcn-sheet-content alias).
-            </TidySheetDescription>
+            <TidySheetTitle>Sheet title</TidySheetTitle>
+            <TidySheetDescription>Side drawer using Base UI Dialog.</TidySheetDescription>
           </TidySheetHeader>
         </TidySheetContent>
       </TidySheet>
@@ -342,7 +340,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           <TidyPopoverHeader>
             <TidyPopoverTitle>Popover Title</TidyPopoverTitle>
             <TidyPopoverDescription>
-              Styled via .tcn-popover and .tcn-popover-header.
+              Anchored floating panel from Base UI.
             </TidyPopoverDescription>
           </TidyPopoverHeader>
         </TidyPopoverContent>
@@ -359,7 +357,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           <UpstreamTooltipTrigger render={<UpstreamButton variant="outline" />}>
             Hover for Tooltip
           </UpstreamTooltipTrigger>
-          <UpstreamTooltipContent>Upstream Base UI tooltip</UpstreamTooltipContent>
+          <UpstreamTooltipContent>Base UI tooltip</UpstreamTooltipContent>
         </UpstreamTooltip>
       </UpstreamTooltipProvider>
     ),
@@ -369,7 +367,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           <TidyTooltipTrigger render={<TidyButton variant="outline" />}>
             Hover for Tooltip
           </TidyTooltipTrigger>
-          <TidyTooltipContent>Tidycn .tcn-tooltip</TidyTooltipContent>
+          <TidyTooltipContent>Base UI tooltip</TidyTooltipContent>
         </TidyTooltip>
       </TidyTooltipProvider>
     ),
@@ -384,7 +382,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           @tidycn
         </UpstreamHoverCardTrigger>
         <UpstreamHoverCardContent>
-          Upstream HoverCard preview for Base UI.
+          HoverCard preview for Base UI.
         </UpstreamHoverCardContent>
       </UpstreamHoverCard>
     ),
@@ -394,7 +392,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           @tidycn
         </TidyHoverCardTrigger>
         <TidyHoverCardContent>
-          Tidycn HoverCard preview (.tcn-hover-card-content).
+          HoverCard preview for Base UI.
         </TidyHoverCardContent>
       </TidyHoverCard>
     ),

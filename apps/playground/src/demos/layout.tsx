@@ -152,7 +152,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
     renderUpstream: () => (
       <UpstreamCard>
         <UpstreamCardHeader>
-          <UpstreamCardTitle>Upstream Card</UpstreamCardTitle>
+          <UpstreamCardTitle>Card title</UpstreamCardTitle>
           <UpstreamCardDescription>Default spacing with action slot.</UpstreamCardDescription>
           <UpstreamCardAction>
             <UpstreamButton size="xs" variant="outline">
@@ -161,7 +161,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
           </UpstreamCardAction>
         </UpstreamCardHeader>
         <UpstreamCardContent>
-          <p>Card body content with upstream utility strings.</p>
+          <p>Card body content.</p>
         </UpstreamCardContent>
         <UpstreamCardFooter className="justify-end gap-2">
           <UpstreamButton variant="ghost">Cancel</UpstreamButton>
@@ -172,7 +172,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
     renderTidy: () => (
       <TidyCard>
         <TidyCardHeader>
-          <TidyCardTitle>Tidycn Card</TidyCardTitle>
+          <TidyCardTitle>Card title</TidyCardTitle>
           <TidyCardDescription>Default spacing with action slot.</TidyCardDescription>
           <TidyCardAction>
             <TidyButton size="xs" variant="outline">
@@ -181,7 +181,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
           </TidyCardAction>
         </TidyCardHeader>
         <TidyCardContent>
-          <p>Card body content with concise .tcn-card classes.</p>
+          <p>Card body content.</p>
         </TidyCardContent>
         <TidyCardFooter className="justify-end gap-2">
           <TidyButton variant="ghost">Cancel</TidyButton>
@@ -240,7 +240,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
           <ChevronDownIcon />
         </UpstreamCollapsibleTrigger>
         <UpstreamCollapsibleContent className="rounded-lg border p-3 text-sm">
-          Upstream collapsible panel content.
+          Collapsible panel content.
         </UpstreamCollapsibleContent>
       </UpstreamCollapsible>
     ),
@@ -253,7 +253,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
           <ChevronDownIcon />
         </TidyCollapsibleTrigger>
         <TidyCollapsibleContent className="rounded-lg border p-3 text-sm">
-          Tidycn collapsible panel content.
+          Collapsible panel content.
         </TidyCollapsibleContent>
       </TidyCollapsible>
     ),
@@ -404,7 +404,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
       <UpstreamScrollArea className="h-28 rounded-lg border p-3 text-sm">
         {Array.from({ length: 8 }, (_, i) => (
           <div key={i} className="py-1 border-b last:border-b-0">
-            Upstream scrollable row #{i + 1}
+            Scrollable row #{i + 1}
           </div>
         ))}
       </UpstreamScrollArea>
@@ -413,7 +413,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
       <TidyScrollArea className="h-28 rounded-lg border p-3 text-sm">
         {Array.from({ length: 8 }, (_, i) => (
           <div key={i} className="py-1 border-b last:border-b-0">
-            Tidycn scrollable row #{i + 1}
+            Scrollable row #{i + 1}
           </div>
         ))}
       </TidyScrollArea>
