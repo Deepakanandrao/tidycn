@@ -108,11 +108,20 @@ async function startServer() {
   throw new Error(`Playground server did not start within 60s:\n${log}`);
 }
 
-/** Waits for transitions and finite animations to end; freezes infinite ones at their start. */
-async function settle(page) {
-  await page.evaluate(async () => {
+// A popup can start its opening transition a few frames after the click that
+// opens it. Right after a page load or an input, the page has to stay still for
+// this long before a snapshot is taken.
+const QUIET_AFTER_INPUT_MS = 200;
+
+/**
+ * Waits for transitions and finite animations to end; freezes infinite ones at
+ * their start. With quietMs, nothing may start moving for that long either.
+ */
+async function settle(page, quietMs = 0) {
+  await page.evaluate(async (quietMs) => {
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const deadline = Date.now() + 4000;
+    let stayedQuiet = quietMs === 0;
     while (Date.now() < deadline) {
       const running = [];
       for (const animation of document.getAnimations()) {
@@ -127,14 +136,20 @@ async function settle(page) {
           running.push(animation);
         }
       }
-      if (running.length === 0) break;
+      if (running.length === 0) {
+        if (stayedQuiet) break;
+        stayedQuiet = true;
+        await new Promise((resolve) => setTimeout(resolve, quietMs));
+        continue;
+      }
+      stayedQuiet = quietMs === 0;
       await Promise.race([
         Promise.all(running.map((animation) => animation.finished.catch(() => {}))),
         new Promise((resolve) => setTimeout(resolve, 250)),
       ]);
     }
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  });
+  }, quietMs);
 }
 
 async function forceAll(cdp, pseudoClasses) {
@@ -146,7 +161,7 @@ async function forceAll(cdp, pseudoClasses) {
 }
 
 async function snapshotWithForcedStates(page, cdp, states, prefix) {
-  await settle(page);
+  await settle(page, QUIET_AFTER_INPUT_MS);
   states[prefix] = await page.evaluate(SNAPSHOT_SOURCE);
   for (const [name, pseudoClasses] of FORCED_STATES) {
     await forceAll(cdp, pseudoClasses);
@@ -217,7 +232,7 @@ async function collectSide(session, demo, side, theme) {
   for (const kind of ["invalid", "disabled"]) {
     await load();
     await setSyntheticAttributes(session.page, kind);
-    await settle(session.page);
+    await settle(session.page, QUIET_AFTER_INPUT_MS);
     states[kind] = await session.page.evaluate(SNAPSHOT_SOURCE);
   }
 
