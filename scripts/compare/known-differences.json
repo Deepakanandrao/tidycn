@@ -2,6 +2,11 @@
   {
     "component": "sidebar",
     "slot": "sidebar-separator",
-    "reason": "The separator is 16px narrower than upstream, by its own side margins. Separator's data-horizontal:w-full uses a :where() variant and weighs the same as the w-auto that Sidebar passes. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator overflows its margins. In Tidycn the sidebar's rule comes later and w-auto wins. Fixing it needs an analysis of every pair of classes that meet on one element across components (docs/superpowers/plans/2026-12-02-audit-follow-up.md, Task 2 notes)."
+    "reason": "The sidebar separator is 16px narrower than upstream's. Separator's data-horizontal:w-full and the w-auto that Sidebar passes weigh the same in CSS. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator runs past its side margins. In Tidycn the sidebar's rule comes later, w-auto wins and the separator stays between its margins."
+  },
+  {
+    "component": "sidebar",
+    "slot": "sheet-header",
+    "reason": "On screens narrower than 768px the sidebar is a sheet with a header that only screen readers see. Upstream that header keeps the sheet header's 16px padding, because Tailwind writes p-4 after sr-only. In Tidycn the sidebar's sr-only rule comes later and the padding is 0. The header is clipped to one pixel in both, so nothing visible changes."
   }
 ]

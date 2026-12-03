@@ -11,6 +11,9 @@
 //   turn (click, hover for tooltips and hover cards, right-click for context
 //   menus), again at rest and with hover and focus forced.
 //
+// The window is 1280px wide. A demo in NARROW_DEMOS is compared a second time
+// at 640px, for components that render something else on a small screen.
+//
 // Exits 1 if any difference is not listed in scripts/compare/known-differences.json,
 // or if a component in mapping.json has no demo (unless --allow-missing).
 //
@@ -43,6 +46,12 @@ const flag = (name) => args.includes(name);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const onlyDemos = option("--demo")?.split(",");
 const themes = option("--themes")?.split(",") ?? ["light", "dark"];
+
+const DESKTOP_VIEWPORT = { width: 1280, height: 900 };
+const NARROW_VIEWPORT = { width: 640, height: 900 };
+// Sidebar becomes a sheet below 768px. It decides that in JavaScript
+// (useIsMobile), so no forced state reaches it at the desktop width.
+const NARROW_DEMOS = new Set(["sidebar"]);
 
 const FORCED_STATES = [
   ["hover", ["hover"]],
@@ -149,10 +158,12 @@ async function setSyntheticAttributes(page, kind) {
 
 /** One Chrome with one page. `renew()` swaps it for a new one once it is old. */
 class Session {
+  viewport = DESKTOP_VIEWPORT;
+
   async open() {
     this.browser = await chromium.launch({ channel: "chrome", headless: true });
     this.startedAt = Date.now();
-    const context = await this.browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    const context = await this.browser.newContext({ viewport: this.viewport, deviceScaleFactor: 1 });
     this.page = await context.newPage();
     this.cdp = await context.newCDPSession(this.page);
     await this.cdp.send("DOM.enable");
@@ -275,26 +286,35 @@ async function compareDemo(demo) {
   const classes = new Set();
   // key -> grouped difference
   const grouped = new Map();
+  const passes = [{ label: "", viewport: DESKTOP_VIEWPORT }];
+  if (NARROW_DEMOS.has(demo)) passes.push({ label: "narrow/", viewport: NARROW_VIEWPORT });
   try {
-    for (const theme of themes) {
-      const upstream = await collectSide(session, demo, "upstream", theme);
-      const tidy = await collectSide(session, demo, "tidy", theme);
-      for (const state of new Set([...Object.keys(upstream), ...Object.keys(tidy)])) {
-        const left = upstream[state] ?? [];
-        const right = tidy[state] ?? [];
-        result.statesChecked++;
-        if (state === "rest" && theme === themes[0]) result.elements = left.length;
-        for (const record of right) for (const name of record.classes) classes.add(name);
-        const { structural, differences } = diffSnapshots(left, right);
-        if (structural) result.structural.push(`${theme}/${state}: ${structural}`);
-        const hasDirect = differences.some((d) => !DERIVED_PROPERTIES.has(d.property));
-        for (const difference of differences) {
-          const derived = hasDirect && DERIVED_PROPERTIES.has(difference.property);
-          const key = [difference.index, difference.pseudo, difference.property, difference.upstream, difference.tidy].join("|");
-          const entry = grouped.get(key) ?? { ...difference, derived, where: [] };
-          entry.derived = entry.derived && derived;
-          entry.where.push(`${theme}/${state}`);
-          grouped.set(key, entry);
+    for (const pass of passes) {
+      // The next page load opens a browser with this pass's window size.
+      await session.close();
+      session.viewport = pass.viewport;
+      for (const theme of themes) {
+        const upstream = await collectSide(session, demo, "upstream", theme);
+        const tidy = await collectSide(session, demo, "tidy", theme);
+        for (const state of new Set([...Object.keys(upstream), ...Object.keys(tidy)])) {
+          const left = upstream[state] ?? [];
+          const right = tidy[state] ?? [];
+          const where = `${pass.label}${theme}/${state}`;
+          result.statesChecked++;
+          if (state === "rest" && theme === themes[0] && pass.label === "") result.elements = left.length;
+          for (const record of right) for (const name of record.classes) classes.add(name);
+          const { structural, differences } = diffSnapshots(left, right);
+          if (structural) result.structural.push(`${where}: ${structural}`);
+          const hasDirect = differences.some((d) => !DERIVED_PROPERTIES.has(d.property));
+          for (const difference of differences) {
+            const derived = hasDirect && DERIVED_PROPERTIES.has(difference.property);
+            // The same element can sit at another index in the narrow pass.
+            const key = [pass.label, difference.index, difference.pseudo, difference.property, difference.upstream, difference.tidy].join("|");
+            const entry = grouped.get(key) ?? { ...difference, derived, where: [] };
+            entry.derived = entry.derived && derived;
+            entry.where.push(where);
+            grouped.set(key, entry);
+          }
         }
       }
     }
