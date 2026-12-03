@@ -8,6 +8,14 @@
     @apply flex items-center gap-0.5;
   }
 
+  .tcn-pagination-previous {
+    @apply pl-1.5!;
+  }
+
+  .tcn-pagination-next {
+    @apply pr-1.5!;
+  }
+
   .tcn-pagination-ellipsis {
     @apply flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4;
   }

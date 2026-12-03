@@ -4,8 +4,20 @@
     @apply flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground;
   }
 
+  .tcn-command-dialog-header {
+    @apply sr-only;
+  }
+
+  .tcn-command-dialog-content {
+    @apply top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0;
+  }
+
   .tcn-command-input-wrapper {
     @apply p-1 pb-0;
+  }
+
+  .tcn-command-input-group {
+    @apply h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!;
   }
 
   .tcn-command-input {

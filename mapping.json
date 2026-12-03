@@ -328,6 +328,10 @@
             "tcn-dialog-description"
           ],
           "hash": "d0b582ece8a4221bf0f81913ddc507d90f4a505b7aaf6ab97201e0066a7a2818"
+        },
+        "dialog-content>button": {
+          "className": "tcn-dialog-close",
+          "hash": "457e5656e65fe8319b70c2ea163803aa4b00d9cbe37c4bc7b5076a7fca3e28f8"
         }
       }
     },
@@ -674,7 +678,12 @@
     "calendar": {
       "title": "Calendar",
       "description": "Base UI calendar component styled with concise .tcn-* classes.",
-      "slots": {}
+      "slots": {
+        "calendar-day-button>button": {
+          "className": "tcn-calendar-day-button",
+          "hash": "b35659de4d0ffd42a6df150bc545c3465be23a4787b367683b6219594f32e810"
+        }
+      }
     },
     "carousel": {
       "title": "Carousel",
@@ -899,6 +908,10 @@
         "combobox-chip-input": {
           "className": "tcn-combobox-chip-input",
           "hash": "70e72997260e8b34d7b93abc54e9f0a7417d4e366319b066fad5face37becad0"
+        },
+        "combobox-input>input-group": {
+          "className": "tcn-combobox-input-group",
+          "hash": "fe3dd9b783fded1b95996c87b23d730b784cd59defb5d58cb9a8fb8a8eececde"
         }
       }
     },
@@ -941,6 +954,18 @@
         "command-shortcut": {
           "className": "tcn-command-shortcut",
           "hash": "61a1b26e8a31844f26fa17fd3fb8faee9c2e5f7cc600355de60bb9e7f67a4b09"
+        },
+        "command-dialog>dialog-header": {
+          "className": "tcn-command-dialog-header",
+          "hash": "32fb090591d93ff096eb130b437b9093afd5b2edbc4ee3d2fe8d58d4492325f8"
+        },
+        "command-dialog>dialog-content": {
+          "className": "tcn-command-dialog-content",
+          "hash": "766dd21620bbc5007fcb04d8ed29dd388212aa2a967edcc33b4ba5d1677d477e"
+        },
+        "command-input>input-group": {
+          "className": "tcn-command-input-group",
+          "hash": "f303316147393058cb9056d1fe9bcc71093eff4a056a74cde2ab9aacb6e360fe"
         }
       }
     },
@@ -1188,6 +1213,10 @@
         "field-error": {
           "className": "tcn-field-error",
           "hash": "2ecd3d12c163686116c336a1e1e46ba67204f548a99472383e522e69175421f8"
+        },
+        "field-separator>separator": {
+          "className": "tcn-field-separator-line",
+          "hash": "59fbf8c0b96a33bc67ec1b3b8f2d8873ac8b8462645795aa3b786f445315f4f8"
         }
       },
       "cva": {
@@ -1643,7 +1672,8 @@
           "base": {
             "className": "tcn-navigation-menu-trigger",
             "hash": "1260e2e4768cc5d39cfd9384a5ab5451caf4261a4a2a062400da640f45991d09"
-          }
+          },
+          "emitAfterSlots": true
         }
       }
     },
@@ -1662,6 +1692,14 @@
         "pagination-ellipsis": {
           "className": "tcn-pagination-ellipsis",
           "hash": "a35c07a9faa02d2ae25c65de8749e9194f3470711f90d614935754f8cd8b1a8c"
+        },
+        "pagination-previous>pagination-link": {
+          "className": "tcn-pagination-previous",
+          "hash": "8e68ad4c8b6c622d7b671d8cbdfa8b3158a1f6074543fd94826b7a79696cccf5"
+        },
+        "pagination-next>pagination-link": {
+          "className": "tcn-pagination-next",
+          "hash": "43d933fb6380c1aaf5a6d14e357f1519475deb5e2cfa069deea55969b68e55a3"
         }
       }
     },
@@ -1682,10 +1720,10 @@
         },
         "popover-title": {
           "className": "tcn-popover-header-2",
+          "hash": "daaac3fbf55e9eb4e435a89377ebc101927fbeffb7a649e7a75d84a01c5708aa",
           "aliases": [
             "tcn-popover-title"
-          ],
-          "hash": "daaac3fbf55e9eb4e435a89377ebc101927fbeffb7a649e7a75d84a01c5708aa"
+          ]
         },
         "popover-description": {
           "className": "tcn-popover-description",
@@ -1967,6 +2005,10 @@
         "sheet-description": {
           "className": "tcn-sheet-description",
           "hash": "5a72bb168cce8f98ea39e389c01d426a872fe6e17995bb267ba2eec06ef84dad"
+        },
+        "sheet-content>button": {
+          "className": "tcn-sheet-close",
+          "hash": "ea685672c66b55582118aa8b06a32247f0d432befabd125c0e097021d7463f68"
         }
       }
     },
@@ -2077,6 +2119,18 @@
         "sidebar-menu-sub-button": {
           "className": "tcn-sidebar-menu-sub-button",
           "hash": "e37683098e17c26c43d44b59838bf639668b79c00392435fed110b6e08162845"
+        },
+        "sidebar>sheet-header": {
+          "className": "tcn-sidebar-sheet-header",
+          "hash": "32fb090591d93ff096eb130b437b9093afd5b2edbc4ee3d2fe8d58d4492325f8"
+        },
+        "sidebar-menu-skeleton>skeleton": {
+          "className": "tcn-sidebar-menu-skeleton-icon",
+          "hash": "29cf52def695d4393f271d94cea01c31886c2d31c435a9bd6dfe5db3052205e9"
+        },
+        "sidebar-menu-skeleton>skeleton#2": {
+          "className": "tcn-sidebar-menu-skeleton-text",
+          "hash": "2cc48a9519f70c10bed785c41464e8c89f05fbf5449ae5ecbfc18bbaf265c37e"
         }
       },
       "cva": {
@@ -2413,6 +2467,10 @@
         "trace-collapsible-content-inner": {
           "className": "tcn-trace-collapsible-content-inner",
           "hash": "ca6733b3bc665b7c05bcdac08369f11e6a735590243c2eb0688b98927afb81f2"
+        },
+        "trace-collapsible-trigger>trace-icon": {
+          "className": "tcn-trace-collapsible-trigger-icon",
+          "hash": "cdd784b7e35e7469a5430641f18e3856b3916940a5cd3b641be9607b2bff2352"
         }
       }
     }

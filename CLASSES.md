@@ -1,6 +1,6 @@
 # Tidycn Class Reference
 
-Auto-generated reference of all **427** `.tcn-*` component classes and **50** Bootstrap/shadcn aliases across **64** Base UI components (upstream style: `base-nova`).
+Auto-generated reference of all **441** `.tcn-*` component classes and **50** Bootstrap/shadcn aliases across **64** Base UI components (upstream style: `base-nova`).
 
 All classes are defined inside Tailwind CSS v4 `@layer components` so any utility class passed in `className` overrides them without `!important`.
 
@@ -14,7 +14,7 @@ All classes are defined inside Tailwind CSS v4 `@layer components` so any utilit
 
 ## Components Index
 
-[Accordion](#accordion) · [Alert](#alert) · [Alert Dialog](#alert-dialog) · [Aspect Ratio](#aspect-ratio) · [Attachment](#attachment) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Bubble](#bubble) · [Button](#button) · [Button Group](#button-group) · [Card](#card) · [Carousel](#carousel) · [Chart](#chart) · [Checkbox](#checkbox) · [Code Block](#code-block) · [Combobox](#combobox) · [Command](#command) · [Context Menu](#context-menu) · [Dialog](#dialog) · [Drawer](#drawer) · [Dropdown Menu](#dropdown-menu) · [Empty](#empty) · [Field](#field) · [Hover Card](#hover-card) · [Input](#input) · [Input Group](#input-group) · [Input Otp](#input-otp) · [Item](#item) · [Kbd](#kbd) · [Label](#label) · [Marker](#marker) · [Menubar](#menubar) · [Message](#message) · [Message Scroller](#message-scroller) · [Native Select](#native-select) · [Navigation Menu](#navigation-menu) · [Pagination](#pagination) · [Popover](#popover) · [Progress](#progress) · [Questionnaire](#questionnaire) · [Radio Group](#radio-group) · [Resizable](#resizable) · [Scroll Area](#scroll-area) · [Select](#select) · [Separator](#separator) · [Sheet](#sheet) · [Sidebar](#sidebar) · [Skeleton](#skeleton) · [Slider](#slider) · [Spinner](#spinner) · [Switch](#switch) · [Table](#table) · [Tabs](#tabs) · [Textarea](#textarea) · [Toast](#toast) · [Toggle](#toggle) · [Toggle Group](#toggle-group) · [Tooltip](#tooltip) · [Trace](#trace)
+[Accordion](#accordion) · [Alert](#alert) · [Alert Dialog](#alert-dialog) · [Aspect Ratio](#aspect-ratio) · [Attachment](#attachment) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Bubble](#bubble) · [Button](#button) · [Button Group](#button-group) · [Calendar](#calendar) · [Card](#card) · [Carousel](#carousel) · [Chart](#chart) · [Checkbox](#checkbox) · [Code Block](#code-block) · [Combobox](#combobox) · [Command](#command) · [Context Menu](#context-menu) · [Dialog](#dialog) · [Drawer](#drawer) · [Dropdown Menu](#dropdown-menu) · [Empty](#empty) · [Field](#field) · [Hover Card](#hover-card) · [Input](#input) · [Input Group](#input-group) · [Input Otp](#input-otp) · [Item](#item) · [Kbd](#kbd) · [Label](#label) · [Marker](#marker) · [Menubar](#menubar) · [Message](#message) · [Message Scroller](#message-scroller) · [Native Select](#native-select) · [Navigation Menu](#navigation-menu) · [Pagination](#pagination) · [Popover](#popover) · [Progress](#progress) · [Questionnaire](#questionnaire) · [Radio Group](#radio-group) · [Resizable](#resizable) · [Scroll Area](#scroll-area) · [Select](#select) · [Separator](#separator) · [Sheet](#sheet) · [Sidebar](#sidebar) · [Skeleton](#skeleton) · [Slider](#slider) · [Spinner](#spinner) · [Switch](#switch) · [Table](#table) · [Tabs](#tabs) · [Textarea](#textarea) · [Toast](#toast) · [Toggle](#toggle) · [Toggle Group](#toggle-group) · [Tooltip](#tooltip) · [Trace](#trace)
 
 ## Accordion
 
@@ -181,6 +181,14 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/button-group` · CSS: `reg
 | `.tcn-button-group-text` | — | `slot` | `data-slot="button-group-text"` | Styles the text element in Button Group. | 11 utilities |
 | `.tcn-button-group-separator` | — | `slot` | `data-slot="button-group-separator"` | Visual divider line between sections or items of Button Group. | 7 utilities |
 
+## Calendar
+
+Install: `npx shadcn@latest add Deepakanandrao/tidycn/calendar` · CSS: `registry/styles/calendar.css`
+
+| Class | Aliases | Type | Upstream Target | Meaning | Utilities |
+| --- | --- | --- | --- | --- | --- |
+| `.tcn-calendar-day-button` | — | `slot` | `<Button> in CalendarDayButton` | Styles that CalendarDayButton adds to the button it renders. | 34 utilities |
+
 ## Card
 
 Install: `npx shadcn@latest add Deepakanandrao/tidycn/card` · CSS: `registry/styles/card.css`
@@ -203,15 +211,15 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/carousel` · CSS: `registr
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-carousel` | — | `slot` | `data-slot="carousel"` | Root container styles for Carousel. | 1 utility |
 | `.tcn-carousel-inner` | `.tcn-carousel-content` | `slot` | `data-slot="carousel-content"` | Main body content container of Carousel. | 1 utility |
+| `.tcn-carousel-item` | — | `slot` | `data-slot="carousel-item"` | Individual selectable or repeatable item of Carousel. | 4 utilities |
 | `.tcn-carousel-item-horizontal` | — | `modifier` | `data-slot="carousel-item" (orientation === "horizontal")` | Conditional modifier for Carousel carousel item when orientation === "horizontal". | 1 utility |
 | `.tcn-carousel-item-vertical` | — | `modifier` | `data-slot="carousel-item" (!(orientation === "horizontal"))` | Conditional fallback modifier for Carousel carousel item when orientation === "horizontal" is false. | 1 utility |
-| `.tcn-carousel-item` | — | `slot` | `data-slot="carousel-item"` | Individual selectable or repeatable item of Carousel. | 4 utilities |
+| `.tcn-carousel-control-prev` | `.tcn-carousel-previous` | `slot` | `data-slot="carousel-previous"` | Previous navigation control button of Carousel. | 3 utilities |
 | `.tcn-carousel-previous-horizontal` | — | `modifier` | `data-slot="carousel-previous" (orientation === "horizontal")` | Conditional modifier for Carousel carousel previous when orientation === "horizontal". | 3 utilities |
 | `.tcn-carousel-previous-vertical` | — | `modifier` | `data-slot="carousel-previous" (!(orientation === "horizontal"))` | Conditional fallback modifier for Carousel carousel previous when orientation === "horizontal" is false. | 4 utilities |
-| `.tcn-carousel-control-prev` | `.tcn-carousel-previous` | `slot` | `data-slot="carousel-previous"` | Previous navigation control button of Carousel. | 3 utilities |
+| `.tcn-carousel-control-next` | `.tcn-carousel-next` | `slot` | `data-slot="carousel-next"` | Next navigation control button of Carousel. | 3 utilities |
 | `.tcn-carousel-next-horizontal` | — | `modifier` | `data-slot="carousel-next" (orientation === "horizontal")` | Conditional modifier for Carousel carousel next when orientation === "horizontal". | 3 utilities |
 | `.tcn-carousel-next-vertical` | — | `modifier` | `data-slot="carousel-next" (!(orientation === "horizontal"))` | Conditional fallback modifier for Carousel carousel next when orientation === "horizontal" is false. | 4 utilities |
-| `.tcn-carousel-control-next` | `.tcn-carousel-next` | `slot` | `data-slot="carousel-next"` | Next navigation control button of Carousel. | 3 utilities |
 
 ## Chart
 
@@ -258,6 +266,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/combobox` · CSS: `registr
 | Class | Aliases | Type | Upstream Target | Meaning | Utilities |
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-combobox-trigger` | — | `slot` | `data-slot="combobox-trigger"` | Interactive element that toggles or opens the component of Combobox. | 1 utility |
+| `.tcn-combobox-input-group` | — | `slot` | `<InputGroup> in ComboboxInput` | Styles that ComboboxInput adds to the input group it renders. | 1 utility |
 | `.tcn-input-group-button` | — | `slot` | `data-slot="input-group-button"` | Styles the input group button element in Combobox. | 2 utilities |
 | `.tcn-combobox-content` | — | `slot` | `data-slot="combobox-content"` | Main body content container of Combobox. | 33 utilities |
 | `.tcn-combobox-list` | — | `slot` | `data-slot="combobox-list"` | List container holding items or triggers of Combobox. | 7 utilities |
@@ -277,7 +286,10 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/command` · CSS: `registry
 | Class | Aliases | Type | Upstream Target | Meaning | Utilities |
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-command` | — | `slot` | `data-slot="command"` | Root container styles for Command. | 8 utilities |
+| `.tcn-command-dialog-header` | — | `slot` | `<DialogHeader> in CommandDialog` | Styles that CommandDialog adds to the dialog header it renders. | 1 utility |
+| `.tcn-command-dialog-content` | — | `slot` | `<DialogContent> in CommandDialog` | Styles that CommandDialog adds to the dialog content it renders. | 5 utilities |
 | `.tcn-command-input-wrapper` | — | `slot` | `data-slot="command-input-wrapper"` | Layout wrapper container of Command. | 2 utilities |
+| `.tcn-command-input-group` | — | `slot` | `<InputGroup> in CommandInput` | Styles that CommandInput adds to the input group it renders. | 6 utilities |
 | `.tcn-command-input` | — | `slot` | `data-slot="command-input"` | Editable text input field of Command. | 5 utilities |
 | `.tcn-command-list` | — | `slot` | `data-slot="command-list"` | List container holding items or triggers of Command. | 6 utilities |
 | `.tcn-command-empty` | — | `slot` | `data-slot="command-empty"` | Empty-state fallback container of Command. | 3 utilities |
@@ -311,6 +323,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/dialog` · CSS: `registry/
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-modal-backdrop` | `.tcn-dialog-overlay` | `slot` | `data-slot="dialog-overlay"` | Full-screen dimmed backdrop overlay behind floating panels of Dialog. | 11 utilities |
 | `.tcn-modal-content` | `.tcn-dialog-content` | `slot` | `data-slot="dialog-content"` | Main body content container of Dialog. | 26 utilities |
+| `.tcn-dialog-close` | — | `slot` | `<Button> in DialogContent` | Styles that DialogContent adds to the button it renders. | 3 utilities |
 | `.tcn-modal-header` | `.tcn-dialog-header` | `slot` | `data-slot="dialog-header"` | Top header section of Dialog. | 3 utilities |
 | `.tcn-modal-footer` | `.tcn-dialog-footer` | `slot` | `data-slot="dialog-footer"` | Bottom footer section of Dialog. | 11 utilities |
 | `.tcn-modal-title` | `.tcn-dialog-title` | `slot` | `data-slot="dialog-title"` | Primary heading text of Dialog. | 3 utilities |
@@ -383,6 +396,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/field` · CSS: `registry/s
 | `.tcn-field-label-2` | — | `slot` | `data-slot="field-label" (#2)` | Descriptive text label (variant #2) of Field. | 7 utilities |
 | `.tcn-field-description` | — | `slot` | `data-slot="field-description"` | Secondary descriptive text of Field. | 12 utilities |
 | `.tcn-field-separator` | — | `slot` | `data-slot="field-separator"` | Visual divider line between sections or items of Field. | 5 utilities |
+| `.tcn-field-separator-line` | — | `slot` | `<Separator> in FieldSeparator` | Styles that FieldSeparator adds to the separator it renders. | 3 utilities |
 | `.tcn-field-separator-content` | — | `slot` | `data-slot="field-separator-content"` | Main body content container of Field. | 7 utilities |
 | `.tcn-field-error` | — | `slot` | `data-slot="field-error"` | Validation error message text of Field. | 3 utilities |
 
@@ -548,13 +562,13 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/navigation-menu` · CSS: `
 
 | Class | Aliases | Type | Upstream Target | Meaning | Utilities |
 | --- | --- | --- | --- | --- | --- |
-| `.tcn-navigation-menu-trigger` | — | `base` | `navigationMenuTriggerStyle (base)` | Base structural and interactive styles for Navigation Menu. | 24 utilities |
 | `.tcn-navigation-menu` | — | `slot` | `data-slot="navigation-menu"` | Root container styles for Navigation Menu. | 6 utilities |
 | `.tcn-navigation-menu-list` | — | `slot` | `data-slot="navigation-menu-list"` | List container holding items or triggers of Navigation Menu. | 6 utilities |
 | `.tcn-navigation-menu-item` | — | `slot` | `data-slot="navigation-menu-item"` | Individual selectable or repeatable item of Navigation Menu. | 1 utility |
 | `.tcn-navigation-menu-content` | — | `slot` | `data-slot="navigation-menu-content"` | Main body content container of Navigation Menu. | 35 utilities |
 | `.tcn-navigation-menu-link` | — | `slot` | `data-slot="navigation-menu-link"` | Navigable hyperlink item of Navigation Menu. | 18 utilities |
 | `.tcn-navigation-menu-indicator` | — | `slot` | `data-slot="navigation-menu-indicator"` | Visual status or active-state indicator of Navigation Menu. | 11 utilities |
+| `.tcn-navigation-menu-trigger` | — | `base` | `navigationMenuTriggerStyle (base)` | Base structural and interactive styles for Navigation Menu. | 24 utilities |
 
 ## Pagination
 
@@ -564,6 +578,8 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/pagination` · CSS: `regis
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-pagination` | — | `slot` | `data-slot="pagination"` | Root container styles for Pagination. | 4 utilities |
 | `.tcn-pagination-content` | — | `slot` | `data-slot="pagination-content"` | Main body content container of Pagination. | 3 utilities |
+| `.tcn-pagination-previous` | — | `slot` | `<PaginationLink> in PaginationPrevious` | Styles that PaginationPrevious adds to the pagination link it renders. | 1 utility |
+| `.tcn-pagination-next` | — | `slot` | `<PaginationLink> in PaginationNext` | Styles that PaginationNext adds to the pagination link it renders. | 1 utility |
 | `.tcn-pagination-ellipsis` | — | `slot` | `data-slot="pagination-ellipsis"` | Overflow ellipsis indicator of Pagination. | 5 utilities |
 
 ## Popover
@@ -680,6 +696,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/sheet` · CSS: `registry/s
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-offcanvas-backdrop` | `.tcn-sheet-overlay` | `slot` | `data-slot="sheet-overlay"` | Full-screen dimmed backdrop overlay behind floating panels of Sheet. | 9 utilities |
 | `.tcn-offcanvas` | `.tcn-sheet-content` | `slot` | `data-slot="sheet-content"` | Main body content container of Sheet. | 43 utilities |
+| `.tcn-sheet-close` | — | `slot` | `<Button> in SheetContent` | Styles that SheetContent adds to the button it renders. | 3 utilities |
 | `.tcn-offcanvas-header` | `.tcn-sheet-header` | `slot` | `data-slot="sheet-header"` | Top header section of Sheet. | 4 utilities |
 | `.tcn-sheet-footer` | — | `slot` | `data-slot="sheet-footer"` | Bottom footer section of Sheet. | 5 utilities |
 | `.tcn-offcanvas-title` | `.tcn-sheet-title` | `slot` | `data-slot="sheet-title"` | Primary heading text of Sheet. | 3 utilities |
@@ -700,13 +717,14 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/sidebar` · CSS: `registry
 | `.tcn-sidebar-wrapper` | — | `slot` | `data-slot="sidebar-wrapper"` | Layout wrapper container of Sidebar. | 4 utilities |
 | `.tcn-sidebar` | — | `slot` | `data-slot="sidebar"` | Root container styles for Sidebar. | 6 utilities |
 | `.tcn-sidebar-2` | — | `slot` | `data-slot="sidebar" (#2)` | Alternate variant #2 root container for Sidebar. | 5 utilities |
+| `.tcn-sidebar-sheet-header` | — | `slot` | `<SheetHeader> in Sidebar` | Styles that Sidebar adds to the sheet header it renders. | 1 utility |
 | `.tcn-sidebar-3` | — | `slot` | `data-slot="sidebar" (#3)` | Alternate variant #3 root container for Sidebar. | 3 utilities |
+| `.tcn-sidebar-gap` | — | `slot` | `data-slot="sidebar-gap"` | Layout spacer reserving width of Sidebar. | 8 utilities |
 | `.tcn-sidebar-gap-floating` | — | `modifier` | `data-slot="sidebar-gap" (variant === "floating" \|\| variant === "inset")` | Conditional modifier for Sidebar sidebar gap when variant === "floating" \|\| variant === "inset". | 1 utility |
 | `.tcn-sidebar-gap-default` | — | `modifier` | `data-slot="sidebar-gap" (!(variant === "floating" \|\| variant === "inset"))` | Conditional fallback modifier for Sidebar sidebar gap when variant === "floating" \|\| variant === "inset" is false. | 1 utility |
-| `.tcn-sidebar-gap` | — | `slot` | `data-slot="sidebar-gap"` | Layout spacer reserving width of Sidebar. | 8 utilities |
+| `.tcn-sidebar-container` | — | `slot` | `data-slot="sidebar-container"` | Outer layout container of Sidebar. | 14 utilities |
 | `.tcn-sidebar-container-floating` | — | `modifier` | `data-slot="sidebar-container" (variant === "floating" \|\| variant === "inset")` | Conditional modifier for Sidebar sidebar container when variant === "floating" \|\| variant === "inset". | 2 utilities |
 | `.tcn-sidebar-container-default` | — | `modifier` | `data-slot="sidebar-container" (!(variant === "floating" \|\| variant === "inset"))` | Conditional fallback modifier for Sidebar sidebar container when variant === "floating" \|\| variant === "inset" is false. | 3 utilities |
-| `.tcn-sidebar-container` | — | `slot` | `data-slot="sidebar-container"` | Outer layout container of Sidebar. | 14 utilities |
 | `.tcn-sidebar-inner` | — | `slot` | `data-slot="sidebar-inner"` | Styles the inner element in Sidebar. | 8 utilities |
 | `.tcn-sidebar-rail` | — | `slot` | `data-slot="sidebar-rail"` | Interactive resize or toggle rail edge of Sidebar. | 26 utilities |
 | `.tcn-sidebar-inset` | — | `slot` | `data-slot="sidebar-inset"` | Main content area inset beside the sidebar of Sidebar. | 11 utilities |
@@ -721,10 +739,12 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/sidebar` · CSS: `registry
 | `.tcn-sidebar-group-content` | — | `slot` | `data-slot="sidebar-group-content"` | Main body content container of Sidebar. | 2 utilities |
 | `.tcn-sidebar-menu` | — | `slot` | `data-slot="sidebar-menu"` | Navigation menu list container of Sidebar. | 5 utilities |
 | `.tcn-sidebar-menu-item` | — | `slot` | `data-slot="sidebar-menu-item"` | Single menu row wrapper of Sidebar. | 1 utility |
-| `.tcn-sidebar-menu-action-show-on-hover` | — | `modifier` | `data-slot="sidebar-menu-action" (showOnHover)` | Conditional modifier for Sidebar sidebar menu action when showOnHover is truthy. | 5 utilities |
 | `.tcn-sidebar-menu-action` | — | `slot` | `data-slot="sidebar-menu-action"` | Secondary hover or inline action on a menu item of Sidebar. | 27 utilities |
+| `.tcn-sidebar-menu-action-show-on-hover` | — | `modifier` | `data-slot="sidebar-menu-action" (showOnHover)` | Conditional modifier for Sidebar sidebar menu action when showOnHover is truthy. | 5 utilities |
 | `.tcn-sidebar-menu-badge` | — | `slot` | `data-slot="sidebar-menu-badge"` | Counter or status badge on a menu item of Sidebar. | 21 utilities |
 | `.tcn-sidebar-menu-skeleton` | — | `slot` | `data-slot="sidebar-menu-skeleton"` | Loading skeleton placeholder for a menu row of Sidebar. | 6 utilities |
+| `.tcn-sidebar-menu-skeleton-icon` | — | `slot` | `<Skeleton> in SidebarMenuSkeleton` | Styles that SidebarMenuSkeleton adds to the skeleton it renders. | 2 utilities |
+| `.tcn-sidebar-menu-skeleton-text` | — | `slot` | `<Skeleton> in SidebarMenuSkeleton` | Styles that SidebarMenuSkeleton adds to the skeleton it renders. | 3 utilities |
 | `.tcn-sidebar-menu-sub` | — | `slot` | `data-slot="sidebar-menu-sub"` | Nested submenu list of Sidebar. | 11 utilities |
 | `.tcn-sidebar-menu-sub-item` | — | `slot` | `data-slot="sidebar-menu-sub-item"` | Nested submenu row of Sidebar. | 1 utility |
 | `.tcn-sidebar-menu-sub-button` | — | `slot` | `data-slot="sidebar-menu-sub-button"` | Nested submenu interactive button of Sidebar. | 30 utilities |
@@ -860,6 +880,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/trace` · CSS: `registry/s
 | `.tcn-trace-description` | — | `slot` | `data-slot="trace-description"` | Secondary descriptive text of Trace. | 3 utilities |
 | `.tcn-trace-collapsible` | — | `slot` | `data-slot="trace-collapsible"` | Styles the collapsible element in Trace. | 4 utilities |
 | `.tcn-trace-collapsible-trigger` | — | `slot` | `data-slot="trace-collapsible-trigger"` | Interactive element that toggles or opens the component of Trace. | 16 utilities |
+| `.tcn-trace-collapsible-trigger-icon` | — | `slot` | `<TraceIcon> in TraceCollapsibleTrigger` | Styles that TraceCollapsibleTrigger adds to the trace icon it renders. | 2 utilities |
 | `.tcn-trace-collapsible-content` | — | `slot` | `data-slot="trace-collapsible-content"` | Main body content container of Trace. | 7 utilities |
 | `.tcn-trace-collapsible-content-inner` | — | `slot` | `data-slot="trace-collapsible-content-inner"` | Styles the collapsible content inner element in Trace. | 10 utilities |
 

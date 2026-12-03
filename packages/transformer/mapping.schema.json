@@ -42,6 +42,10 @@
               "required": ["base"],
               "properties": {
                 "base": { "$ref": "#/definitions/classRule" },
+                "emitAfterSlots": {
+                  "type": "boolean",
+                  "description": "Write this cva's rules after the component's slot rules. For a style helper that is passed to one of the slots, so that its classes win there as they do upstream."
+                },
                 "variants": {
                   "type": "object",
                   "additionalProperties": {

@@ -5,7 +5,12 @@
   }
 
   .tcn-field-orientation-vertical {
-    @apply flex-col *:w-full [&>.sr-only]:w-auto;
+    @apply flex-col [&>.sr-only]:w-auto;
+  }
+
+  /* Styles the children. Wins over a child's own class, as it does upstream. */
+  .tcn-field-orientation-vertical > :not(_) {
+    @apply w-full;
   }
 
   .tcn-field-orientation-horizontal {
@@ -13,7 +18,12 @@
   }
 
   .tcn-field-orientation-responsive {
-    @apply flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px;
+    @apply flex-col @md/field-group:flex-row @md/field-group:items-center @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px;
+  }
+
+  /* Styles the children. Wins over a child's own class, as it does upstream. */
+  .tcn-field-orientation-responsive > :not(_) {
+    @apply w-full @md/field-group:w-auto;
   }
 
   .tcn-field-set {
@@ -46,6 +56,10 @@
 
   .tcn-field-separator {
     @apply relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2;
+  }
+
+  .tcn-field-separator-line {
+    @apply absolute inset-0 top-1/2;
   }
 
   .tcn-field-separator-content {

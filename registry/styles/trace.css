@@ -28,6 +28,10 @@
     @apply flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-left text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 has-[[data-status=error]]:text-destructive;
   }
 
+  .tcn-trace-collapsible-trigger-icon {
+    @apply transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90;
+  }
+
   .tcn-trace-collapsible-content {
     @apply h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0;
   }

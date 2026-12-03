@@ -41,7 +41,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "tcn-form-select",
+        "tcn-form-select tcn-w-set",
         className
       )}
       {...props}

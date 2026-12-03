@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Node, Project } from "ts-morph";
 import {
+  PASSED_CLASS_SEPARATOR,
   findCvaDeclarations,
   findSlotClassTargets,
   getStringLiteralValue,
@@ -58,7 +59,6 @@ const BOOTSTRAP_SLOT_MAP: Record<string, BootstrapSlotEntry> = {
   "sheet-title": { className: "tcn-offcanvas-title", aliases: ["tcn-sheet-title"] },
   "sheet-overlay": { className: "tcn-offcanvas-backdrop", aliases: ["tcn-sheet-overlay"] },
   "popover-content": { className: "tcn-popover", aliases: ["tcn-popover-content"] },
-  "popover-title": { className: "tcn-popover-header", aliases: ["tcn-popover-title"] },
   "tooltip-content": { className: "tcn-tooltip", aliases: ["tcn-tooltip-content"] },
 
   // Feedback & display
@@ -122,6 +122,9 @@ function collectExistingSelectors(mapping: MappingConfig): Set<string> {
   return used;
 }
 
+/** Class names that got a number because the preferred name was taken. */
+const numberedNames: string[] = [];
+
 function allocateRule(
   used: Set<string>,
   preferredClass: string,
@@ -131,6 +134,9 @@ function allocateRule(
   let suffix = 2;
   while (used.has(className)) {
     className = `${preferredClass}-${suffix++}`;
+  }
+  if (/-\d+(-|$)/.test(className)) {
+    numberedNames.push(className);
   }
   used.add(className);
 
@@ -147,6 +153,32 @@ function allocateRule(
     : { className, hash: "" };
 }
 
+/**
+ * "command-input" + "input-group" -> "command-input-group": the words the
+ * owner ends with and the tag starts with are written once.
+ */
+function joinWithoutOverlap(owner: string, tag: string): string {
+  const ownerParts = owner.split("-");
+  const tagParts = tag.split("-");
+  for (let size = Math.min(ownerParts.length, tagParts.length); size > 0; size--) {
+    if (ownerParts.slice(-size).join("-") === tagParts.slice(0, size).join("-")) {
+      return [...ownerParts, ...tagParts.slice(size)].join("-");
+    }
+  }
+  return `${owner}-${tag}`;
+}
+
+/** Class name a slot would get if nothing else had taken it. */
+function preferredSlotClass(prefix: string, slotName: string): string {
+  const separatorIdx = slotName.indexOf(PASSED_CLASS_SEPARATOR);
+  if (separatorIdx === -1) return `${prefix}-${slotName}`;
+  // A class string passed to another component: "command-input>input-group".
+  return `${prefix}-${joinWithoutOverlap(
+    slotName.slice(0, separatorIdx),
+    slotName.slice(separatorIdx + 1)
+  )}`;
+}
+
 function buildSlotRule(
   prefix: string,
   slotKey: string,
@@ -157,7 +189,7 @@ function buildSlotRule(
   if (hashIdx !== -1) {
     const base = slotKey.slice(0, hashIdx);
     const num = slotKey.slice(hashIdx + 1);
-    return allocateRule(used, `${prefix}-${base}-${num}`);
+    return allocateRule(used, `${preferredSlotClass(prefix, base)}-${num}`);
   }
 
   const curated = BOOTSTRAP_SLOT_MAP[slotKey];
@@ -165,7 +197,7 @@ function buildSlotRule(
     return allocateRule(used, curated.className, curated.aliases ?? []);
   }
 
-  return allocateRule(used, `${prefix}-${slotKey}`);
+  return allocateRule(used, preferredSlotClass(prefix, slotKey));
 }
 
 function inferModifierSuffixes(conditionText: string): [string, string] {
@@ -253,7 +285,12 @@ async function main(): Promise<void> {
 
           if (cvaMap.variants![group.groupKey][opt.optionKey]) continue;
 
-          const optSlug = toKebabCase(opt.optionKey);
+          // size="default" is named "md": "default" belongs to variant="default",
+          // and the two would collide (.tcn-toggle-default twice).
+          const optSlug =
+            group.groupKey === "size" && opt.optionKey === "default"
+              ? "md"
+              : toKebabCase(opt.optionKey);
           const groupSlug = toKebabCase(group.groupKey);
           const preferred =
             group.groupKey === "variant" || group.groupKey === "size"
@@ -318,7 +355,7 @@ async function main(): Promise<void> {
               if (!compMapping.modifiers[modKey]) {
                 const baseClass =
                   compMapping.slots[target.slotKey]?.className ??
-                  `${prefix}-${target.baseSlot}`;
+                  preferredSlotClass(prefix, target.baseSlot);
                 const condSlug = toKebabCase(condKey);
                 compMapping.modifiers[modKey] = allocateRule(
                   usedSelectors,
@@ -345,7 +382,7 @@ async function main(): Promise<void> {
 
             const baseClass =
               compMapping.slots[target.slotKey]?.className ??
-              `${prefix}-${target.baseSlot}`;
+              preferredSlotClass(prefix, target.baseSlot);
 
             if (
               splitMarkerAndUtilityTokens(trueRaw).utilityTokens.length > 0 &&
@@ -393,6 +430,13 @@ async function main(): Promise<void> {
   console.log(
     `Updated mapping.json: +${addedComponents} component(s), +${addedRules} rule(s). Total components: ${Object.keys(mapping.components).length}.`
   );
+
+  if (numberedNames.length > 0) {
+    console.error(
+      `\n${numberedNames.length} new class name(s) ended in a number because the preferred name was taken:\n  - ${numberedNames.join("\n  - ")}\nGive each one a descriptive name in mapping.json (for example .tcn-sidebar-mobile instead of .tcn-sidebar-2). The transformer refuses numbered names.`
+    );
+    process.exitCode = 1;
+  }
 }
 
 main().catch((error: unknown) => {

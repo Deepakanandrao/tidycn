@@ -1,3 +1,5 @@
+import type { ChildRule, RuleGuard } from "./merge-guards.js";
+
 export interface ClassRuleMapping {
   className: string;
   aliases?: string[];
@@ -7,6 +9,13 @@ export interface ClassRuleMapping {
 export interface CvaMapping {
   base: ClassRuleMapping;
   variants?: Record<string, Record<string, ClassRuleMapping>>;
+  /**
+   * Write this cva's rules after the component's slot rules instead of before
+   * them. For a style helper that is meant to be passed to one of the slots
+   * (`<NavigationMenuLink className={navigationMenuTriggerStyle()}>`):
+   * upstream lets the passed classes win, and in CSS the later rule wins.
+   */
+  emitAfterSlots?: boolean;
 }
 
 export interface ComponentMapping {
@@ -53,7 +62,12 @@ export interface UpstreamRegistryItem {
 
 export interface ExtractedCssRule {
   selectors: string[];
+  /** Every utility upstream lists for this class, guarded ones included. */
   utilities: string;
+  /** Utilities that only apply while none of the `unless` classes is on the element. */
+  guards?: RuleGuard[];
+  /** Utilities that style the element's children and must win over a child's own class. */
+  childRules?: ChildRule[];
   sourceKey: string;
   hash: string;
   previousHash: string;
@@ -62,7 +76,13 @@ export interface ExtractedCssRule {
 
 export interface TransformWarning {
   component: string;
-  kind: "unmapped-slot" | "unmapped-cva" | "unmapped-variant" | "dynamic-expression";
+  kind:
+    | "unmapped-slot"
+    | "unmapped-cva"
+    | "unmapped-variant"
+    | "dynamic-expression"
+    | "merge-order"
+    | "class-probe";
   detail: string;
 }
 

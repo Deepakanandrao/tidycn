@@ -28,7 +28,7 @@ function NativeSelect({
         {...props}
       />
       <ChevronDownIcon
-        className="tcn-native-select-icon"
+        className="tcn-native-select-icon tcn-size-set"
         aria-hidden="true"
         data-slot="native-select-icon"
       />

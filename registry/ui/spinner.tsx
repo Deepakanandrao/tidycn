@@ -8,7 +8,7 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
       data-slot="spinner"
       role="status"
       aria-label="Loading"
-      className={cn("tcn-spinner", className)}
+      className={cn("tcn-spinner tcn-size-set", className)}
       {...props}
     />
   )

@@ -82,6 +82,29 @@ export function tokenizeClassString(input: string): string[] {
   return tokens;
 }
 
+/**
+ * Splits a utility into its variants and the utility itself, on the colons
+ * outside brackets: "@md/field:*:data-[slot=a:b]:w-auto" ->
+ * ["@md/field", "*", "data-[slot=a:b]", "w-auto"].
+ */
+export function splitVariants(token: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  let depth = 0;
+  for (const ch of token) {
+    if (ch === "[" || ch === "(") depth++;
+    if (ch === "]" || ch === ")") depth = Math.max(0, depth - 1);
+    if (ch === ":" && depth === 0) {
+      parts.push(current);
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  parts.push(current);
+  return parts;
+}
+
 export function isMarkerToken(token: string): boolean {
   return MARKER_PATTERNS.some((pattern) => pattern.test(token));
 }

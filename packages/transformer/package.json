@@ -9,9 +9,12 @@
     "fetch:all": "tsx src/fetch-upstream.ts --all",
     "mappings:generate": "tsx src/generate-mappings.ts",
     "transform": "tsx src/transform.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts"
   },
   "dependencies": {
+    "@tailwindcss/node": "^4.1.4",
+    "cn": "^0.5.2",
     "postcss": "^8.5.3",
     "postcss-selector-parser": "^7.1.0",
     "ts-morph": "^25.0.1"

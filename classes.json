@@ -2,7 +2,7 @@
   "style": "base-nova",
   "prefix": "tcn",
   "totalComponents": 64,
-  "totalClasses": 427,
+  "totalClasses": 441,
   "totalAliases": 50,
   "classes": [
     {
@@ -14,7 +14,16 @@
       "target": "buttonVariants (base)",
       "meaning": "Base structural and interactive styles for Button.",
       "utilities": "inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-      "utilityCount": 28
+      "utilityCount": 28,
+      "conditionalUtilities": [
+        {
+          "utilities": "text-sm",
+          "unlessClasses": [
+            "tcn-btn-xs",
+            "tcn-btn-sm"
+          ]
+        }
+      ]
     },
     {
       "component": "button",
@@ -516,6 +525,17 @@
       "meaning": "Main body content container of Dialog.",
       "utilities": "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
       "utilityCount": 26
+    },
+    {
+      "component": "dialog",
+      "componentTitle": "Dialog",
+      "className": "tcn-dialog-close",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<Button> in DialogContent",
+      "meaning": "Styles that DialogContent adds to the button it renders.",
+      "utilities": "absolute top-2 right-2",
+      "utilityCount": 3
     },
     {
       "component": "dialog",
@@ -1238,6 +1258,17 @@
       "utilityCount": 7
     },
     {
+      "component": "calendar",
+      "componentTitle": "Calendar",
+      "className": "tcn-calendar-day-button",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<Button> in CalendarDayButton",
+      "meaning": "Styles that CalendarDayButton adds to the button it renders.",
+      "utilities": "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70",
+      "utilityCount": 34
+    },
+    {
       "component": "carousel",
       "componentTitle": "Carousel",
       "className": "tcn-carousel",
@@ -1264,6 +1295,17 @@
     {
       "component": "carousel",
       "componentTitle": "Carousel",
+      "className": "tcn-carousel-item",
+      "aliases": [],
+      "kind": "slot",
+      "target": "data-slot=\"carousel-item\"",
+      "meaning": "Individual selectable or repeatable item of Carousel.",
+      "utilities": "min-w-0 shrink-0 grow-0 basis-full",
+      "utilityCount": 4
+    },
+    {
+      "component": "carousel",
+      "componentTitle": "Carousel",
       "className": "tcn-carousel-item-horizontal",
       "aliases": [],
       "kind": "modifier",
@@ -1286,13 +1328,15 @@
     {
       "component": "carousel",
       "componentTitle": "Carousel",
-      "className": "tcn-carousel-item",
-      "aliases": [],
+      "className": "tcn-carousel-control-prev",
+      "aliases": [
+        "tcn-carousel-previous"
+      ],
       "kind": "slot",
-      "target": "data-slot=\"carousel-item\"",
-      "meaning": "Individual selectable or repeatable item of Carousel.",
-      "utilities": "min-w-0 shrink-0 grow-0 basis-full",
-      "utilityCount": 4
+      "target": "data-slot=\"carousel-previous\"",
+      "meaning": "Previous navigation control button of Carousel.",
+      "utilities": "absolute touch-manipulation rounded-full",
+      "utilityCount": 3
     },
     {
       "component": "carousel",
@@ -1319,13 +1363,13 @@
     {
       "component": "carousel",
       "componentTitle": "Carousel",
-      "className": "tcn-carousel-control-prev",
+      "className": "tcn-carousel-control-next",
       "aliases": [
-        "tcn-carousel-previous"
+        "tcn-carousel-next"
       ],
       "kind": "slot",
-      "target": "data-slot=\"carousel-previous\"",
-      "meaning": "Previous navigation control button of Carousel.",
+      "target": "data-slot=\"carousel-next\"",
+      "meaning": "Next navigation control button of Carousel.",
       "utilities": "absolute touch-manipulation rounded-full",
       "utilityCount": 3
     },
@@ -1350,19 +1394,6 @@
       "meaning": "Conditional fallback modifier for Carousel carousel next when orientation === \"horizontal\" is false.",
       "utilities": "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
       "utilityCount": 4
-    },
-    {
-      "component": "carousel",
-      "componentTitle": "Carousel",
-      "className": "tcn-carousel-control-next",
-      "aliases": [
-        "tcn-carousel-next"
-      ],
-      "kind": "slot",
-      "target": "data-slot=\"carousel-next\"",
-      "meaning": "Next navigation control button of Carousel.",
-      "utilities": "absolute touch-manipulation rounded-full",
-      "utilityCount": 3
     },
     {
       "component": "chart",
@@ -1569,6 +1600,17 @@
     {
       "component": "combobox",
       "componentTitle": "Combobox",
+      "className": "tcn-combobox-input-group",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<InputGroup> in ComboboxInput",
+      "meaning": "Styles that ComboboxInput adds to the input group it renders.",
+      "utilities": "w-auto",
+      "utilityCount": 1
+    },
+    {
+      "component": "combobox",
+      "componentTitle": "Combobox",
       "className": "tcn-input-group-button",
       "aliases": [],
       "kind": "slot",
@@ -1701,6 +1743,28 @@
     {
       "component": "command",
       "componentTitle": "Command",
+      "className": "tcn-command-dialog-header",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<DialogHeader> in CommandDialog",
+      "meaning": "Styles that CommandDialog adds to the dialog header it renders.",
+      "utilities": "sr-only",
+      "utilityCount": 1
+    },
+    {
+      "component": "command",
+      "componentTitle": "Command",
+      "className": "tcn-command-dialog-content",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<DialogContent> in CommandDialog",
+      "meaning": "Styles that CommandDialog adds to the dialog content it renders.",
+      "utilities": "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
+      "utilityCount": 5
+    },
+    {
+      "component": "command",
+      "componentTitle": "Command",
       "className": "tcn-command-input-wrapper",
       "aliases": [],
       "kind": "slot",
@@ -1708,6 +1772,17 @@
       "meaning": "Layout wrapper container of Command.",
       "utilities": "p-1 pb-0",
       "utilityCount": 2
+    },
+    {
+      "component": "command",
+      "componentTitle": "Command",
+      "className": "tcn-command-input-group",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<InputGroup> in CommandInput",
+      "meaning": "Styles that CommandInput adds to the input group it renders.",
+      "utilities": "h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!",
+      "utilityCount": 6
     },
     {
       "component": "command",
@@ -2343,6 +2418,17 @@
       "meaning": "Visual divider line between sections or items of Field.",
       "utilities": "relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2",
       "utilityCount": 5
+    },
+    {
+      "component": "field",
+      "componentTitle": "Field",
+      "className": "tcn-field-separator-line",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<Separator> in FieldSeparator",
+      "meaning": "Styles that FieldSeparator adds to the separator it renders.",
+      "utilities": "absolute inset-0 top-1/2",
+      "utilityCount": 3
     },
     {
       "component": "field",
@@ -3154,17 +3240,6 @@
     {
       "component": "navigation-menu",
       "componentTitle": "Navigation Menu",
-      "className": "tcn-navigation-menu-trigger",
-      "aliases": [],
-      "kind": "base",
-      "target": "navigationMenuTriggerStyle (base)",
-      "meaning": "Base structural and interactive styles for Navigation Menu.",
-      "utilities": "inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted",
-      "utilityCount": 24
-    },
-    {
-      "component": "navigation-menu",
-      "componentTitle": "Navigation Menu",
       "className": "tcn-navigation-menu",
       "aliases": [],
       "kind": "slot",
@@ -3229,6 +3304,17 @@
       "utilityCount": 11
     },
     {
+      "component": "navigation-menu",
+      "componentTitle": "Navigation Menu",
+      "className": "tcn-navigation-menu-trigger",
+      "aliases": [],
+      "kind": "base",
+      "target": "navigationMenuTriggerStyle (base)",
+      "meaning": "Base structural and interactive styles for Navigation Menu.",
+      "utilities": "inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted",
+      "utilityCount": 24
+    },
+    {
       "component": "pagination",
       "componentTitle": "Pagination",
       "className": "tcn-pagination",
@@ -3249,6 +3335,28 @@
       "meaning": "Main body content container of Pagination.",
       "utilities": "flex items-center gap-0.5",
       "utilityCount": 3
+    },
+    {
+      "component": "pagination",
+      "componentTitle": "Pagination",
+      "className": "tcn-pagination-previous",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<PaginationLink> in PaginationPrevious",
+      "meaning": "Styles that PaginationPrevious adds to the pagination link it renders.",
+      "utilities": "pl-1.5!",
+      "utilityCount": 1
+    },
+    {
+      "component": "pagination",
+      "componentTitle": "Pagination",
+      "className": "tcn-pagination-next",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<PaginationLink> in PaginationNext",
+      "meaning": "Styles that PaginationNext adds to the pagination link it renders.",
+      "utilities": "pr-1.5!",
+      "utilityCount": 1
     },
     {
       "component": "pagination",
@@ -3850,6 +3958,17 @@
     {
       "component": "sheet",
       "componentTitle": "Sheet",
+      "className": "tcn-sheet-close",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<Button> in SheetContent",
+      "meaning": "Styles that SheetContent adds to the button it renders.",
+      "utilities": "absolute top-3 right-3",
+      "utilityCount": 3
+    },
+    {
+      "component": "sheet",
+      "componentTitle": "Sheet",
       "className": "tcn-offcanvas-header",
       "aliases": [
         "tcn-sheet-header"
@@ -3997,6 +4116,17 @@
     {
       "component": "sidebar",
       "componentTitle": "Sidebar",
+      "className": "tcn-sidebar-sheet-header",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<SheetHeader> in Sidebar",
+      "meaning": "Styles that Sidebar adds to the sheet header it renders.",
+      "utilities": "sr-only",
+      "utilityCount": 1
+    },
+    {
+      "component": "sidebar",
+      "componentTitle": "Sidebar",
       "className": "tcn-sidebar-3",
       "aliases": [],
       "kind": "slot",
@@ -4004,6 +4134,17 @@
       "meaning": "Alternate variant #3 root container for Sidebar.",
       "utilities": "hidden text-sidebar-foreground md:block",
       "utilityCount": 3
+    },
+    {
+      "component": "sidebar",
+      "componentTitle": "Sidebar",
+      "className": "tcn-sidebar-gap",
+      "aliases": [],
+      "kind": "slot",
+      "target": "data-slot=\"sidebar-gap\"",
+      "meaning": "Layout spacer reserving width of Sidebar.",
+      "utilities": "relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180",
+      "utilityCount": 8
     },
     {
       "component": "sidebar",
@@ -4030,13 +4171,13 @@
     {
       "component": "sidebar",
       "componentTitle": "Sidebar",
-      "className": "tcn-sidebar-gap",
+      "className": "tcn-sidebar-container",
       "aliases": [],
       "kind": "slot",
-      "target": "data-slot=\"sidebar-gap\"",
-      "meaning": "Layout spacer reserving width of Sidebar.",
-      "utilities": "relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180",
-      "utilityCount": 8
+      "target": "data-slot=\"sidebar-container\"",
+      "meaning": "Outer layout container of Sidebar.",
+      "utilities": "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
+      "utilityCount": 14
     },
     {
       "component": "sidebar",
@@ -4059,17 +4200,6 @@
       "meaning": "Conditional fallback modifier for Sidebar sidebar container when variant === \"floating\" || variant === \"inset\" is false.",
       "utilities": "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
       "utilityCount": 3
-    },
-    {
-      "component": "sidebar",
-      "componentTitle": "Sidebar",
-      "className": "tcn-sidebar-container",
-      "aliases": [],
-      "kind": "slot",
-      "target": "data-slot=\"sidebar-container\"",
-      "meaning": "Outer layout container of Sidebar.",
-      "utilities": "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
-      "utilityCount": 14
     },
     {
       "component": "sidebar",
@@ -4228,17 +4358,6 @@
     {
       "component": "sidebar",
       "componentTitle": "Sidebar",
-      "className": "tcn-sidebar-menu-action-show-on-hover",
-      "aliases": [],
-      "kind": "modifier",
-      "target": "data-slot=\"sidebar-menu-action\" (showOnHover)",
-      "meaning": "Conditional modifier for Sidebar sidebar menu action when showOnHover is truthy.",
-      "utilities": "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
-      "utilityCount": 5
-    },
-    {
-      "component": "sidebar",
-      "componentTitle": "Sidebar",
       "className": "tcn-sidebar-menu-action",
       "aliases": [],
       "kind": "slot",
@@ -4246,6 +4365,17 @@
       "meaning": "Secondary hover or inline action on a menu item of Sidebar.",
       "utilities": "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
       "utilityCount": 27
+    },
+    {
+      "component": "sidebar",
+      "componentTitle": "Sidebar",
+      "className": "tcn-sidebar-menu-action-show-on-hover",
+      "aliases": [],
+      "kind": "modifier",
+      "target": "data-slot=\"sidebar-menu-action\" (showOnHover)",
+      "meaning": "Conditional modifier for Sidebar sidebar menu action when showOnHover is truthy.",
+      "utilities": "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
+      "utilityCount": 5
     },
     {
       "component": "sidebar",
@@ -4268,6 +4398,28 @@
       "meaning": "Loading skeleton placeholder for a menu row of Sidebar.",
       "utilities": "flex h-8 items-center gap-2 rounded-md px-2",
       "utilityCount": 6
+    },
+    {
+      "component": "sidebar",
+      "componentTitle": "Sidebar",
+      "className": "tcn-sidebar-menu-skeleton-icon",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<Skeleton> in SidebarMenuSkeleton",
+      "meaning": "Styles that SidebarMenuSkeleton adds to the skeleton it renders.",
+      "utilities": "size-4 rounded-md",
+      "utilityCount": 2
+    },
+    {
+      "component": "sidebar",
+      "componentTitle": "Sidebar",
+      "className": "tcn-sidebar-menu-skeleton-text",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<Skeleton> in SidebarMenuSkeleton",
+      "meaning": "Styles that SidebarMenuSkeleton adds to the skeleton it renders.",
+      "utilities": "h-4 max-w-(--skeleton-width) flex-1",
+      "utilityCount": 3
     },
     {
       "component": "sidebar",
@@ -4611,7 +4763,15 @@
       "target": "toggleVariants (base)",
       "meaning": "Base structural and interactive styles for Toggle.",
       "utilities": "inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-      "utilityCount": 25
+      "utilityCount": 25,
+      "conditionalUtilities": [
+        {
+          "utilities": "text-sm",
+          "unlessClasses": [
+            "tcn-toggle-sm"
+          ]
+        }
+      ]
     },
     {
       "component": "toggle",
@@ -4779,6 +4939,17 @@
       "meaning": "Interactive element that toggles or opens the component of Trace.",
       "utilities": "flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-left text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 has-[[data-status=error]]:text-destructive",
       "utilityCount": 16
+    },
+    {
+      "component": "trace",
+      "componentTitle": "Trace",
+      "className": "tcn-trace-collapsible-trigger-icon",
+      "aliases": [],
+      "kind": "slot",
+      "target": "<TraceIcon> in TraceCollapsibleTrigger",
+      "meaning": "Styles that TraceCollapsibleTrigger adds to the trace icon it renders.",
+      "utilities": "transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90",
+      "utilityCount": 2
     },
     {
       "component": "trace",

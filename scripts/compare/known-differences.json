@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "component": "sidebar",
+    "slot": "sidebar-separator",
+    "reason": "The separator is 16px narrower than upstream, by its own side margins. Separator's data-horizontal:w-full uses a :where() variant and weighs the same as the w-auto that Sidebar passes. Upstream, Tailwind writes variant utilities after plain ones, so w-full wins and the separator overflows its margins. In Tidycn the sidebar's rule comes later and w-auto wins. Fixing it needs an analysis of every pair of classes that meet on one element across components (docs/superpowers/plans/2026-12-02-audit-follow-up.md, Task 2 notes)."
+  }
+]

@@ -71,7 +71,7 @@ function PaginationPrevious({
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("pl-1.5!", className)}
+      className={cn("tcn-pagination-previous", className)}
       {...props}
     >
       <ChevronLeftIcon
@@ -92,7 +92,7 @@ function PaginationNext({
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn("pr-1.5!", className)}
+      className={cn("tcn-pagination-next", className)}
       {...props}
     >
       <span className="hidden sm:block">{text}</span>

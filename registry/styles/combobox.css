@@ -4,6 +4,10 @@
     @apply [&_svg:not([class*='size-'])]:size-4;
   }
 
+  .tcn-combobox-input-group {
+    @apply w-auto;
+  }
+
   .tcn-input-group-button {
     @apply group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent;
   }

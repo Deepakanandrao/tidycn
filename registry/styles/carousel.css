@@ -9,6 +9,10 @@
     @apply overflow-hidden;
   }
 
+  .tcn-carousel-item {
+    @apply min-w-0 shrink-0 grow-0 basis-full;
+  }
+
   .tcn-carousel-item-horizontal {
     @apply pl-4;
   }
@@ -17,8 +21,9 @@
     @apply pt-4;
   }
 
-  .tcn-carousel-item {
-    @apply min-w-0 shrink-0 grow-0 basis-full;
+  .tcn-carousel-control-prev,
+  .tcn-carousel-previous {
+    @apply absolute touch-manipulation rounded-full;
   }
 
   .tcn-carousel-previous-horizontal {
@@ -29,8 +34,8 @@
     @apply -top-12 left-1/2 -translate-x-1/2 rotate-90;
   }
 
-  .tcn-carousel-control-prev,
-  .tcn-carousel-previous {
+  .tcn-carousel-control-next,
+  .tcn-carousel-next {
     @apply absolute touch-manipulation rounded-full;
   }
 
@@ -40,10 +45,5 @@
 
   .tcn-carousel-next-vertical {
     @apply -bottom-12 left-1/2 -translate-x-1/2 rotate-90;
-  }
-
-  .tcn-carousel-control-next,
-  .tcn-carousel-next {
-    @apply absolute touch-manipulation rounded-full;
   }
 }

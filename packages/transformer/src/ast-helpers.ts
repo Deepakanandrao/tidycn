@@ -11,6 +11,7 @@ import {
   type PropertyAssignment,
   type SourceFile,
 } from "ts-morph";
+import { splitMarkerAndUtilityTokens } from "./tokens.js";
 
 export function getPropertyKeyName(node: Node): string | null {
   if (Node.isIdentifier(node)) {
@@ -106,8 +107,15 @@ export function findCvaDeclarations(sourceFile: SourceFile): CvaDeclInfo[] {
   return results;
 }
 
+/**
+ * Separates owner and tag in the key of a class string that one component
+ * passes to another on an element without data-slot ("command-input>input-group").
+ * It cannot occur in a data-slot name, so the two kinds of key never collide.
+ */
+export const PASSED_CLASS_SEPARATOR = ">";
+
 export interface SlotClassTarget {
-  /** Base data-slot name (e.g., "sidebar") */
+  /** Base data-slot name (e.g., "sidebar"), or "<owner>><tag>" for a passed class string */
   baseSlot: string;
   /** Disambiguated slot key when a file has >1 styled elements with the same data-slot (e.g., "sidebar#2") */
   slotKey: string;
@@ -116,6 +124,10 @@ export interface SlotClassTarget {
   stringNode?: Expression;
   /** For kind === "cn-call", the cn(...) CallExpression */
   cnCall?: CallExpression;
+  /** JSX tag the class sits on ("div", "Loader2Icon"); "" for a useRender() call */
+  tagName: string;
+  /** The element's data-slot, also when the key is a passed-class key */
+  dataSlot: string | null;
 }
 
 function getSlotNameFromJsx(
@@ -140,6 +152,82 @@ function getClassNameAttrFromJsx(
   const attr = element.getAttribute("className");
   if (!attr || !Node.isJsxAttribute(attr)) return null;
   return attr;
+}
+
+function toKebabCase(name: string): string {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+}
+
+/**
+ * Components whose styles Tidycn generates: imported from another registry
+ * file ("@/registry/<style>/ui/button" upstream, "./button" once rewritten)
+ * or declared in this file.
+ */
+function findStyledComponentNames(sourceFile: SourceFile): Set<string> {
+  const names = new Set<string>();
+  for (const declaration of sourceFile.getImportDeclarations()) {
+    const specifier = declaration.getModuleSpecifierValue();
+    if (!/^\.\/[a-z0-9-]+$|\/ui\/[a-z0-9-]+$/.test(specifier)) continue;
+    for (const named of declaration.getNamedImports()) {
+      names.add(named.getAliasNode()?.getText() ?? named.getName());
+    }
+  }
+  for (const declaration of sourceFile.getFunctions()) {
+    const name = declaration.getName();
+    if (name && /^[A-Z]/.test(name)) names.add(name);
+  }
+  return names;
+}
+
+function hasUtilities(expr: Node | undefined): boolean {
+  if (!expr || !(Node.isStringLiteral(expr) || Node.isNoSubstitutionTemplateLiteral(expr))) {
+    return false;
+  }
+  return splitMarkerAndUtilityTokens(expr.getLiteralValue()).utilityTokens.length > 0;
+}
+
+/** True when a className initializer holds utilities the transformer can move into a class. */
+function classNameHasUtilities(init: Node): boolean {
+  if (Node.isStringLiteral(init)) return hasUtilities(init);
+  if (!Node.isJsxExpression(init)) return false;
+  const expr = init.getExpression();
+  if (!expr || !Node.isCallExpression(expr) || expr.getExpression().getText() !== "cn") {
+    return false;
+  }
+  return expr.getArguments().some((arg) => {
+    if (hasUtilities(arg)) return true;
+    if (Node.isBinaryExpression(arg) && arg.getOperatorToken().getText() === "&&") {
+      return hasUtilities(arg.getRight());
+    }
+    if (Node.isConditionalExpression(arg)) {
+      return hasUtilities(arg.getWhenTrue()) || hasUtilities(arg.getWhenFalse());
+    }
+    return false;
+  });
+}
+
+/**
+ * Key for a class string that a component passes to another Tidycn component
+ * on an element without data-slot, for example the <InputGroup className="...">
+ * inside CommandInput: "command-input>input-group".
+ *
+ * Left as utilities, such a string outranks every rule of the receiving
+ * component, state rules included, because utilities beat @layer components.
+ * Upstream has both in one layer and lets the receiving component's state
+ * utilities win. As a class of its own the string joins that layer again.
+ */
+function getPassedClassSlotName(
+  element: JsxOpeningElement | JsxSelfClosingElement,
+  styledComponents: Set<string>
+): string | null {
+  if (!styledComponents.has(element.getTagNameNode().getText())) return null;
+  const owner = element.getFirstAncestorByKind(SyntaxKind.FunctionDeclaration)?.getName();
+  if (!owner) return null;
+  const init = getClassNameAttrFromJsx(element)?.getInitializer();
+  if (!init || !classNameHasUtilities(init)) return null;
+  return `${toKebabCase(owner)}${PASSED_CLASS_SEPARATOR}${toKebabCase(
+    element.getTagNameNode().getText()
+  )}`;
 }
 
 function extractUseRenderTarget(
@@ -200,6 +288,8 @@ export function findSlotClassTargets(sourceFile: SourceFile): SlotClassTarget[] 
     kind: "jsx-string" | "cn-call";
     stringNode?: Expression;
     cnCall?: CallExpression;
+    tagName: string;
+    dataSlot: string | null;
   }> = [];
 
   const elements: Array<JsxOpeningElement | JsxSelfClosingElement> = [
@@ -207,9 +297,13 @@ export function findSlotClassTargets(sourceFile: SourceFile): SlotClassTarget[] 
     ...sourceFile.getDescendantsOfKind(SyntaxKind.JsxSelfClosingElement),
   ];
 
+  const styledComponents = findStyledComponentNames(sourceFile);
+
   for (const element of elements) {
-    const slotName = getSlotNameFromJsx(element);
+    const dataSlot = getSlotNameFromJsx(element);
+    const slotName = dataSlot ?? getPassedClassSlotName(element, styledComponents);
     if (!slotName) continue;
+    const tagName = element.getTagNameNode().getText();
 
     const classAttr = getClassNameAttrFromJsx(element);
     if (!classAttr) continue;
@@ -223,6 +317,8 @@ export function findSlotClassTargets(sourceFile: SourceFile): SlotClassTarget[] 
         slotName,
         kind: "jsx-string",
         stringNode: init,
+        tagName,
+        dataSlot,
       });
       continue;
     }
@@ -235,6 +331,8 @@ export function findSlotClassTargets(sourceFile: SourceFile): SlotClassTarget[] 
           slotName,
           kind: "cn-call",
           cnCall: expr,
+          tagName,
+          dataSlot,
         });
       }
     }
@@ -246,6 +344,8 @@ export function findSlotClassTargets(sourceFile: SourceFile): SlotClassTarget[] 
       rawTargets.push({
         pos: call.getStart(),
         ...target,
+        tagName: "",
+        dataSlot: target.slotName,
       });
     }
   }
@@ -264,6 +364,8 @@ export function findSlotClassTargets(sourceFile: SourceFile): SlotClassTarget[] 
       kind: item.kind,
       stringNode: item.stringNode,
       cnCall: item.cnCall,
+      tagName: item.tagName,
+      dataSlot: item.dataSlot,
     };
   });
 }

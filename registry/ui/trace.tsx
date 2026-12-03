@@ -118,7 +118,7 @@ function TraceCollapsibleTrigger({
       {...props}
     >
       {children}
-      <TraceIcon className="transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90">
+      <TraceIcon className="tcn-trace-collapsible-trigger-icon">
         <ChevronRightIcon
         />
       </TraceIcon>

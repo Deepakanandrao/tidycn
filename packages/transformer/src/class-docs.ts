@@ -1,3 +1,4 @@
+import { PASSED_CLASS_SEPARATOR } from "./ast-helpers.js";
 import { tokenizeClassString } from "./tokens.js";
 import type { ComponentTransformResult, ExtractedCssRule, MappingConfig } from "./types.js";
 
@@ -13,6 +14,8 @@ export interface ClassDocEntry {
   meaning: string;
   utilities: string;
   utilityCount: number;
+  /** Utilities left out when one of the listed classes is also on the element. */
+  conditionalUtilities?: Array<{ utilities: string; unlessClasses: string[] }>;
 }
 
 export interface ClassCatalog {
@@ -149,6 +152,13 @@ function humanizeSlug(slug: string): string {
     .trim();
 }
 
+function toPascalCase(kebab: string): string {
+  return kebab
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+}
+
 function buildRuleDoc(
   component: string,
   componentTitle: string,
@@ -199,7 +209,14 @@ function buildRuleDoc(
       ? `data-slot="${rawSlot}" (#${occurrence})`
       : `data-slot="${rawSlot}"`;
 
-    if (rawSlot === component) {
+    const passedIdx = rawSlot.indexOf(PASSED_CLASS_SEPARATOR);
+    if (passedIdx !== -1) {
+      // A class string one component passes to another: "command-input>input-group".
+      const owner = toPascalCase(rawSlot.slice(0, passedIdx));
+      const receiver = rawSlot.slice(passedIdx + 1);
+      target = `<${toPascalCase(receiver)}> in ${owner}`;
+      meaning = `Styles that ${owner} adds to the ${humanizeSlug(receiver)} it renders.`;
+    } else if (rawSlot === component) {
       meaning = occurrence
         ? `Alternate variant #${occurrence} root container for ${componentTitle}.`
         : `Root container styles for ${componentTitle}.`;
@@ -255,6 +272,14 @@ function buildRuleDoc(
     meaning,
     utilities: rule.utilities,
     utilityCount,
+    ...(rule.guards?.length
+      ? {
+          conditionalUtilities: rule.guards.map((guard) => ({
+            utilities: guard.utilities,
+            unlessClasses: guard.unless.map((selector) => selector.replace(/^\./, "")),
+          })),
+        }
+      : {}),
   };
 }
 

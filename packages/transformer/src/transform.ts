@@ -1,8 +1,16 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Node, Project, SyntaxKind, type CallExpression, type SourceFile } from "ts-morph";
 import {
+  Node,
+  Project,
+  SyntaxKind,
+  type CallExpression,
+  type Expression,
+  type SourceFile,
+} from "ts-morph";
+import {
+  PASSED_CLASS_SEPARATOR,
   findCvaDeclarations,
   findSlotClassTargets,
   getStringLiteralValue,
@@ -11,7 +19,29 @@ import {
   setStringLiteralValue,
 } from "./ast-helpers.js";
 import { buildClassCatalog, renderClassesMarkdown } from "./class-docs.js";
-import { sha256, splitMarkerAndUtilityTokens } from "./tokens.js";
+import {
+  findClassProbes,
+  probeMarkersFor,
+  type ClassProbe,
+  type ProbedElement,
+} from "./class-probes.js";
+import {
+  childCombinator,
+  findDroppedTokens,
+  findLeakedDeclarations,
+  guardedRuleBlocks,
+  orderByDependencies,
+  withoutChildVariant,
+  type ChildRule,
+  type RuleGuard,
+} from "./merge-guards.js";
+import { loadDeclarations } from "./tailwind-props.js";
+import {
+  sha256,
+  splitMarkerAndUtilityTokens,
+  splitVariants,
+  tokenizeClassString,
+} from "./tokens.js";
 import type {
   ClassRuleMapping,
   ComponentMapping,
@@ -39,8 +69,25 @@ function buildSelectors(rule: ClassRuleMapping): string[] {
   return names.map((name) => (name.startsWith(".") ? name : `.${name}`));
 }
 
-function buildReplacementString(markerTokens: string[], className: string): string {
-  return [...markerTokens, className].join(" ").trim();
+function buildReplacementString(
+  markerTokens: string[],
+  className: string,
+  probeMarkers: string[] = []
+): string {
+  return [...markerTokens, className, ...probeMarkers].join(" ").trim();
+}
+
+/** What transformSlotElements knows about the element a class string sits on. */
+interface SlotContext {
+  prefix: string;
+  probes: ClassProbe[];
+  element: ProbedElement;
+}
+
+function describeSlotKey(slotKey: string): string {
+  if (!slotKey.includes(PASSED_CLASS_SEPARATOR)) return `data-slot="${slotKey}"`;
+  const [owner, tag] = slotKey.split(PASSED_CLASS_SEPARATOR);
+  return `class passed from ${owner} to ${tag}`;
 }
 
 function recordRule(
@@ -48,23 +95,52 @@ function recordRule(
   ruleMapping: ClassRuleMapping,
   sourceKey: string,
   utilities: string
-): void {
+): ExtractedCssRule | null {
   const trimmed = utilities.trim();
-  if (!trimmed) return;
+  if (!trimmed) return null;
 
   const nextHash = sha256(trimmed);
   const previousHash = ruleMapping.hash;
   const drifted = previousHash.length > 0 && previousHash !== nextHash;
   ruleMapping.hash = nextHash;
 
-  rules.push({
+  const rule: ExtractedCssRule = {
     selectors: buildSelectors(ruleMapping),
     utilities: trimmed,
     sourceKey,
     hash: nextHash,
     previousHash,
     drifted,
-  });
+  };
+  rules.push(rule);
+  return rule;
+}
+
+/**
+ * Utilities of `earlier` that upstream's `cn()` drops when the classes of
+ * `later` are on the same element after them. See applyMergeGuards.
+ */
+interface PendingDrop {
+  component: string;
+  earlier: ExtractedCssRule;
+  later: ExtractedCssRule;
+  tokens: string[];
+}
+
+function noteDrops(
+  pending: PendingDrop[],
+  component: string,
+  earlier: ExtractedCssRule | null,
+  later: ExtractedCssRule | null
+): void {
+  if (!earlier || !later) return;
+  const tokens = findDroppedTokens(
+    tokenizeClassString(earlier.utilities),
+    tokenizeClassString(later.utilities)
+  );
+  if (tokens.length > 0) {
+    pending.push({ component, earlier, later, tokens });
+  }
 }
 
 function transformCvaCalls(
@@ -72,7 +148,8 @@ function transformCvaCalls(
   componentName: string,
   componentMapping: ComponentMapping,
   rules: ExtractedCssRule[],
-  warnings: TransformWarning[]
+  warnings: TransformWarning[],
+  pending: PendingDrop[]
 ): void {
   const cvaDecls = findCvaDeclarations(sourceFile);
 
@@ -87,10 +164,21 @@ function transformCvaCalls(
       continue;
     }
 
+    // cva() puts the base classes first, then one option per variant group in
+    // declaration order. The rules are recorded in that order too, so a later
+    // class wins a conflict in CSS the way it does in upstream's class list.
+    let baseRule: ExtractedCssRule | null = null;
+    const earlierGroupRules: ExtractedCssRule[] = [];
+
     if (decl.baseArg && decl.baseLiteral !== null) {
       const { markerTokens, utilityTokens } = splitMarkerAndUtilityTokens(decl.baseLiteral);
       if (utilityTokens.length > 0) {
-        recordRule(rules, cvaMapping.base, `cva.${decl.varName}.base`, utilityTokens.join(" "));
+        baseRule = recordRule(
+          rules,
+          cvaMapping.base,
+          `cva.${decl.varName}.base`,
+          utilityTokens.join(" ")
+        );
         setStringLiteralValue(
           decl.baseArg,
           buildReplacementString(markerTokens, cvaMapping.base.className)
@@ -100,6 +188,7 @@ function transformCvaCalls(
 
     for (const group of decl.variantGroups) {
       const groupMap = cvaMapping.variants?.[group.groupKey];
+      const groupRules: ExtractedCssRule[] = [];
 
       for (const opt of group.options) {
         if (opt.literalValue === null) {
@@ -126,7 +215,7 @@ function transformCvaCalls(
           continue;
         }
 
-        recordRule(
+        const optionRule = recordRule(
           rules,
           ruleMapping,
           `cva.${decl.varName}.variants.${group.groupKey}.${opt.optionKey}`,
@@ -136,7 +225,17 @@ function transformCvaCalls(
           opt.initializer,
           buildReplacementString(markerTokens, ruleMapping.className)
         );
+
+        if (optionRule) {
+          groupRules.push(optionRule);
+          noteDrops(pending, componentName, baseRule, optionRule);
+          for (const earlierRule of earlierGroupRules) {
+            noteDrops(pending, componentName, earlierRule, optionRule);
+          }
+        }
       }
+
+      earlierGroupRules.push(...groupRules);
     }
   }
 }
@@ -147,7 +246,9 @@ function transformCnCall(
   slotKey: string,
   componentMapping: ComponentMapping,
   rules: ExtractedCssRule[],
-  warnings: TransformWarning[]
+  warnings: TransformWarning[],
+  pending: PendingDrop[],
+  context: SlotContext
 ): void {
   const args = cnCall.getArguments();
   const staticLiteralIndices: number[] = [];
@@ -158,11 +259,78 @@ function transformCnCall(
     if (Node.isStringLiteral(arg) || Node.isNoSubstitutionTemplateLiteral(arg)) {
       staticLiteralIndices.push(i);
       staticLiteralValues.push(arg.getLiteralValue());
+    }
+  }
+
+  // All static strings merge into one slot class that takes the place of the
+  // first one. Rules are recorded in the order their classes end up in the
+  // cn() call, so a later class wins a conflict in CSS as it does upstream.
+  const firstStaticIdx = staticLiteralIndices[0] ?? -1;
+  const mergedStatic = splitMarkerAndUtilityTokens(staticLiteralValues.join(" "));
+  const slotMapping = componentMapping.slots[slotKey];
+  let slotRule: ExtractedCssRule | null = null;
+  const callRules: ExtractedCssRule[] = [];
+
+  const recordModifier = (
+    index: number,
+    modRule: ClassRuleMapping,
+    modKey: string,
+    literal: Expression
+  ): ExtractedCssRule | null => {
+    const raw = getStringLiteralValue(literal)!;
+    const { markerTokens, utilityTokens } = splitMarkerAndUtilityTokens(raw);
+    if (utilityTokens.length === 0) return null;
+
+    const rule = recordRule(rules, modRule, `modifier.${modKey}`, utilityTokens.join(" "));
+    setStringLiteralValue(literal, buildReplacementString(markerTokens, modRule.className));
+    if (!rule) return null;
+
+    // A static string written after this modifier moves in front of it when
+    // the static strings merge. That only matters if it would have replaced
+    // one of the modifier's utilities.
+    const hoisted = staticLiteralIndices
+      .filter((staticIdx) => staticIdx > index && index > firstStaticIdx)
+      .map((staticIdx) => staticLiteralValues[staticLiteralIndices.indexOf(staticIdx)])
+      .join(" ");
+    const lost = findDroppedTokens(
+      utilityTokens,
+      splitMarkerAndUtilityTokens(hoisted).utilityTokens
+    );
+    if (lost.length > 0) {
+      warnings.push({
+        component: componentName,
+        kind: "merge-order",
+        detail: `${describeSlotKey(slotKey)}: upstream replaces ${lost.join(" ")} of ${modRule.className} with a later static class, but the generated CSS keeps it`,
+      });
+    }
+    return rule;
+  };
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+
+    if (i === firstStaticIdx && slotMapping && mergedStatic.utilityTokens.length > 0) {
+      slotRule = recordRule(
+        rules,
+        slotMapping,
+        `slot.${slotKey}`,
+        mergedStatic.utilityTokens.join(" ")
+      );
+      if (slotRule) {
+        for (const earlierRule of callRules) {
+          noteDrops(pending, componentName, earlierRule, slotRule);
+        }
+        callRules.push(slotRule);
+      }
+    }
+
+    if (Node.isStringLiteral(arg) || Node.isNoSubstitutionTemplateLiteral(arg)) {
       continue;
     }
 
-    // Ignore plain identifier (e.g. className), mapped cva call, or imported *Variants() call
-    if (Node.isIdentifier(arg)) continue;
+    // Ignore plain identifier (e.g. className), a property read (defaultClassNames.day),
+    // mapped cva call, or imported *Variants() call
+    if (Node.isIdentifier(arg) || Node.isPropertyAccessExpression(arg)) continue;
     if (Node.isCallExpression(arg)) {
       const callee = arg.getExpression().getText();
       if (
@@ -181,13 +349,12 @@ function transformCnCall(
         const modKey = `${slotKey}:${normalizeConditionKey(arg.getLeft())}`;
         const modRule = componentMapping.modifiers?.[modKey];
         if (modRule) {
-          const { markerTokens, utilityTokens } = splitMarkerAndUtilityTokens(rightValue);
-          if (utilityTokens.length > 0) {
-            recordRule(rules, modRule, `modifier.${modKey}`, utilityTokens.join(" "));
-            setStringLiteralValue(
-              right,
-              buildReplacementString(markerTokens, modRule.className)
-            );
+          const rule = recordModifier(i, modRule, modKey, right);
+          if (rule) {
+            for (const earlierRule of callRules) {
+              noteDrops(pending, componentName, earlierRule, rule);
+            }
+            callRules.push(rule);
           }
           continue;
         }
@@ -203,28 +370,18 @@ function transformCnCall(
       const falseRule = componentMapping.modifiers?.[falseKey];
 
       if (trueRule || falseRule) {
-        if (trueRule) {
-          const raw = getStringLiteralValue(arg.getWhenTrue())!;
-          const { markerTokens, utilityTokens } = splitMarkerAndUtilityTokens(raw);
-          if (utilityTokens.length > 0) {
-            recordRule(rules, trueRule, `modifier.${trueKey}`, utilityTokens.join(" "));
-            setStringLiteralValue(
-              arg.getWhenTrue(),
-              buildReplacementString(markerTokens, trueRule.className)
-            );
+        // The two branches are never on the element together, so they are
+        // compared with the earlier rules but not with each other.
+        const branchRules = [
+          trueRule ? recordModifier(i, trueRule, trueKey, arg.getWhenTrue()) : null,
+          falseRule ? recordModifier(i, falseRule, falseKey, arg.getWhenFalse()) : null,
+        ].filter((rule): rule is ExtractedCssRule => rule !== null);
+        for (const rule of branchRules) {
+          for (const earlierRule of callRules) {
+            noteDrops(pending, componentName, earlierRule, rule);
           }
         }
-        if (falseRule) {
-          const raw = getStringLiteralValue(arg.getWhenFalse())!;
-          const { markerTokens, utilityTokens } = splitMarkerAndUtilityTokens(raw);
-          if (utilityTokens.length > 0) {
-            recordRule(rules, falseRule, `modifier.${falseKey}`, utilityTokens.join(" "));
-            setStringLiteralValue(
-              arg.getWhenFalse(),
-              buildReplacementString(markerTokens, falseRule.className)
-            );
-          }
-        }
+        callRules.push(...branchRules);
         continue;
       }
     }
@@ -232,35 +389,31 @@ function transformCnCall(
     warnings.push({
       component: componentName,
       kind: "dynamic-expression",
-      detail: `Dynamic expression in data-slot="${slotKey}": ${arg.getText()}`,
+      detail: `Dynamic expression in ${describeSlotKey(slotKey)}: ${arg.getText()}`,
     });
   }
 
-  if (staticLiteralIndices.length === 0) {
+  if (staticLiteralIndices.length === 0 || mergedStatic.utilityTokens.length === 0) {
     return;
   }
 
-  const mergedRaw = staticLiteralValues.join(" ");
-  const { markerTokens, utilityTokens } = splitMarkerAndUtilityTokens(mergedRaw);
-  if (utilityTokens.length === 0) {
-    return;
-  }
-
-  const slotRule = componentMapping.slots[slotKey];
-  if (!slotRule) {
+  if (!slotMapping) {
     warnings.push({
       component: componentName,
       kind: "unmapped-slot",
-      detail: `Unmapped data-slot="${slotKey}"`,
+      detail: `Unmapped ${describeSlotKey(slotKey)}; run pnpm run mappings:generate`,
     });
     return;
   }
 
-  recordRule(rules, slotRule, `slot.${slotKey}`, utilityTokens.join(" "));
-
-  const firstIdx = staticLiteralIndices[0];
-  args[firstIdx].replaceWithText(
-    JSON.stringify(buildReplacementString(markerTokens, slotRule.className))
+  args[firstStaticIdx].replaceWithText(
+    JSON.stringify(
+      buildReplacementString(
+        mergedStatic.markerTokens,
+        slotMapping.className,
+        probeMarkersFor(context.prefix, context.element, mergedStatic.utilityTokens, context.probes)
+      )
+    )
   );
 
   for (let i = staticLiteralIndices.length - 1; i >= 1; i--) {
@@ -273,11 +426,20 @@ function transformSlotElements(
   componentName: string,
   componentMapping: ComponentMapping,
   rules: ExtractedCssRule[],
-  warnings: TransformWarning[]
+  warnings: TransformWarning[],
+  pending: PendingDrop[],
+  prefix: string,
+  probes: ClassProbe[]
 ): void {
   const targets = findSlotClassTargets(sourceFile);
 
   for (const target of targets) {
+    const context: SlotContext = {
+      prefix,
+      probes,
+      element: { tagName: target.tagName, dataSlot: target.dataSlot },
+    };
+
     if (target.kind === "jsx-string" && target.stringNode) {
       const raw = getStringLiteralValue(target.stringNode);
       if (raw === null) continue;
@@ -290,7 +452,7 @@ function transformSlotElements(
         warnings.push({
           component: componentName,
           kind: "unmapped-slot",
-          detail: `Unmapped data-slot="${target.slotKey}"`,
+          detail: `Unmapped ${describeSlotKey(target.slotKey)}; run pnpm run mappings:generate`,
         });
         continue;
       }
@@ -298,7 +460,11 @@ function transformSlotElements(
       recordRule(rules, slotRule, `slot.${target.slotKey}`, utilityTokens.join(" "));
       setStringLiteralValue(
         target.stringNode,
-        buildReplacementString(markerTokens, slotRule.className)
+        buildReplacementString(
+          markerTokens,
+          slotRule.className,
+          probeMarkersFor(prefix, context.element, utilityTokens, probes)
+        )
       );
       continue;
     }
@@ -310,15 +476,44 @@ function transformSlotElements(
         target.slotKey,
         componentMapping,
         rules,
-        warnings
+        warnings,
+        pending,
+        context
       );
     }
   }
 }
 
+/**
+ * Moves the rules of cva declarations marked `emitAfterSlots` behind the slot
+ * rules. Rule order is the only thing that decides between two classes of the
+ * same weight, so the helper's classes win on a slot they are passed to.
+ */
+function moveStyleHelpersLast(rules: ExtractedCssRule[], componentMapping: ComponentMapping): void {
+  const helpers = Object.entries(componentMapping.cva ?? {})
+    .filter(([, cvaMapping]) => cvaMapping.emitAfterSlots)
+    .map(([varName]) => `cva.${varName}.`);
+  if (helpers.length === 0) return;
+  const isHelperRule = (rule: ExtractedCssRule): boolean =>
+    helpers.some((sourcePrefix) => rule.sourceKey.startsWith(sourcePrefix));
+  const moved = rules.filter(isHelperRule);
+  const kept = rules.filter((rule) => !isHelperRule(rule));
+  rules.splice(0, rules.length, ...kept, ...moved);
+}
+
+/**
+ * Where a rewritten file ends up decides how it imports hooks and lib files.
+ * - "registry": files the shadcn CLI installs. `@/hooks/...` and `@/lib/...`
+ *   are rewritten by the CLI to the project's own aliases. A relative path
+ *   would break, because the project's ui and hooks folders are not siblings.
+ * - "mirror": the playground's copy of upstream, where they are siblings.
+ */
+type ImportTarget = "registry" | "mirror";
+
 function normalizeUpstreamImportsAndIcons(
   sourceFile: SourceFile,
-  style: string
+  style: string,
+  target: ImportTarget
 ): void {
   const usedLucideIcons = new Set<string>();
 
@@ -380,13 +575,15 @@ function normalizeUpstreamImportsAndIcons(
 
     const hooksPrefix = `@/registry/${style}/hooks/`;
     if (spec.startsWith(hooksPrefix)) {
-      imp.setModuleSpecifier(`../hooks/${spec.slice(hooksPrefix.length)}`);
+      const name = spec.slice(hooksPrefix.length);
+      imp.setModuleSpecifier(target === "registry" ? `@/hooks/${name}` : `../hooks/${name}`);
       continue;
     }
 
     const libPrefix = `@/registry/${style}/lib/`;
     if (spec.startsWith(libPrefix)) {
-      imp.setModuleSpecifier(`../lib/${spec.slice(libPrefix.length)}`);
+      const name = spec.slice(libPrefix.length);
+      imp.setModuleSpecifier(target === "registry" ? `@/lib/${name}` : `../lib/${name}`);
     }
   }
 }
@@ -440,6 +637,162 @@ function collectExternalDependencies(
   return Array.from(byBaseName.values()).sort();
 }
 
+/**
+ * Upstream relies on `cn()` to drop a class when a later one replaces it.
+ * Tidycn's classes are separate CSS rules, so both stay on the element and the
+ * later rule wins each declaration it repeats. That gives the same result
+ * unless the dropped utility sets more than its replacement does: `text-sm`
+ * sets a line height, the `text-[0.8rem]` of a small button does not, and the
+ * line height would stay. Such utilities get a guard, so they stop applying
+ * when a class that replaces them is present.
+ */
+async function applyMergeGuards(
+  pending: PendingDrop[],
+  warnings: TransformWarning[]
+): Promise<number> {
+  if (pending.length === 0) return 0;
+
+  const utilities = new Set<string>();
+  for (const drop of pending) {
+    for (const token of tokenizeClassString(drop.earlier.utilities)) utilities.add(token);
+    for (const token of tokenizeClassString(drop.later.utilities)) utilities.add(token);
+  }
+  const declarations = await loadDeclarations(REPO_ROOT, [...utilities]);
+  const declarationsOf = (tokens: string[]) =>
+    tokens.flatMap((token) => declarations.get(token) ?? []);
+
+  const byRule = new Map<ExtractedCssRule, PendingDrop[]>();
+  for (const drop of pending) {
+    byRule.set(drop.earlier, [...(byRule.get(drop.earlier) ?? []), drop]);
+  }
+
+  let guardCount = 0;
+  for (const [rule, drops] of byRule) {
+    const ruleTokens = tokenizeClassString(rule.utilities);
+    const guardsByKey = new Map<string, { unless: string[]; tokens: string[] }>();
+
+    for (const token of new Set(drops.flatMap((drop) => drop.tokens))) {
+      const droppers = drops.filter((drop) => drop.tokens.includes(token));
+      const leaks = droppers.some(
+        (drop) =>
+          findLeakedDeclarations(
+            declarationsOf([token]),
+            declarationsOf(tokenizeClassString(drop.later.utilities))
+          ).length > 0
+      );
+      if (!leaks) continue;
+
+      const unless = [...new Set(droppers.flatMap((drop) => drop.later.selectors))];
+      const key = unless.join(",");
+      const guard = guardsByKey.get(key) ?? { unless, tokens: [] };
+      guard.tokens.push(token);
+      guardsByKey.set(key, guard);
+    }
+
+    if (guardsByKey.size === 0) continue;
+
+    const guards: RuleGuard[] = [...guardsByKey.values()].map((guard) => ({
+      unless: guard.unless,
+      utilities: ruleTokens.filter((token) => guard.tokens.includes(token)).join(" "),
+    }));
+    rule.guards = guards;
+    guardCount += guards.length;
+
+    // A guard is written after the main rule. If another utility of the same
+    // rule sets the same property, moving the guarded one behind it could
+    // change which of the two wins.
+    const guardedTokens = guards.flatMap((guard) => tokenizeClassString(guard.utilities));
+    const restDeclarations = declarationsOf(
+      ruleTokens.filter((token) => !guardedTokens.includes(token))
+    );
+    const clashes = declarationsOf(guardedTokens).filter((declaration) =>
+      restDeclarations.some(
+        (other) =>
+          other.selector === declaration.selector && other.property === declaration.property
+      )
+    );
+    if (clashes.length > 0) {
+      warnings.push({
+        component: drops[0].component,
+        kind: "merge-order",
+        detail: `${rule.selectors[0]}: guarded ${guardedTokens.join(" ")} shares ${[
+          ...new Set(clashes.map((clash) => clash.property)),
+        ].join(", ")} with other utilities of the same rule; check the result with pnpm run test:compare`,
+      });
+    }
+  }
+
+  return guardCount;
+}
+
+/**
+ * Moves utilities that only style the children (`*:w-full`) into child blocks.
+ * See ChildRule for why. Tailwind itself says what each utility selects, so a
+ * new variant upstream needs no change here.
+ */
+async function applyChildRules(results: ComponentTransformResult[]): Promise<number> {
+  const hasChildVariant = (token: string): boolean =>
+    splitVariants(token)
+      .slice(0, -1)
+      .some((variant) => variant === "*" || variant === "**");
+
+  const candidates = new Set<string>();
+  for (const result of results) {
+    for (const rule of result.rules) {
+      for (const token of tokenizeClassString(rule.utilities)) {
+        if (hasChildVariant(token)) candidates.add(token);
+      }
+    }
+  }
+  if (candidates.size === 0) return 0;
+
+  const declarations = await loadDeclarations(REPO_ROOT, [...candidates]);
+  let count = 0;
+  for (const result of results) {
+    for (const rule of result.rules) {
+      const byCombinator = new Map<ChildRule["combinator"], string[]>();
+      for (const token of tokenizeClassString(rule.utilities)) {
+        if (!candidates.has(token)) continue;
+        const combinator = childCombinator(declarations.get(token) ?? []);
+        if (!combinator) continue;
+        byCombinator.set(combinator, [...(byCombinator.get(combinator) ?? []), token]);
+      }
+      if (byCombinator.size === 0) continue;
+      rule.childRules = [...byCombinator].map(([combinator, tokens]) => ({
+        combinator,
+        tokens,
+        utilities: tokens.map(withoutChildVariant).join(" "),
+      }));
+      count += rule.childRules.length;
+    }
+  }
+  return count;
+}
+
+function describeGuard(unless: string[]): string {
+  const classes = unless.length > 1
+    ? `${unless.slice(0, -1).join(", ")} or ${unless[unless.length - 1]}`
+    : unless[0];
+  return `/* Left out with ${classes}, which replaces it. */`;
+}
+
+function renderRuleLines(rule: ExtractedCssRule): string[] {
+  const lines: string[] = [];
+  for (const block of guardedRuleBlocks(rule)) {
+    if (block.unless) {
+      lines.push(`  ${describeGuard(block.unless)}`);
+    }
+    if (block.children) {
+      lines.push("  /* Styles the children. Wins over a child's own class, as it does upstream. */");
+    }
+    lines.push(`  ${block.selectors.join(",\n  ")} {`);
+    lines.push(`    @apply ${block.utilities};`);
+    lines.push("  }");
+    lines.push("");
+  }
+  return lines;
+}
+
 function renderCssFile(componentTitle: string, rules: ExtractedCssRule[]): string {
   if (rules.length === 0) {
     return `/* Generated by Tidycn — ${componentTitle} (no extracted utility rules) */\n`;
@@ -451,10 +804,7 @@ function renderCssFile(componentTitle: string, rules: ExtractedCssRule[]): strin
   ];
 
   for (const rule of rules) {
-    lines.push(`  ${rule.selectors.join(",\n  ")} {`);
-    lines.push(`    @apply ${rule.utilities};`);
-    lines.push("  }");
-    lines.push("");
+    lines.push(...renderRuleLines(rule));
   }
 
   if (lines[lines.length - 1] === "") {
@@ -471,10 +821,11 @@ function buildRegistryCssObject(
   const layerRules: Record<string, Record<string, Record<string, never>>> = {};
 
   for (const rule of rules) {
-    const selector = rule.selectors.join(", ");
-    layerRules[selector] = {
-      [`@apply ${rule.utilities}`]: {},
-    };
+    for (const block of guardedRuleBlocks(rule)) {
+      layerRules[block.selectors.join(", ")] = {
+        [`@apply ${block.utilities}`]: {},
+      };
+    }
   }
 
   return {
@@ -492,10 +843,7 @@ function buildCombinedCss(results: ComponentTransformResult[]): string {
     if (result.rules.length === 0) continue;
     sections.push(`  /* ${result.name} */`);
     for (const rule of result.rules) {
-      sections.push(`  ${rule.selectors.join(",\n  ")} {`);
-      sections.push(`    @apply ${rule.utilities};`);
-      sections.push("  }");
-      sections.push("");
+      sections.push(...renderRuleLines(rule));
     }
   }
 
@@ -533,12 +881,36 @@ async function main(): Promise<void> {
   const project = new Project({ useInMemoryFileSystem: true });
   const results: ComponentTransformResult[] = [];
   const allWarnings: TransformWarning[] = [];
+  const pendingDrops: PendingDrop[] = [];
+
+  // A class test in one component (button) decides how another one (spinner)
+  // must be written, so every upstream file is read before the first is changed.
+  const upstreamItems = new Map<string, UpstreamRegistryItem>();
+  const probes: ClassProbe[] = [];
+  for (const componentName of Object.keys(mapping.components)) {
+    const cachePath = path.join(REPO_ROOT, "upstream-cache", style, `${componentName}.json`);
+    const item = JSON.parse(await readFile(cachePath, "utf8")) as UpstreamRegistryItem;
+    upstreamItems.set(componentName, item);
+    for (const file of item.files.filter((f) => f.path.endsWith(".tsx"))) {
+      const found = findClassProbes(file.content);
+      for (const probe of found.probes) {
+        if (!probes.some((p) => p.target === probe.target && p.substring === probe.substring)) {
+          probes.push(probe);
+        }
+      }
+      if (found.unparsed > 0) {
+        allWarnings.push({
+          component: componentName,
+          kind: "class-probe",
+          detail: `${found.unparsed} selector(s) test a class attribute in a form class-probes.ts does not read; elements they look at may need a marker class`,
+        });
+      }
+    }
+  }
 
   for (const [componentName, componentMapping] of Object.entries(mapping.components)) {
     const cachePath = path.join(REPO_ROOT, "upstream-cache", style, `${componentName}.json`);
-    const upstreamItem = JSON.parse(
-      await readFile(cachePath, "utf8")
-    ) as UpstreamRegistryItem;
+    const upstreamItem = upstreamItems.get(componentName)!;
 
     const primaryFile = upstreamItem.files.find((f) => f.path.endsWith(".tsx"));
     if (!primaryFile) {
@@ -552,20 +924,37 @@ async function main(): Promise<void> {
       primaryFile.content,
       { overwrite: true }
     );
-    normalizeUpstreamImportsAndIcons(upstreamMirrorFile, style);
+    normalizeUpstreamImportsAndIcons(upstreamMirrorFile, style, "mirror");
 
     const sourceFile = project.createSourceFile(
       `${componentName}.tsx`,
       primaryFile.content,
       { overwrite: true }
     );
-    normalizeUpstreamImportsAndIcons(sourceFile, style);
+    normalizeUpstreamImportsAndIcons(sourceFile, style, "registry");
 
     const rules: ExtractedCssRule[] = [];
     const warnings: TransformWarning[] = [];
 
-    transformCvaCalls(sourceFile, componentName, componentMapping, rules, warnings);
-    transformSlotElements(sourceFile, componentName, componentMapping, rules, warnings);
+    transformCvaCalls(
+      sourceFile,
+      componentName,
+      componentMapping,
+      rules,
+      warnings,
+      pendingDrops
+    );
+    transformSlotElements(
+      sourceFile,
+      componentName,
+      componentMapping,
+      rules,
+      warnings,
+      pendingDrops,
+      mapping.prefix,
+      probes
+    );
+    moveStyleHelpersLast(rules, componentMapping);
 
     const dependencies = collectExternalDependencies(
       sourceFile,
@@ -579,11 +968,6 @@ async function main(): Promise<void> {
 
     await writeFile(upstreamMirrorPath, upstreamMirrorFile.getFullText(), "utf8");
     await writeFile(outputTsxPath, sourceFile.getFullText(), "utf8");
-    await writeFile(
-      outputCssPath,
-      renderCssFile(componentMapping.title, rules),
-      "utf8"
-    );
 
     results.push({
       name: componentName,
@@ -597,6 +981,17 @@ async function main(): Promise<void> {
       upstreamHash,
     });
     allWarnings.push(...warnings);
+  }
+
+  // Guards depend on every rule of a component, so the CSS is written last.
+  const guardCount = await applyMergeGuards(pendingDrops, allWarnings);
+  const childRuleCount = await applyChildRules(results);
+  for (const result of results) {
+    await writeFile(
+      path.join(REPO_ROOT, result.outputCssPath),
+      renderCssFile(mapping.components[result.name].title, result.rules),
+      "utf8"
+    );
   }
 
   // Verify global selector uniqueness across all components
@@ -634,17 +1029,18 @@ async function main(): Promise<void> {
       const outDir = isLib ? libOutDir : hooksOutDir;
       const mirrorDir = isLib ? playgroundLibDir : playgroundHooksDir;
 
-      const hookSource = project.createSourceFile(
-        `aux_${fileName}`,
-        file.content,
-        { overwrite: true }
-      );
-      normalizeUpstreamImportsAndIcons(hookSource, style);
-
       const outPath = path.join(outDir, fileName);
       const mirrorPath = path.join(mirrorDir, fileName);
-      await writeFile(outPath, hookSource.getFullText(), "utf8");
-      await writeFile(mirrorPath, hookSource.getFullText(), "utf8");
+      for (const [target, filePath] of [
+        ["registry", outPath],
+        ["mirror", mirrorPath],
+      ] as const) {
+        const hookSource = project.createSourceFile(`aux_${target}_${fileName}`, file.content, {
+          overwrite: true,
+        });
+        normalizeUpstreamImportsAndIcons(hookSource, style, target);
+        await writeFile(filePath, hookSource.getFullText(), "utf8");
+      }
 
       itemFiles.push({
         path: path.relative(REPO_ROOT, outPath),
@@ -662,15 +1058,22 @@ async function main(): Promise<void> {
     });
   }
 
-  // Write combined optional stylesheet bundle
+  // Write combined optional stylesheet bundle. A component that restyles
+  // another one (Field restyles Label) must come after it to win in CSS.
+  const stylesheetOrder = orderByDependencies(results);
   const combinedCssPath = path.join(stylesOutDir, "tidycn.css");
-  await writeFile(combinedCssPath, buildCombinedCss(results), "utf8");
+  await writeFile(combinedCssPath, buildCombinedCss(stylesheetOrder), "utf8");
 
   // Upstream lists dependencies by bare name ("button"), which the shadcn CLI
   // resolves against upstream shadcn/ui, not this registry. Point every
   // dependency this registry also publishes at its own GitHub address
-  // ("owner/repo/button") so installing one Tidycn component never pulls in
-  // (or overwrites a Tidycn file with) the upstream version.
+  // ("owner/repo/button#v1.2.3") so installing one Tidycn component never pulls
+  // in (or overwrites a Tidycn file with) the upstream version.
+  //
+  // The address carries the release tag of the version in package.json. A
+  // release bumps that version, regenerates this file and tags the commit, so
+  // an item and its dependencies always come from the same release, also when
+  // someone installs an older tag. See RELEASING.md.
   const githubRepo = mapping.registry.homepage.match(
     /^https:\/\/github\.com\/([^/]+\/[^/]+?)\/?$/
   )?.[1];
@@ -679,12 +1082,18 @@ async function main(): Promise<void> {
       `mapping.registry.homepage must be a GitHub repository URL, got "${mapping.registry.homepage}"`
     );
   }
+  const { version: releaseVersion } = JSON.parse(
+    await readFile(path.join(REPO_ROOT, "package.json"), "utf8")
+  ) as { version?: string };
+  if (!releaseVersion || !/^\d+\.\d+\.\d+$/.test(releaseVersion)) {
+    throw new Error(`package.json version must look like 1.2.3, got "${releaseVersion}"`);
+  }
   const ownItemNames = new Set<string>([
     ...results.map((result) => result.name),
     ...hookItems.map((item) => String(item.name)),
   ]);
   const toOwnRegistryDependency = (dep: string) =>
-    ownItemNames.has(dep) ? `${githubRepo}/${dep}` : dep;
+    ownItemNames.has(dep) ? `${githubRepo}/${dep}#v${releaseVersion}` : dep;
 
   // Write root registry.json following shadcn GitHub Registry schema
   const registryItems = [
@@ -716,13 +1125,15 @@ async function main(): Promise<void> {
     }),
     ...hookItems,
     {
+      // A plain item: as "registry:style" the CLI treats it as a new style
+      // and asks before overwriting the project's CSS variables.
       name: "tidycn-styles",
-      type: "registry:style",
+      type: "registry:item",
       title: "Tidycn Full Stylesheet",
       description:
         "Optional combined Tailwind v4 @layer components bundle for all Tidycn components.",
       files: [],
-      css: buildRegistryCssObject(results.flatMap((result) => result.rules)),
+      css: buildRegistryCssObject(stylesheetOrder.flatMap((result) => result.rules)),
     },
   ];
 
@@ -767,11 +1178,20 @@ async function main(): Promise<void> {
     warnings: allWarnings,
   };
 
-  await writeFile(
-    path.join(REPO_ROOT, "upstream-snapshot.json"),
-    `${JSON.stringify(snapshot, null, 2)}\n`,
-    "utf8"
-  );
+  // Keep the previous timestamp when nothing else changed, so a run that
+  // changes no output leaves the working tree clean.
+  const snapshotPath = path.join(REPO_ROOT, "upstream-snapshot.json");
+  try {
+    const previous = JSON.parse(await readFile(snapshotPath, "utf8")) as SnapshotReport;
+    const sameContent =
+      JSON.stringify({ ...previous, generatedAt: "" }) ===
+      JSON.stringify({ ...snapshot, generatedAt: "" });
+    if (sameContent) snapshot.generatedAt = previous.generatedAt;
+  } catch {
+    // No readable previous snapshot: write a fresh one.
+  }
+
+  await writeFile(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
 
   // Generate structured class reference (classes.json + CLASSES.md) for humans and AI
   const classCatalog = buildClassCatalog(mapping, results);
@@ -792,7 +1212,7 @@ async function main(): Promise<void> {
     0
   );
   console.log(
-    `Transformed ${results.length} UI component(s) and ${hookItems.length} auxiliary item(s): ${totalRules} CSS rule(s), ${totalDrifted} drifted, ${allWarnings.length} warning(s).`
+    `Transformed ${results.length} UI component(s) and ${hookItems.length} auxiliary item(s): ${totalRules} CSS rule(s), ${guardCount} merge guard(s), ${childRuleCount} child rule(s), ${totalDrifted} drifted, ${allWarnings.length} warning(s).`
   );
 
   if (allWarnings.length > 0) {

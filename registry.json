@@ -22,7 +22,10 @@
       "css": {
         "@layer components": {
           ".tcn-btn": {
-            "@apply inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4": {}
+            "@apply inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4": {}
+          },
+          ".tcn-btn:where(:not(.tcn-btn-xs, .tcn-btn-sm))": {
+            "@apply text-sm": {}
           },
           ".tcn-btn-primary, .tcn-btn-default": {
             "@apply bg-primary text-primary-foreground hover:bg-primary/80": {}
@@ -262,7 +265,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -277,6 +280,9 @@
           },
           ".tcn-modal-content, .tcn-dialog-content": {
             "@apply fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95": {}
+          },
+          ".tcn-dialog-close": {
+            "@apply absolute top-2 right-2": {}
           },
           ".tcn-modal-header, .tcn-dialog-header": {
             "@apply flex flex-col gap-2": {}
@@ -342,7 +348,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -409,7 +415,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -618,7 +624,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/separator"
+        "Deepakanandrao/tidycn/separator#v0.1.0"
       ],
       "files": [
         {
@@ -658,14 +664,21 @@
         "react-day-picker@latest"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
           "path": "registry/ui/calendar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@layer components": {
+          ".tcn-calendar-day-button": {
+            "@apply relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70": {}
+          }
+        }
+      }
     },
     {
       "name": "carousel",
@@ -678,7 +691,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -694,14 +707,17 @@
           ".tcn-carousel-inner, .tcn-carousel-content": {
             "@apply overflow-hidden": {}
           },
+          ".tcn-carousel-item": {
+            "@apply min-w-0 shrink-0 grow-0 basis-full": {}
+          },
           ".tcn-carousel-item-horizontal": {
             "@apply pl-4": {}
           },
           ".tcn-carousel-item-vertical": {
             "@apply pt-4": {}
           },
-          ".tcn-carousel-item": {
-            "@apply min-w-0 shrink-0 grow-0 basis-full": {}
+          ".tcn-carousel-control-prev, .tcn-carousel-previous": {
+            "@apply absolute touch-manipulation rounded-full": {}
           },
           ".tcn-carousel-previous-horizontal": {
             "@apply inset-y-0 -left-12 my-auto": {}
@@ -709,7 +725,7 @@
           ".tcn-carousel-previous-vertical": {
             "@apply -top-12 left-1/2 -translate-x-1/2 rotate-90": {}
           },
-          ".tcn-carousel-control-prev, .tcn-carousel-previous": {
+          ".tcn-carousel-control-next, .tcn-carousel-next": {
             "@apply absolute touch-manipulation rounded-full": {}
           },
           ".tcn-carousel-next-horizontal": {
@@ -717,9 +733,6 @@
           },
           ".tcn-carousel-next-vertical": {
             "@apply -bottom-12 left-1/2 -translate-x-1/2 rotate-90": {}
-          },
-          ".tcn-carousel-control-next, .tcn-carousel-next": {
-            "@apply absolute touch-manipulation rounded-full": {}
           }
         }
       }
@@ -734,7 +747,7 @@
         "recharts@3.8.0"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/card"
+        "Deepakanandrao/tidycn/card#v0.1.0"
       ],
       "files": [
         {
@@ -788,8 +801,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button",
-        "Deepakanandrao/tidycn/use-highlighted-code"
+        "Deepakanandrao/tidycn/button#v0.1.0",
+        "Deepakanandrao/tidycn/use-highlighted-code#v0.1.0"
       ],
       "files": [
         {
@@ -870,8 +883,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button",
-        "Deepakanandrao/tidycn/input-group"
+        "Deepakanandrao/tidycn/button#v0.1.0",
+        "Deepakanandrao/tidycn/input-group#v0.1.0"
       ],
       "files": [
         {
@@ -883,6 +896,9 @@
         "@layer components": {
           ".tcn-combobox-trigger": {
             "@apply [&_svg:not([class*='size-'])]:size-4": {}
+          },
+          ".tcn-combobox-input-group": {
+            "@apply w-auto": {}
           },
           ".tcn-input-group-button": {
             "@apply group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent": {}
@@ -931,8 +947,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/dialog",
-        "Deepakanandrao/tidycn/input-group"
+        "Deepakanandrao/tidycn/dialog#v0.1.0",
+        "Deepakanandrao/tidycn/input-group#v0.1.0"
       ],
       "files": [
         {
@@ -945,8 +961,17 @@
           ".tcn-command": {
             "@apply flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground": {}
           },
+          ".tcn-command-dialog-header": {
+            "@apply sr-only": {}
+          },
+          ".tcn-command-dialog-content": {
+            "@apply top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0": {}
+          },
           ".tcn-command-input-wrapper": {
             "@apply p-1 pb-0": {}
+          },
+          ".tcn-command-input-group": {
+            "@apply h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!": {}
           },
           ".tcn-command-input": {
             "@apply w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50": {}
@@ -1193,8 +1218,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/label",
-        "Deepakanandrao/tidycn/separator"
+        "Deepakanandrao/tidycn/label#v0.1.0",
+        "Deepakanandrao/tidycn/separator#v0.1.0"
       ],
       "files": [
         {
@@ -1208,13 +1233,19 @@
             "@apply flex w-full gap-2 data-[invalid=true]:text-destructive": {}
           },
           ".tcn-field-orientation-vertical": {
-            "@apply flex-col *:w-full [&>.sr-only]:w-auto": {}
+            "@apply flex-col [&>.sr-only]:w-auto": {}
+          },
+          ".tcn-field-orientation-vertical > :not(_)": {
+            "@apply w-full": {}
           },
           ".tcn-field-orientation-horizontal": {
             "@apply flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px": {}
           },
           ".tcn-field-orientation-responsive": {
-            "@apply flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px": {}
+            "@apply flex-col @md/field-group:flex-row @md/field-group:items-center @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px": {}
+          },
+          ".tcn-field-orientation-responsive > :not(_)": {
+            "@apply w-full @md/field-group:w-auto": {}
           },
           ".tcn-field-set": {
             "@apply flex flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3": {}
@@ -1239,6 +1270,9 @@
           },
           ".tcn-field-separator": {
             "@apply relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2": {}
+          },
+          ".tcn-field-separator-line": {
+            "@apply absolute inset-0 top-1/2": {}
           },
           ".tcn-field-separator-content": {
             "@apply relative mx-auto block w-fit bg-background px-2 text-muted-foreground": {}
@@ -1282,9 +1316,9 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button",
-        "Deepakanandrao/tidycn/input",
-        "Deepakanandrao/tidycn/textarea"
+        "Deepakanandrao/tidycn/button#v0.1.0",
+        "Deepakanandrao/tidycn/input#v0.1.0",
+        "Deepakanandrao/tidycn/textarea#v0.1.0"
       ],
       "files": [
         {
@@ -1377,7 +1411,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/separator"
+        "Deepakanandrao/tidycn/separator#v0.1.0"
       ],
       "files": [
         {
@@ -1541,7 +1575,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/dropdown-menu"
+        "Deepakanandrao/tidycn/dropdown-menu#v0.1.0"
       ],
       "files": [
         {
@@ -1635,7 +1669,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -1717,9 +1751,6 @@
       ],
       "css": {
         "@layer components": {
-          ".tcn-navigation-menu-trigger": {
-            "@apply inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted": {}
-          },
           ".tcn-navigation-menu": {
             "@apply relative flex max-w-max flex-1 items-center justify-center": {}
           },
@@ -1737,6 +1768,9 @@
           },
           ".tcn-navigation-menu-indicator": {
             "@apply top-full z-1 flex h-1.5 items-end justify-center overflow-hidden data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:fade-in": {}
+          },
+          ".tcn-navigation-menu-trigger": {
+            "@apply inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted": {}
           }
         }
       }
@@ -1751,7 +1785,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -1766,6 +1800,12 @@
           },
           ".tcn-pagination-content": {
             "@apply flex items-center gap-0.5": {}
+          },
+          ".tcn-pagination-previous": {
+            "@apply pl-1.5!": {}
+          },
+          ".tcn-pagination-next": {
+            "@apply pr-1.5!": {}
           },
           ".tcn-pagination-ellipsis": {
             "@apply flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4": {}
@@ -1851,7 +1891,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -2099,7 +2139,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -2114,6 +2154,9 @@
           },
           ".tcn-offcanvas, .tcn-sheet-content": {
             "@apply fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem] data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm": {}
+          },
+          ".tcn-sheet-close": {
+            "@apply absolute top-3 right-3": {}
           },
           ".tcn-offcanvas-header, .tcn-sheet-header": {
             "@apply flex flex-col gap-0.5 p-4": {}
@@ -2142,13 +2185,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button",
-        "Deepakanandrao/tidycn/input",
-        "Deepakanandrao/tidycn/separator",
-        "Deepakanandrao/tidycn/sheet",
-        "Deepakanandrao/tidycn/skeleton",
-        "Deepakanandrao/tidycn/tooltip",
-        "Deepakanandrao/tidycn/use-mobile"
+        "Deepakanandrao/tidycn/button#v0.1.0",
+        "Deepakanandrao/tidycn/input#v0.1.0",
+        "Deepakanandrao/tidycn/separator#v0.1.0",
+        "Deepakanandrao/tidycn/sheet#v0.1.0",
+        "Deepakanandrao/tidycn/skeleton#v0.1.0",
+        "Deepakanandrao/tidycn/tooltip#v0.1.0",
+        "Deepakanandrao/tidycn/use-mobile#v0.1.0"
       ],
       "files": [
         {
@@ -2185,8 +2228,14 @@
           ".tcn-sidebar-2": {
             "@apply w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden": {}
           },
+          ".tcn-sidebar-sheet-header": {
+            "@apply sr-only": {}
+          },
           ".tcn-sidebar-3": {
             "@apply hidden text-sidebar-foreground md:block": {}
+          },
+          ".tcn-sidebar-gap": {
+            "@apply relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180": {}
           },
           ".tcn-sidebar-gap-floating": {
             "@apply group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]": {}
@@ -2194,17 +2243,14 @@
           ".tcn-sidebar-gap-default": {
             "@apply group-data-[collapsible=icon]:w-(--sidebar-width-icon)": {}
           },
-          ".tcn-sidebar-gap": {
-            "@apply relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180": {}
+          ".tcn-sidebar-container": {
+            "@apply fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex": {}
           },
           ".tcn-sidebar-container-floating": {
             "@apply p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]": {}
           },
           ".tcn-sidebar-container-default": {
             "@apply group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l": {}
-          },
-          ".tcn-sidebar-container": {
-            "@apply fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex": {}
           },
           ".tcn-sidebar-inner": {
             "@apply flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border": {}
@@ -2248,17 +2294,23 @@
           ".tcn-sidebar-menu-item": {
             "@apply relative": {}
           },
-          ".tcn-sidebar-menu-action-show-on-hover": {
-            "@apply group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0": {}
-          },
           ".tcn-sidebar-menu-action": {
             "@apply absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0": {}
+          },
+          ".tcn-sidebar-menu-action-show-on-hover": {
+            "@apply group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0": {}
           },
           ".tcn-sidebar-menu-badge": {
             "@apply pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground": {}
           },
           ".tcn-sidebar-menu-skeleton": {
             "@apply flex h-8 items-center gap-2 rounded-md px-2": {}
+          },
+          ".tcn-sidebar-menu-skeleton-icon": {
+            "@apply size-4 rounded-md": {}
+          },
+          ".tcn-sidebar-menu-skeleton-text": {
+            "@apply h-4 max-w-(--skeleton-width) flex-1": {}
           },
           ".tcn-sidebar-menu-sub": {
             "@apply mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden": {}
@@ -2471,7 +2523,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button"
+        "Deepakanandrao/tidycn/button#v0.1.0"
       ],
       "files": [
         {
@@ -2527,7 +2579,10 @@
       "css": {
         "@layer components": {
           ".tcn-toggle": {
-            "@apply inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4": {}
+            "@apply inline-flex items-center justify-center gap-1 rounded-lg font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4": {}
+          },
+          ".tcn-toggle:where(:not(.tcn-toggle-sm))": {
+            "@apply text-sm": {}
           },
           ".tcn-toggle-default": {
             "@apply bg-transparent": {}
@@ -2558,7 +2613,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/toggle"
+        "Deepakanandrao/tidycn/toggle#v0.1.0"
       ],
       "files": [
         {
@@ -2610,7 +2665,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/collapsible"
+        "Deepakanandrao/tidycn/collapsible#v0.1.0"
       ],
       "files": [
         {
@@ -2640,6 +2695,9 @@
           },
           ".tcn-trace-collapsible-trigger": {
             "@apply flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-left text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 has-[[data-status=error]]:text-destructive": {}
+          },
+          ".tcn-trace-collapsible-trigger-icon": {
+            "@apply transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90": {}
           },
           ".tcn-trace-collapsible-content": {
             "@apply h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0": {}
@@ -2679,14 +2737,17 @@
     },
     {
       "name": "tidycn-styles",
-      "type": "registry:style",
+      "type": "registry:item",
       "title": "Tidycn Full Stylesheet",
       "description": "Optional combined Tailwind v4 @layer components bundle for all Tidycn components.",
       "files": [],
       "css": {
         "@layer components": {
           ".tcn-btn": {
-            "@apply inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4": {}
+            "@apply inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4": {}
+          },
+          ".tcn-btn:where(:not(.tcn-btn-xs, .tcn-btn-sm))": {
+            "@apply text-sm": {}
           },
           ".tcn-btn-primary, .tcn-btn-default": {
             "@apply bg-primary text-primary-foreground hover:bg-primary/80": {}
@@ -2816,6 +2877,9 @@
           },
           ".tcn-modal-content, .tcn-dialog-content": {
             "@apply fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95": {}
+          },
+          ".tcn-dialog-close": {
+            "@apply absolute top-2 right-2": {}
           },
           ".tcn-modal-header, .tcn-dialog-header": {
             "@apply flex flex-col gap-2": {}
@@ -2994,6 +3058,9 @@
           ".tcn-bubble-content": {
             "@apply w-fit max-w-full min-w-0 overflow-hidden rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-3 [button,a]:focus-visible:ring-ring/50": {}
           },
+          ".tcn-separator": {
+            "@apply shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch": {}
+          },
           ".tcn-btn-group, .tcn-button-group": {
             "@apply flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-lg [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1": {}
           },
@@ -3009,11 +3076,17 @@
           ".tcn-button-group-separator": {
             "@apply relative self-stretch bg-input data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto": {}
           },
+          ".tcn-calendar-day-button": {
+            "@apply relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70": {}
+          },
           ".tcn-carousel": {
             "@apply relative": {}
           },
           ".tcn-carousel-inner, .tcn-carousel-content": {
             "@apply overflow-hidden": {}
+          },
+          ".tcn-carousel-item": {
+            "@apply min-w-0 shrink-0 grow-0 basis-full": {}
           },
           ".tcn-carousel-item-horizontal": {
             "@apply pl-4": {}
@@ -3021,8 +3094,8 @@
           ".tcn-carousel-item-vertical": {
             "@apply pt-4": {}
           },
-          ".tcn-carousel-item": {
-            "@apply min-w-0 shrink-0 grow-0 basis-full": {}
+          ".tcn-carousel-control-prev, .tcn-carousel-previous": {
+            "@apply absolute touch-manipulation rounded-full": {}
           },
           ".tcn-carousel-previous-horizontal": {
             "@apply inset-y-0 -left-12 my-auto": {}
@@ -3030,7 +3103,7 @@
           ".tcn-carousel-previous-vertical": {
             "@apply -top-12 left-1/2 -translate-x-1/2 rotate-90": {}
           },
-          ".tcn-carousel-control-prev, .tcn-carousel-previous": {
+          ".tcn-carousel-control-next, .tcn-carousel-next": {
             "@apply absolute touch-manipulation rounded-full": {}
           },
           ".tcn-carousel-next-horizontal": {
@@ -3038,9 +3111,6 @@
           },
           ".tcn-carousel-next-vertical": {
             "@apply -bottom-12 left-1/2 -translate-x-1/2 rotate-90": {}
-          },
-          ".tcn-carousel-control-next, .tcn-carousel-next": {
-            "@apply absolute touch-manipulation rounded-full": {}
           },
           ".tcn-chart": {
             "@apply flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden": {}
@@ -3093,8 +3163,50 @@
           ".tcn-code-block-footer": {
             "@apply flex min-w-0 shrink-0 items-center gap-2 px-3 pb-3 text-muted-foreground group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pb-2.5": {}
           },
+          ".tcn-form-textarea, .tcn-textarea": {
+            "@apply flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40": {}
+          },
+          ".tcn-input-group-text, .tcn-input-group-addon": {
+            "@apply flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4": {}
+          },
+          ".tcn-input-group-text-align-inline-start": {
+            "@apply order-first pl-2 has-[>button]:ml-[-0.3rem] has-[>kbd]:ml-[-0.15rem]": {}
+          },
+          ".tcn-input-group-text-align-inline-end": {
+            "@apply order-last pr-2 has-[>button]:mr-[-0.3rem] has-[>kbd]:mr-[-0.15rem]": {}
+          },
+          ".tcn-input-group-text-align-block-start": {
+            "@apply order-first w-full justify-start px-2.5 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2": {}
+          },
+          ".tcn-input-group-text-align-block-end": {
+            "@apply order-last w-full justify-start px-2.5 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2": {}
+          },
+          ".tcn-input-group-button-2": {
+            "@apply flex items-center gap-2 text-sm shadow-none": {}
+          },
+          ".tcn-input-group-button-2-xs": {
+            "@apply h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5": {}
+          },
+          ".tcn-input-group-button-2-icon-xs": {
+            "@apply size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0": {}
+          },
+          ".tcn-input-group-button-2-icon-sm": {
+            "@apply size-8 p-0 has-[>svg]:p-0": {}
+          },
+          ".tcn-input-group": {
+            "@apply relative flex h-8 w-full min-w-0 items-center rounded-lg border border-input transition-colors outline-none in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:bg-input/50 has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto dark:bg-input/30 dark:has-disabled:bg-input/80 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5": {}
+          },
+          ".tcn-input-group-control": {
+            "@apply flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent": {}
+          },
+          ".tcn-input-group-control-2": {
+            "@apply flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent": {}
+          },
           ".tcn-combobox-trigger": {
             "@apply [&_svg:not([class*='size-'])]:size-4": {}
+          },
+          ".tcn-combobox-input-group": {
+            "@apply w-auto": {}
           },
           ".tcn-input-group-button": {
             "@apply group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent": {}
@@ -3132,8 +3244,17 @@
           ".tcn-command": {
             "@apply flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground": {}
           },
+          ".tcn-command-dialog-header": {
+            "@apply sr-only": {}
+          },
+          ".tcn-command-dialog-content": {
+            "@apply top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0": {}
+          },
           ".tcn-command-input-wrapper": {
             "@apply p-1 pb-0": {}
+          },
+          ".tcn-command-input-group": {
+            "@apply h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!": {}
           },
           ".tcn-command-input": {
             "@apply w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50": {}
@@ -3270,17 +3391,26 @@
           ".tcn-empty-content": {
             "@apply flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance": {}
           },
+          ".tcn-form-label, .tcn-label": {
+            "@apply flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50": {}
+          },
           ".tcn-field": {
             "@apply flex w-full gap-2 data-[invalid=true]:text-destructive": {}
           },
           ".tcn-field-orientation-vertical": {
-            "@apply flex-col *:w-full [&>.sr-only]:w-auto": {}
+            "@apply flex-col [&>.sr-only]:w-auto": {}
+          },
+          ".tcn-field-orientation-vertical > :not(_)": {
+            "@apply w-full": {}
           },
           ".tcn-field-orientation-horizontal": {
             "@apply flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px": {}
           },
           ".tcn-field-orientation-responsive": {
-            "@apply flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px": {}
+            "@apply flex-col @md/field-group:flex-row @md/field-group:items-center @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px": {}
+          },
+          ".tcn-field-orientation-responsive > :not(_)": {
+            "@apply w-full @md/field-group:w-auto": {}
           },
           ".tcn-field-set": {
             "@apply flex flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3": {}
@@ -3306,6 +3436,9 @@
           ".tcn-field-separator": {
             "@apply relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2": {}
           },
+          ".tcn-field-separator-line": {
+            "@apply absolute inset-0 top-1/2": {}
+          },
           ".tcn-field-separator-content": {
             "@apply relative mx-auto block w-fit bg-background px-2 text-muted-foreground": {}
           },
@@ -3314,42 +3447,6 @@
           },
           ".tcn-hover-card-content": {
             "@apply z-50 w-64 origin-(--transform-origin) rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95": {}
-          },
-          ".tcn-input-group-text, .tcn-input-group-addon": {
-            "@apply flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4": {}
-          },
-          ".tcn-input-group-text-align-inline-start": {
-            "@apply order-first pl-2 has-[>button]:ml-[-0.3rem] has-[>kbd]:ml-[-0.15rem]": {}
-          },
-          ".tcn-input-group-text-align-inline-end": {
-            "@apply order-last pr-2 has-[>button]:mr-[-0.3rem] has-[>kbd]:mr-[-0.15rem]": {}
-          },
-          ".tcn-input-group-text-align-block-start": {
-            "@apply order-first w-full justify-start px-2.5 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2": {}
-          },
-          ".tcn-input-group-text-align-block-end": {
-            "@apply order-last w-full justify-start px-2.5 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2": {}
-          },
-          ".tcn-input-group-button-2": {
-            "@apply flex items-center gap-2 text-sm shadow-none": {}
-          },
-          ".tcn-input-group-button-2-xs": {
-            "@apply h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5": {}
-          },
-          ".tcn-input-group-button-2-icon-xs": {
-            "@apply size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0": {}
-          },
-          ".tcn-input-group-button-2-icon-sm": {
-            "@apply size-8 p-0 has-[>svg]:p-0": {}
-          },
-          ".tcn-input-group": {
-            "@apply relative flex h-8 w-full min-w-0 items-center rounded-lg border border-input transition-colors outline-none in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:bg-input/50 has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto dark:bg-input/30 dark:has-disabled:bg-input/80 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5": {}
-          },
-          ".tcn-input-group-control": {
-            "@apply flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent": {}
-          },
-          ".tcn-input-group-control-2": {
-            "@apply flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent": {}
           },
           ".tcn-input-otp": {
             "@apply disabled:cursor-not-allowed": {}
@@ -3425,9 +3522,6 @@
           },
           ".tcn-kbd-group": {
             "@apply inline-flex items-center gap-1": {}
-          },
-          ".tcn-form-label, .tcn-label": {
-            "@apply flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50": {}
           },
           ".tcn-marker": {
             "@apply relative flex min-h-4 w-full items-center gap-2 text-left text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:hover:text-foreground": {}
@@ -3525,9 +3619,6 @@
           ".tcn-native-select-optgroup": {
             "@apply bg-[Canvas] text-[CanvasText]": {}
           },
-          ".tcn-navigation-menu-trigger": {
-            "@apply inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted": {}
-          },
           ".tcn-navigation-menu": {
             "@apply relative flex max-w-max flex-1 items-center justify-center": {}
           },
@@ -3546,11 +3637,20 @@
           ".tcn-navigation-menu-indicator": {
             "@apply top-full z-1 flex h-1.5 items-end justify-center overflow-hidden data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:fade-in": {}
           },
+          ".tcn-navigation-menu-trigger": {
+            "@apply inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted": {}
+          },
           ".tcn-pagination": {
             "@apply mx-auto flex w-full justify-center": {}
           },
           ".tcn-pagination-content": {
             "@apply flex items-center gap-0.5": {}
+          },
+          ".tcn-pagination-previous": {
+            "@apply pl-1.5!": {}
+          },
+          ".tcn-pagination-next": {
+            "@apply pr-1.5!": {}
           },
           ".tcn-pagination-ellipsis": {
             "@apply flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4": {}
@@ -3702,14 +3802,14 @@
           ".tcn-select-scroll-down-button": {
             "@apply bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4": {}
           },
-          ".tcn-separator": {
-            "@apply shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch": {}
-          },
           ".tcn-offcanvas-backdrop, .tcn-sheet-overlay": {
             "@apply fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs": {}
           },
           ".tcn-offcanvas, .tcn-sheet-content": {
             "@apply fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem] data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm": {}
+          },
+          ".tcn-sheet-close": {
+            "@apply absolute top-3 right-3": {}
           },
           ".tcn-offcanvas-header, .tcn-sheet-header": {
             "@apply flex flex-col gap-0.5 p-4": {}
@@ -3722,6 +3822,12 @@
           },
           ".tcn-sheet-description": {
             "@apply text-sm text-muted-foreground": {}
+          },
+          ".tcn-skeleton": {
+            "@apply animate-pulse rounded-md bg-muted": {}
+          },
+          ".tcn-tooltip, .tcn-tooltip-content": {
+            "@apply z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs text-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95": {}
           },
           ".tcn-sidebar-menu-button": {
             "@apply flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate": {}
@@ -3750,8 +3856,14 @@
           ".tcn-sidebar-2": {
             "@apply w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden": {}
           },
+          ".tcn-sidebar-sheet-header": {
+            "@apply sr-only": {}
+          },
           ".tcn-sidebar-3": {
             "@apply hidden text-sidebar-foreground md:block": {}
+          },
+          ".tcn-sidebar-gap": {
+            "@apply relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180": {}
           },
           ".tcn-sidebar-gap-floating": {
             "@apply group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]": {}
@@ -3759,17 +3871,14 @@
           ".tcn-sidebar-gap-default": {
             "@apply group-data-[collapsible=icon]:w-(--sidebar-width-icon)": {}
           },
-          ".tcn-sidebar-gap": {
-            "@apply relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180": {}
+          ".tcn-sidebar-container": {
+            "@apply fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex": {}
           },
           ".tcn-sidebar-container-floating": {
             "@apply p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]": {}
           },
           ".tcn-sidebar-container-default": {
             "@apply group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l": {}
-          },
-          ".tcn-sidebar-container": {
-            "@apply fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex": {}
           },
           ".tcn-sidebar-inner": {
             "@apply flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border": {}
@@ -3813,17 +3922,23 @@
           ".tcn-sidebar-menu-item": {
             "@apply relative": {}
           },
-          ".tcn-sidebar-menu-action-show-on-hover": {
-            "@apply group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0": {}
-          },
           ".tcn-sidebar-menu-action": {
             "@apply absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0": {}
+          },
+          ".tcn-sidebar-menu-action-show-on-hover": {
+            "@apply group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0": {}
           },
           ".tcn-sidebar-menu-badge": {
             "@apply pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground": {}
           },
           ".tcn-sidebar-menu-skeleton": {
             "@apply flex h-8 items-center gap-2 rounded-md px-2": {}
+          },
+          ".tcn-sidebar-menu-skeleton-icon": {
+            "@apply size-4 rounded-md": {}
+          },
+          ".tcn-sidebar-menu-skeleton-text": {
+            "@apply h-4 max-w-(--skeleton-width) flex-1": {}
           },
           ".tcn-sidebar-menu-sub": {
             "@apply mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden": {}
@@ -3833,9 +3948,6 @@
           },
           ".tcn-sidebar-menu-sub-button": {
             "@apply flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground": {}
-          },
-          ".tcn-skeleton": {
-            "@apply animate-pulse rounded-md bg-muted": {}
           },
           ".tcn-slider": {
             "@apply data-horizontal:w-full data-vertical:h-full": {}
@@ -3885,9 +3997,6 @@
           ".tcn-table-caption": {
             "@apply mt-4 text-sm text-muted-foreground": {}
           },
-          ".tcn-form-textarea, .tcn-textarea": {
-            "@apply flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40": {}
-          },
           ".tcn-toast-viewport": {
             "@apply pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full": {}
           },
@@ -3913,7 +4022,10 @@
             "@apply shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4": {}
           },
           ".tcn-toggle": {
-            "@apply inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4": {}
+            "@apply inline-flex items-center justify-center gap-1 rounded-lg font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4": {}
+          },
+          ".tcn-toggle:where(:not(.tcn-toggle-sm))": {
+            "@apply text-sm": {}
           },
           ".tcn-toggle-default": {
             "@apply bg-transparent": {}
@@ -3936,9 +4048,6 @@
           ".tcn-toggle-group-item": {
             "@apply shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t": {}
           },
-          ".tcn-tooltip, .tcn-tooltip-content": {
-            "@apply z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs text-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95": {}
-          },
           ".tcn-trace": {
             "@apply flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-3 *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/50": {}
           },
@@ -3959,6 +4068,9 @@
           },
           ".tcn-trace-collapsible-trigger": {
             "@apply flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-left text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 has-[[data-status=error]]:text-destructive": {}
+          },
+          ".tcn-trace-collapsible-trigger-icon": {
+            "@apply transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90": {}
           },
           ".tcn-trace-collapsible-content": {
             "@apply h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0": {}

@@ -157,7 +157,7 @@ function FieldSeparator({
       )}
       {...props}
     >
-      <Separator className="absolute inset-0 top-1/2" />
+      <Separator className="tcn-field-separator-line" />
       {children && (
         <span
           className="tcn-field-separator-content"

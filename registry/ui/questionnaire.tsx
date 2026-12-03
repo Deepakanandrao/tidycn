@@ -126,7 +126,7 @@ function QuestionnaireChoice({
         />
         <CheckIcon
           data-slot="questionnaire-choice-indicator-check"
-          className="tcn-questionnaire-choice-indicator-check"
+          className="tcn-questionnaire-choice-indicator-check tcn-size-set"
         />
       </span>
       <QuestionnairePrimitive.ChoiceLabel

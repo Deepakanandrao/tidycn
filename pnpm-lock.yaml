@@ -123,6 +123,12 @@ importers:
 
   packages/transformer:
     dependencies:
+      '@tailwindcss/node':
+        specifier: ^4.1.4
+        version: 4.3.5
+      cn:
+        specifier: ^0.5.2
+        version: 0.5.2
       postcss:
         specifier: ^8.5.3
         version: 8.5.34
