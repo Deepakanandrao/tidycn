@@ -994,6 +994,22 @@ async function main(): Promise<void> {
     );
   }
 
+  // A numbered class name (.tcn-sidebar-2) means the mapping generator hit a
+  // name that was taken. It says nothing about the element, so it must be
+  // replaced by a descriptive name in mapping.json before it ships.
+  const numbered = results.flatMap((result) =>
+    result.rules.flatMap((rule) =>
+      rule.selectors
+        .filter((selector) => /-\d+(-|$)/.test(selector))
+        .map((selector) => `${selector} (${result.name}:${rule.sourceKey})`)
+    )
+  );
+  if (numbered.length > 0) {
+    throw new Error(
+      `Numbered class names need a descriptive name in mapping.json:\n  - ${numbered.join("\n  - ")}`
+    );
+  }
+
   // Verify global selector uniqueness across all components
   const seenSelectors = new Map<string, string>();
   const collisions: string[] = [];

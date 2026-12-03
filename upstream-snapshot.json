@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:37:30.825Z",
+  "generatedAt": "2026-12-03T04:40:09.505Z",
   "style": "base-nova",
   "components": {
     "button": {
@@ -432,7 +432,7 @@
         },
         "slot.accordion-trigger-icon#2": {
           "selectors": [
-            ".tcn-accordion-trigger-icon-2"
+            ".tcn-accordion-trigger-icon-expanded"
           ],
           "hash": "928511ae0dc79a60828afa379ba1b737016ee4f1bd6b0cce628f0e3b054ffcef",
           "drifted": false
@@ -525,7 +525,7 @@
         },
         "cva.attachmentVariants.variants.size.default": {
           "selectors": [
-            ".tcn-attachment-default"
+            ".tcn-attachment-md"
           ],
           "hash": "3ee55dea0440b5811b09cfe63dd45dd408410f34fa220cdad10e5dd4d6f26eef",
           "drifted": false
@@ -1118,7 +1118,7 @@
         },
         "slot.input-group-button": {
           "selectors": [
-            ".tcn-input-group-button"
+            ".tcn-combobox-trigger-button"
           ],
           "hash": "fd637fc1cc9a31917cbff2283405f716c8496012ec9d1afddbb19f28a73cccbb",
           "drifted": false
@@ -1646,7 +1646,7 @@
         },
         "slot.field-label#2": {
           "selectors": [
-            ".tcn-field-label-2"
+            ".tcn-field-title"
           ],
           "hash": "902053f07e0a0ead523b3961ccc6d9e2c1bd5e7d2b9e3ed756710f23c90e33b2",
           "drifted": false
@@ -1741,28 +1741,28 @@
         },
         "cva.inputGroupButtonVariants.base": {
           "selectors": [
-            ".tcn-input-group-button-2"
+            ".tcn-input-group-button"
           ],
           "hash": "089d7adb650e7616cbbb5297b7d611e522e0dc4db0724d86b52c195be7b7035a",
           "drifted": false
         },
         "cva.inputGroupButtonVariants.variants.size.xs": {
           "selectors": [
-            ".tcn-input-group-button-2-xs"
+            ".tcn-input-group-button-xs"
           ],
           "hash": "5c6425985f25894dd3ed3619de2a033b820079633ad8d6cf76a0976ab53a998b",
           "drifted": false
         },
         "cva.inputGroupButtonVariants.variants.size.icon-xs": {
           "selectors": [
-            ".tcn-input-group-button-2-icon-xs"
+            ".tcn-input-group-button-icon-xs"
           ],
           "hash": "5e50ef7b6853a43c84dc75b12e43fe60f3e1699ae66f3dd1c87bc62165af0910",
           "drifted": false
         },
         "cva.inputGroupButtonVariants.variants.size.icon-sm": {
           "selectors": [
-            ".tcn-input-group-button-2-icon-sm"
+            ".tcn-input-group-button-icon-sm"
           ],
           "hash": "52c4e146fa406340eda78591f808015665482d70b93fccddfc576df80dd890a2",
           "drifted": false
@@ -1783,7 +1783,7 @@
         },
         "slot.input-group-control#2": {
           "selectors": [
-            ".tcn-input-group-control-2"
+            ".tcn-input-group-textarea"
           ],
           "hash": "5d5f68a6bd03e3cec927a2a2122d8c5a8db8ad84babf379d6aba8fa6feecc18c",
           "drifted": false
@@ -1856,7 +1856,7 @@
         },
         "cva.itemVariants.variants.size.default": {
           "selectors": [
-            ".tcn-item-default-2"
+            ".tcn-item-md"
           ],
           "hash": "e0c4a2d528400fcafeb51ebcde2b6e2ef46bd1949a6d66578eb660f86af33a4a",
           "drifted": false
@@ -2356,7 +2356,6 @@
         },
         "slot.popover-title": {
           "selectors": [
-            ".tcn-popover-header-2",
             ".tcn-popover-title"
           ],
           "hash": "daaac3fbf55e9eb4e435a89377ebc101927fbeffb7a649e7a75d84a01c5708aa",
@@ -2815,7 +2814,7 @@
         },
         "cva.sidebarMenuButtonVariants.variants.size.default": {
           "selectors": [
-            ".tcn-sidebar-menu-button-default-2"
+            ".tcn-sidebar-menu-button-md"
           ],
           "hash": "0f64fb9c6347b6d4d5ac09c905da3a5b3451f166fc0e430db45b7fecbd074ee2",
           "drifted": false
@@ -2850,7 +2849,7 @@
         },
         "slot.sidebar#2": {
           "selectors": [
-            ".tcn-sidebar-2"
+            ".tcn-sidebar-mobile"
           ],
           "hash": "c5bc8bb1560df54082c0d32a72f42f5f46c40b71fcb087d5ce3a6b8d84ff1ff2",
           "drifted": false
@@ -2864,7 +2863,7 @@
         },
         "slot.sidebar#3": {
           "selectors": [
-            ".tcn-sidebar-3"
+            ".tcn-sidebar-desktop"
           ],
           "hash": "c32512e337a2f0911a743c6907afadacff567840ec1993b81351e8ab64731a1c",
           "drifted": false
@@ -3328,7 +3327,7 @@
         },
         "cva.toggleVariants.variants.size.default": {
           "selectors": [
-            ".tcn-toggle-default-2"
+            ".tcn-toggle-md"
           ],
           "hash": "0c7db538b83955c9b4e866911523361a114938f601c3a894324abed5fb1f330d",
           "drifted": false

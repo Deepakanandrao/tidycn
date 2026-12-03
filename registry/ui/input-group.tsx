@@ -66,15 +66,15 @@ function InputGroupAddon({
 }
 
 const inputGroupButtonVariants = cva(
-  "tcn-input-group-button-2",
+  "tcn-input-group-button",
   {
     variants: {
       size: {
-        xs: "tcn-input-group-button-2-xs",
+        xs: "tcn-input-group-button-xs",
         sm: "",
         "icon-xs":
-          "tcn-input-group-button-2-icon-xs",
-        "icon-sm": "tcn-input-group-button-2-icon-sm",
+          "tcn-input-group-button-icon-xs",
+        "icon-sm": "tcn-input-group-button-icon-sm",
       },
     },
     defaultVariants: {
@@ -140,7 +140,7 @@ function InputGroupTextarea({
     <Textarea
       data-slot="input-group-control"
       className={cn(
-        "tcn-input-group-control-2",
+        "tcn-input-group-textarea",
         className
       )}
       {...props}

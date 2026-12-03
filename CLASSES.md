@@ -1,6 +1,6 @@
 # Tidycn Class Reference
 
-Auto-generated reference of all **441** `.tcn-*` component classes and **50** Bootstrap/shadcn aliases across **64** Base UI components (upstream style: `base-nova`).
+Auto-generated reference of all **441** `.tcn-*` component classes and **49** Bootstrap/shadcn aliases across **64** Base UI components (upstream style: `base-nova`).
 
 All classes are defined inside Tailwind CSS v4 `@layer components` so any utility class passed in `className` overrides them without `!important`.
 
@@ -26,7 +26,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/accordion` · CSS: `regist
 | `.tcn-accordion-item` | — | `slot` | `data-slot="accordion-item"` | Individual selectable or repeatable item of Accordion. | 1 utility |
 | `.tcn-accordion-trigger` | `.tcn-accordion-button` | `slot` | `data-slot="accordion-trigger"` | Interactive element that toggles or opens the component of Accordion. | 24 utilities |
 | `.tcn-accordion-trigger-icon` | — | `slot` | `data-slot="accordion-trigger-icon"` | Icon element slot of Accordion. | 3 utilities |
-| `.tcn-accordion-trigger-icon-2` | — | `slot` | `data-slot="accordion-trigger-icon" (#2)` | Icon element slot (variant #2) of Accordion. | 4 utilities |
+| `.tcn-accordion-trigger-icon-expanded` | — | `slot` | `data-slot="accordion-trigger-icon" (#2)` | Icon element slot (variant #2) of Accordion. | 4 utilities |
 | `.tcn-accordion-content` | `.tcn-accordion-body` | `slot` | `data-slot="accordion-content"` | Main body content container of Accordion. | 4 utilities |
 
 ## Alert
@@ -71,7 +71,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/attachment` · CSS: `regis
 | Class | Aliases | Type | Upstream Target | Meaning | Utilities |
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-attachment` | — | `base` | `attachmentVariants (base)` | Base structural and interactive styles for Attachment. | 17 utilities |
-| `.tcn-attachment-default` | — | `variant` | `attachmentVariants (size="default")` | Default primary visual style for Attachment (size="default"). | 5 utilities |
+| `.tcn-attachment-md` | — | `variant` | `attachmentVariants (size="default")` | Default primary visual style for Attachment (size="default"). | 5 utilities |
 | `.tcn-attachment-sm` | — | `variant` | `attachmentVariants (size="sm")` | Small compact size for Attachment (size="sm"). | 5 utilities |
 | `.tcn-attachment-xs` | — | `variant` | `attachmentVariants (size="xs")` | Extra-small compact size for Attachment (size="xs"). | 6 utilities |
 | `.tcn-attachment-orientation-horizontal` | — | `variant` | `attachmentVariants (orientation="horizontal")` | Horizontal row layout orientation for Attachment (orientation="horizontal"). | 2 utilities |
@@ -267,7 +267,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/combobox` · CSS: `registr
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-combobox-trigger` | — | `slot` | `data-slot="combobox-trigger"` | Interactive element that toggles or opens the component of Combobox. | 1 utility |
 | `.tcn-combobox-input-group` | — | `slot` | `<InputGroup> in ComboboxInput` | Styles that ComboboxInput adds to the input group it renders. | 1 utility |
-| `.tcn-input-group-button` | — | `slot` | `data-slot="input-group-button"` | Styles the input group button element in Combobox. | 2 utilities |
+| `.tcn-combobox-trigger-button` | — | `slot` | `data-slot="input-group-button"` | Styles the input group button element in Combobox. | 2 utilities |
 | `.tcn-combobox-content` | — | `slot` | `data-slot="combobox-content"` | Main body content container of Combobox. | 33 utilities |
 | `.tcn-combobox-list` | — | `slot` | `data-slot="combobox-list"` | List container holding items or triggers of Combobox. | 7 utilities |
 | `.tcn-combobox-item` | — | `slot` | `data-slot="combobox-item"` | Individual selectable or repeatable item of Combobox. | 21 utilities |
@@ -393,7 +393,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/field` · CSS: `registry/s
 | `.tcn-field-group` | — | `slot` | `data-slot="field-group"` | Logical grouping container for related items of Field. | 6 utilities |
 | `.tcn-field-content` | — | `slot` | `data-slot="field-content"` | Main body content container of Field. | 5 utilities |
 | `.tcn-field-label` | — | `slot` | `data-slot="field-label"` | Descriptive text label of Field. | 18 utilities |
-| `.tcn-field-label-2` | — | `slot` | `data-slot="field-label" (#2)` | Descriptive text label (variant #2) of Field. | 7 utilities |
+| `.tcn-field-title` | — | `slot` | `data-slot="field-label" (#2)` | Descriptive text label (variant #2) of Field. | 7 utilities |
 | `.tcn-field-description` | — | `slot` | `data-slot="field-description"` | Secondary descriptive text of Field. | 12 utilities |
 | `.tcn-field-separator` | — | `slot` | `data-slot="field-separator"` | Visual divider line between sections or items of Field. | 5 utilities |
 | `.tcn-field-separator-line` | — | `slot` | `<Separator> in FieldSeparator` | Styles that FieldSeparator adds to the separator it renders. | 3 utilities |
@@ -427,13 +427,13 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/input-group` · CSS: `regi
 | `.tcn-input-group-text-align-inline-end` | — | `variant` | `inputGroupAddonVariants (align="inline-end")` | Addon positioned at the inline end (right in LTR) for Input Group (align="inline-end"). | 4 utilities |
 | `.tcn-input-group-text-align-block-start` | — | `variant` | `inputGroupAddonVariants (align="block-start")` | Addon positioned at the block start (top) for Input Group (align="block-start"). | 7 utilities |
 | `.tcn-input-group-text-align-block-end` | — | `variant` | `inputGroupAddonVariants (align="block-end")` | Addon positioned at the block end (bottom) for Input Group (align="block-end"). | 7 utilities |
-| `.tcn-input-group-button-2` | — | `base` | `inputGroupButtonVariants (base)` | Base structural and interactive styles for Input Group. | 5 utilities |
-| `.tcn-input-group-button-2-xs` | — | `variant` | `inputGroupButtonVariants (size="xs")` | Extra-small compact size for Input Group (size="xs"). | 5 utilities |
-| `.tcn-input-group-button-2-icon-xs` | — | `variant` | `inputGroupButtonVariants (size="icon-xs")` | Extra-small square icon-only size for Input Group (size="icon-xs"). | 4 utilities |
-| `.tcn-input-group-button-2-icon-sm` | — | `variant` | `inputGroupButtonVariants (size="icon-sm")` | Small square icon-only size for Input Group (size="icon-sm"). | 3 utilities |
+| `.tcn-input-group-button` | — | `base` | `inputGroupButtonVariants (base)` | Base structural and interactive styles for Input Group. | 5 utilities |
+| `.tcn-input-group-button-xs` | — | `variant` | `inputGroupButtonVariants (size="xs")` | Extra-small compact size for Input Group (size="xs"). | 5 utilities |
+| `.tcn-input-group-button-icon-xs` | — | `variant` | `inputGroupButtonVariants (size="icon-xs")` | Extra-small square icon-only size for Input Group (size="icon-xs"). | 4 utilities |
+| `.tcn-input-group-button-icon-sm` | — | `variant` | `inputGroupButtonVariants (size="icon-sm")` | Small square icon-only size for Input Group (size="icon-sm"). | 3 utilities |
 | `.tcn-input-group` | — | `slot` | `data-slot="input-group"` | Root container styles for Input Group. | 33 utilities |
 | `.tcn-input-group-control` | — | `slot` | `data-slot="input-group-control"` | Form input or interactive control of Input Group. | 11 utilities |
-| `.tcn-input-group-control-2` | — | `slot` | `data-slot="input-group-control" (#2)` | Form input or interactive control (variant #2) of Input Group. | 13 utilities |
+| `.tcn-input-group-textarea` | — | `slot` | `data-slot="input-group-control" (#2)` | Form input or interactive control (variant #2) of Input Group. | 13 utilities |
 
 ## Input Otp
 
@@ -456,7 +456,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/item` · CSS: `registry/st
 | `.tcn-item-default` | — | `variant` | `itemVariants (variant="default")` | Default primary visual style for Item (variant="default"). | 1 utility |
 | `.tcn-item-outline` | — | `variant` | `itemVariants (variant="outline")` | Bordered outline style with transparent or neutral background for Item (variant="outline"). | 1 utility |
 | `.tcn-item-muted` | — | `variant` | `itemVariants (variant="muted")` | Muted background surface variant for Item (variant="muted"). | 2 utilities |
-| `.tcn-item-default-2` | — | `variant` | `itemVariants (size="default")` | Default primary visual style for Item (size="default"). | 3 utilities |
+| `.tcn-item-md` | — | `variant` | `itemVariants (size="default")` | Default primary visual style for Item (size="default"). | 3 utilities |
 | `.tcn-item-sm` | — | `variant` | `itemVariants (size="sm")` | Small compact size for Item (size="sm"). | 3 utilities |
 | `.tcn-item-xs` | — | `variant` | `itemVariants (size="xs")` | Extra-small compact size for Item (size="xs"). | 4 utilities |
 | `.tcn-item-media` | — | `base` | `itemMediaVariants (base)` | Base structural and interactive styles for Item. | 8 utilities |
@@ -590,7 +590,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/popover` · CSS: `registry
 | --- | --- | --- | --- | --- | --- |
 | `.tcn-popover` | `.tcn-popover-content` | `slot` | `data-slot="popover-content"` | Main body content container of Popover. | 28 utilities |
 | `.tcn-popover-header` | — | `slot` | `data-slot="popover-header"` | Top header section of Popover. | 4 utilities |
-| `.tcn-popover-header-2` | `.tcn-popover-title` | `slot` | `data-slot="popover-title"` | Primary heading text of Popover. | 1 utility |
+| `.tcn-popover-title` | — | `slot` | `data-slot="popover-title"` | Primary heading text of Popover. | 1 utility |
 | `.tcn-popover-description` | — | `slot` | `data-slot="popover-description"` | Secondary descriptive text of Popover. | 1 utility |
 
 ## Progress
@@ -711,14 +711,14 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/sidebar` · CSS: `registry
 | `.tcn-sidebar-menu-button` | — | `base` | `sidebarMenuButtonVariants (base)` | Base structural and interactive styles for Sidebar. | 32 utilities |
 | `.tcn-sidebar-menu-button-default` | — | `variant` | `sidebarMenuButtonVariants (variant="default")` | Default primary visual style for Sidebar (variant="default"). | 2 utilities |
 | `.tcn-sidebar-menu-button-outline` | — | `variant` | `sidebarMenuButtonVariants (variant="outline")` | Bordered outline style with transparent or neutral background for Sidebar (variant="outline"). | 5 utilities |
-| `.tcn-sidebar-menu-button-default-2` | — | `variant` | `sidebarMenuButtonVariants (size="default")` | Default primary visual style for Sidebar (size="default"). | 2 utilities |
+| `.tcn-sidebar-menu-button-md` | — | `variant` | `sidebarMenuButtonVariants (size="default")` | Default primary visual style for Sidebar (size="default"). | 2 utilities |
 | `.tcn-sidebar-menu-button-sm` | — | `variant` | `sidebarMenuButtonVariants (size="sm")` | Small compact size for Sidebar (size="sm"). | 2 utilities |
 | `.tcn-sidebar-menu-button-lg` | — | `variant` | `sidebarMenuButtonVariants (size="lg")` | Large prominent size for Sidebar (size="lg"). | 3 utilities |
 | `.tcn-sidebar-wrapper` | — | `slot` | `data-slot="sidebar-wrapper"` | Layout wrapper container of Sidebar. | 4 utilities |
 | `.tcn-sidebar` | — | `slot` | `data-slot="sidebar"` | Root container styles for Sidebar. | 6 utilities |
-| `.tcn-sidebar-2` | — | `slot` | `data-slot="sidebar" (#2)` | Alternate variant #2 root container for Sidebar. | 5 utilities |
+| `.tcn-sidebar-mobile` | — | `slot` | `data-slot="sidebar" (#2)` | Alternate variant #2 root container for Sidebar. | 5 utilities |
 | `.tcn-sidebar-sheet-header` | — | `slot` | `<SheetHeader> in Sidebar` | Styles that Sidebar adds to the sheet header it renders. | 1 utility |
-| `.tcn-sidebar-3` | — | `slot` | `data-slot="sidebar" (#3)` | Alternate variant #3 root container for Sidebar. | 3 utilities |
+| `.tcn-sidebar-desktop` | — | `slot` | `data-slot="sidebar" (#3)` | Alternate variant #3 root container for Sidebar. | 3 utilities |
 | `.tcn-sidebar-gap` | — | `slot` | `data-slot="sidebar-gap"` | Layout spacer reserving width of Sidebar. | 8 utilities |
 | `.tcn-sidebar-gap-floating` | — | `modifier` | `data-slot="sidebar-gap" (variant === "floating" \|\| variant === "inset")` | Conditional modifier for Sidebar sidebar gap when variant === "floating" \|\| variant === "inset". | 1 utility |
 | `.tcn-sidebar-gap-default` | — | `modifier` | `data-slot="sidebar-gap" (!(variant === "floating" \|\| variant === "inset"))` | Conditional fallback modifier for Sidebar sidebar gap when variant === "floating" \|\| variant === "inset" is false. | 1 utility |
@@ -846,7 +846,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/toggle` · CSS: `registry/
 | `.tcn-toggle` | — | `base` | `toggleVariants (base)` | Base structural and interactive styles for Toggle. | 25 utilities |
 | `.tcn-toggle-default` | — | `variant` | `toggleVariants (variant="default")` | Default primary visual style for Toggle (variant="default"). | 1 utility |
 | `.tcn-toggle-outline` | — | `variant` | `toggleVariants (variant="outline")` | Bordered outline style with transparent or neutral background for Toggle (variant="outline"). | 4 utilities |
-| `.tcn-toggle-default-2` | — | `variant` | `toggleVariants (size="default")` | Default primary visual style for Toggle (size="default"). | 5 utilities |
+| `.tcn-toggle-md` | — | `variant` | `toggleVariants (size="default")` | Default primary visual style for Toggle (size="default"). | 5 utilities |
 | `.tcn-toggle-sm` | — | `variant` | `toggleVariants (size="sm")` | Small compact size for Toggle (size="sm"). | 8 utilities |
 | `.tcn-toggle-lg` | — | `variant` | `toggleVariants (size="lg")` | Large prominent size for Toggle (size="lg"). | 5 utilities |
 

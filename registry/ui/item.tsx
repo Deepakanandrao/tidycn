@@ -44,7 +44,7 @@ const itemVariants = cva(
         muted: "tcn-item-muted",
       },
       size: {
-        default: "tcn-item-default-2",
+        default: "tcn-item-md",
         sm: "tcn-item-sm",
         xs: "tcn-item-xs",
       },

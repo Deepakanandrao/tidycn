@@ -8,7 +8,7 @@
     @apply w-auto;
   }
 
-  .tcn-input-group-button {
+  .tcn-combobox-trigger-button {
     @apply group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent;
   }
 

@@ -329,7 +329,7 @@
           ".tcn-accordion-trigger-icon": {
             "@apply pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden": {}
           },
-          ".tcn-accordion-trigger-icon-2": {
+          ".tcn-accordion-trigger-icon-expanded": {
             "@apply pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline": {}
           },
           ".tcn-accordion-content, .tcn-accordion-body": {
@@ -428,7 +428,7 @@
           ".tcn-attachment": {
             "@apply relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed": {}
           },
-          ".tcn-attachment-default": {
+          ".tcn-attachment-md": {
             "@apply gap-2 text-sm has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 has-data-[slot=attachment-media]:p-2": {}
           },
           ".tcn-attachment-sm": {
@@ -900,7 +900,7 @@
           ".tcn-combobox-input-group": {
             "@apply w-auto": {}
           },
-          ".tcn-input-group-button": {
+          ".tcn-combobox-trigger-button": {
             "@apply group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent": {}
           },
           ".tcn-combobox-content": {
@@ -1262,7 +1262,7 @@
           ".tcn-field-label": {
             "@apply flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 *:data-[slot=field]:p-2.5 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col": {}
           },
-          ".tcn-field-label-2": {
+          ".tcn-field-title": {
             "@apply flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50": {}
           },
           ".tcn-field-description": {
@@ -1343,16 +1343,16 @@
           ".tcn-input-group-text-align-block-end": {
             "@apply order-last w-full justify-start px-2.5 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2": {}
           },
-          ".tcn-input-group-button-2": {
+          ".tcn-input-group-button": {
             "@apply flex items-center gap-2 text-sm shadow-none": {}
           },
-          ".tcn-input-group-button-2-xs": {
+          ".tcn-input-group-button-xs": {
             "@apply h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5": {}
           },
-          ".tcn-input-group-button-2-icon-xs": {
+          ".tcn-input-group-button-icon-xs": {
             "@apply size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0": {}
           },
-          ".tcn-input-group-button-2-icon-sm": {
+          ".tcn-input-group-button-icon-sm": {
             "@apply size-8 p-0 has-[>svg]:p-0": {}
           },
           ".tcn-input-group": {
@@ -1361,7 +1361,7 @@
           ".tcn-input-group-control": {
             "@apply flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent": {}
           },
-          ".tcn-input-group-control-2": {
+          ".tcn-input-group-textarea": {
             "@apply flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent": {}
           }
         }
@@ -1433,7 +1433,7 @@
           ".tcn-item-muted": {
             "@apply border-transparent bg-muted/50": {}
           },
-          ".tcn-item-default-2": {
+          ".tcn-item-md": {
             "@apply gap-2.5 px-3 py-2.5": {}
           },
           ".tcn-item-sm": {
@@ -1836,7 +1836,7 @@
           ".tcn-popover-header": {
             "@apply flex flex-col gap-0.5 text-sm": {}
           },
-          ".tcn-popover-header-2, .tcn-popover-title": {
+          ".tcn-popover-title": {
             "@apply font-medium": {}
           },
           ".tcn-popover-description": {
@@ -2210,7 +2210,7 @@
           ".tcn-sidebar-menu-button-outline": {
             "@apply bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]": {}
           },
-          ".tcn-sidebar-menu-button-default-2": {
+          ".tcn-sidebar-menu-button-md": {
             "@apply h-8 text-sm": {}
           },
           ".tcn-sidebar-menu-button-sm": {
@@ -2225,13 +2225,13 @@
           ".tcn-sidebar": {
             "@apply flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground": {}
           },
-          ".tcn-sidebar-2": {
+          ".tcn-sidebar-mobile": {
             "@apply w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden": {}
           },
           ".tcn-sidebar-sheet-header": {
             "@apply sr-only": {}
           },
-          ".tcn-sidebar-3": {
+          ".tcn-sidebar-desktop": {
             "@apply hidden text-sidebar-foreground md:block": {}
           },
           ".tcn-sidebar-gap": {
@@ -2590,7 +2590,7 @@
           ".tcn-toggle-outline": {
             "@apply border border-input bg-transparent hover:bg-muted": {}
           },
-          ".tcn-toggle-default-2": {
+          ".tcn-toggle-md": {
             "@apply h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2": {}
           },
           ".tcn-toggle-sm": {
@@ -2905,7 +2905,7 @@
           ".tcn-accordion-trigger-icon": {
             "@apply pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden": {}
           },
-          ".tcn-accordion-trigger-icon-2": {
+          ".tcn-accordion-trigger-icon-expanded": {
             "@apply pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline": {}
           },
           ".tcn-accordion-content, .tcn-accordion-body": {
@@ -2938,7 +2938,7 @@
           ".tcn-attachment": {
             "@apply relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed": {}
           },
-          ".tcn-attachment-default": {
+          ".tcn-attachment-md": {
             "@apply gap-2 text-sm has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 has-data-[slot=attachment-media]:p-2": {}
           },
           ".tcn-attachment-sm": {
@@ -3181,16 +3181,16 @@
           ".tcn-input-group-text-align-block-end": {
             "@apply order-last w-full justify-start px-2.5 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2": {}
           },
-          ".tcn-input-group-button-2": {
+          ".tcn-input-group-button": {
             "@apply flex items-center gap-2 text-sm shadow-none": {}
           },
-          ".tcn-input-group-button-2-xs": {
+          ".tcn-input-group-button-xs": {
             "@apply h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5": {}
           },
-          ".tcn-input-group-button-2-icon-xs": {
+          ".tcn-input-group-button-icon-xs": {
             "@apply size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0": {}
           },
-          ".tcn-input-group-button-2-icon-sm": {
+          ".tcn-input-group-button-icon-sm": {
             "@apply size-8 p-0 has-[>svg]:p-0": {}
           },
           ".tcn-input-group": {
@@ -3199,7 +3199,7 @@
           ".tcn-input-group-control": {
             "@apply flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent": {}
           },
-          ".tcn-input-group-control-2": {
+          ".tcn-input-group-textarea": {
             "@apply flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent": {}
           },
           ".tcn-combobox-trigger": {
@@ -3208,7 +3208,7 @@
           ".tcn-combobox-input-group": {
             "@apply w-auto": {}
           },
-          ".tcn-input-group-button": {
+          ".tcn-combobox-trigger-button": {
             "@apply group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent": {}
           },
           ".tcn-combobox-content": {
@@ -3427,7 +3427,7 @@
           ".tcn-field-label": {
             "@apply flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 *:data-[slot=field]:p-2.5 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col": {}
           },
-          ".tcn-field-label-2": {
+          ".tcn-field-title": {
             "@apply flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50": {}
           },
           ".tcn-field-description": {
@@ -3472,7 +3472,7 @@
           ".tcn-item-muted": {
             "@apply border-transparent bg-muted/50": {}
           },
-          ".tcn-item-default-2": {
+          ".tcn-item-md": {
             "@apply gap-2.5 px-3 py-2.5": {}
           },
           ".tcn-item-sm": {
@@ -3661,7 +3661,7 @@
           ".tcn-popover-header": {
             "@apply flex flex-col gap-0.5 text-sm": {}
           },
-          ".tcn-popover-header-2, .tcn-popover-title": {
+          ".tcn-popover-title": {
             "@apply font-medium": {}
           },
           ".tcn-popover-description": {
@@ -3838,7 +3838,7 @@
           ".tcn-sidebar-menu-button-outline": {
             "@apply bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]": {}
           },
-          ".tcn-sidebar-menu-button-default-2": {
+          ".tcn-sidebar-menu-button-md": {
             "@apply h-8 text-sm": {}
           },
           ".tcn-sidebar-menu-button-sm": {
@@ -3853,13 +3853,13 @@
           ".tcn-sidebar": {
             "@apply flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground": {}
           },
-          ".tcn-sidebar-2": {
+          ".tcn-sidebar-mobile": {
             "@apply w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden": {}
           },
           ".tcn-sidebar-sheet-header": {
             "@apply sr-only": {}
           },
-          ".tcn-sidebar-3": {
+          ".tcn-sidebar-desktop": {
             "@apply hidden text-sidebar-foreground md:block": {}
           },
           ".tcn-sidebar-gap": {
@@ -4033,7 +4033,7 @@
           ".tcn-toggle-outline": {
             "@apply border border-input bg-transparent hover:bg-muted": {}
           },
-          ".tcn-toggle-default-2": {
+          ".tcn-toggle-md": {
             "@apply h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2": {}
           },
           ".tcn-toggle-sm": {

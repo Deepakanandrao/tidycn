@@ -12,7 +12,7 @@ const attachmentVariants = cva(
     variants: {
       size: {
         default:
-          "tcn-attachment-default",
+          "tcn-attachment-md",
         sm: "tcn-attachment-sm",
         xs: "tcn-attachment-xs",
       },

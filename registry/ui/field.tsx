@@ -119,7 +119,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-label"
       className={cn(
-        "tcn-field-label-2",
+        "tcn-field-title",
         className
       )}
       {...props}

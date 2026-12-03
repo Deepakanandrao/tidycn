@@ -45,7 +45,7 @@ function AccordionTrigger({
         />
         <ChevronUpIcon
           data-slot="accordion-trigger-icon"
-          className="tcn-accordion-trigger-icon-2"
+          className="tcn-accordion-trigger-icon-expanded"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

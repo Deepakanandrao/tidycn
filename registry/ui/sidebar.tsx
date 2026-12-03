@@ -187,7 +187,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="tcn-sidebar-2"
+          className="tcn-sidebar-mobile"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -207,7 +207,7 @@ function Sidebar({
 
   return (
     <div
-      className="group peer tcn-sidebar-3"
+      className="group peer tcn-sidebar-desktop"
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
@@ -479,7 +479,7 @@ const sidebarMenuButtonVariants = cva(
           "tcn-sidebar-menu-button-outline",
       },
       size: {
-        default: "tcn-sidebar-menu-button-default-2",
+        default: "tcn-sidebar-menu-button-md",
         sm: "tcn-sidebar-menu-button-sm",
         lg: "tcn-sidebar-menu-button-lg",
       },

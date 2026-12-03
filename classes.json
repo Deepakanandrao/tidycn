@@ -3,7 +3,7 @@
   "prefix": "tcn",
   "totalComponents": 64,
   "totalClasses": 441,
-  "totalAliases": 50,
+  "totalAliases": 49,
   "classes": [
     {
       "component": "button",
@@ -638,7 +638,7 @@
     {
       "component": "accordion",
       "componentTitle": "Accordion",
-      "className": "tcn-accordion-trigger-icon-2",
+      "className": "tcn-accordion-trigger-icon-expanded",
       "aliases": [],
       "kind": "slot",
       "target": "data-slot=\"accordion-trigger-icon\" (#2)",
@@ -761,7 +761,7 @@
     {
       "component": "attachment",
       "componentTitle": "Attachment",
-      "className": "tcn-attachment-default",
+      "className": "tcn-attachment-md",
       "aliases": [],
       "kind": "variant",
       "target": "attachmentVariants (size=\"default\")",
@@ -1611,7 +1611,7 @@
     {
       "component": "combobox",
       "componentTitle": "Combobox",
-      "className": "tcn-input-group-button",
+      "className": "tcn-combobox-trigger-button",
       "aliases": [],
       "kind": "slot",
       "target": "data-slot=\"input-group-button\"",
@@ -2389,7 +2389,7 @@
     {
       "component": "field",
       "componentTitle": "Field",
-      "className": "tcn-field-label-2",
+      "className": "tcn-field-title",
       "aliases": [],
       "kind": "slot",
       "target": "data-slot=\"field-label\" (#2)",
@@ -2523,7 +2523,7 @@
     {
       "component": "input-group",
       "componentTitle": "Input Group",
-      "className": "tcn-input-group-button-2",
+      "className": "tcn-input-group-button",
       "aliases": [],
       "kind": "base",
       "target": "inputGroupButtonVariants (base)",
@@ -2534,7 +2534,7 @@
     {
       "component": "input-group",
       "componentTitle": "Input Group",
-      "className": "tcn-input-group-button-2-xs",
+      "className": "tcn-input-group-button-xs",
       "aliases": [],
       "kind": "variant",
       "target": "inputGroupButtonVariants (size=\"xs\")",
@@ -2545,7 +2545,7 @@
     {
       "component": "input-group",
       "componentTitle": "Input Group",
-      "className": "tcn-input-group-button-2-icon-xs",
+      "className": "tcn-input-group-button-icon-xs",
       "aliases": [],
       "kind": "variant",
       "target": "inputGroupButtonVariants (size=\"icon-xs\")",
@@ -2556,7 +2556,7 @@
     {
       "component": "input-group",
       "componentTitle": "Input Group",
-      "className": "tcn-input-group-button-2-icon-sm",
+      "className": "tcn-input-group-button-icon-sm",
       "aliases": [],
       "kind": "variant",
       "target": "inputGroupButtonVariants (size=\"icon-sm\")",
@@ -2589,7 +2589,7 @@
     {
       "component": "input-group",
       "componentTitle": "Input Group",
-      "className": "tcn-input-group-control-2",
+      "className": "tcn-input-group-textarea",
       "aliases": [],
       "kind": "slot",
       "target": "data-slot=\"input-group-control\" (#2)",
@@ -2688,7 +2688,7 @@
     {
       "component": "item",
       "componentTitle": "Item",
-      "className": "tcn-item-default-2",
+      "className": "tcn-item-md",
       "aliases": [],
       "kind": "variant",
       "target": "itemVariants (size=\"default\")",
@@ -3396,10 +3396,8 @@
     {
       "component": "popover",
       "componentTitle": "Popover",
-      "className": "tcn-popover-header-2",
-      "aliases": [
-        "tcn-popover-title"
-      ],
+      "className": "tcn-popover-title",
+      "aliases": [],
       "kind": "slot",
       "target": "data-slot=\"popover-title\"",
       "meaning": "Primary heading text of Popover.",
@@ -4050,7 +4048,7 @@
     {
       "component": "sidebar",
       "componentTitle": "Sidebar",
-      "className": "tcn-sidebar-menu-button-default-2",
+      "className": "tcn-sidebar-menu-button-md",
       "aliases": [],
       "kind": "variant",
       "target": "sidebarMenuButtonVariants (size=\"default\")",
@@ -4105,7 +4103,7 @@
     {
       "component": "sidebar",
       "componentTitle": "Sidebar",
-      "className": "tcn-sidebar-2",
+      "className": "tcn-sidebar-mobile",
       "aliases": [],
       "kind": "slot",
       "target": "data-slot=\"sidebar\" (#2)",
@@ -4127,7 +4125,7 @@
     {
       "component": "sidebar",
       "componentTitle": "Sidebar",
-      "className": "tcn-sidebar-3",
+      "className": "tcn-sidebar-desktop",
       "aliases": [],
       "kind": "slot",
       "target": "data-slot=\"sidebar\" (#3)",
@@ -4798,7 +4796,7 @@
     {
       "component": "toggle",
       "componentTitle": "Toggle",
-      "className": "tcn-toggle-default-2",
+      "className": "tcn-toggle-md",
       "aliases": [],
       "kind": "variant",
       "target": "toggleVariants (size=\"default\")",

@@ -77,7 +77,7 @@ function ComboboxInput({
             variant="ghost"
             render={<ComboboxTrigger />}
             data-slot="input-group-button"
-            className="tcn-input-group-button"
+            className="tcn-combobox-trigger-button"
             disabled={disabled}
           />
         )}

@@ -9,7 +9,6 @@
     @apply flex flex-col gap-0.5 text-sm;
   }
 
-  .tcn-popover-header-2,
   .tcn-popover-title {
     @apply font-medium;
   }

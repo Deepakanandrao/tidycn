@@ -12,7 +12,7 @@
     @apply bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)];
   }
 
-  .tcn-sidebar-menu-button-default-2 {
+  .tcn-sidebar-menu-button-md {
     @apply h-8 text-sm;
   }
 
@@ -32,7 +32,7 @@
     @apply flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground;
   }
 
-  .tcn-sidebar-2 {
+  .tcn-sidebar-mobile {
     @apply w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden;
   }
 
@@ -40,7 +40,7 @@
     @apply sr-only;
   }
 
-  .tcn-sidebar-3 {
+  .tcn-sidebar-desktop {
     @apply hidden text-sidebar-foreground md:block;
   }
 

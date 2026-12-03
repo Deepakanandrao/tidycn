@@ -14,7 +14,7 @@ const toggleVariants = cva(
       },
       size: {
         default:
-          "tcn-toggle-default-2",
+          "tcn-toggle-md",
         sm: "tcn-toggle-sm",
         lg: "tcn-toggle-lg",
       },

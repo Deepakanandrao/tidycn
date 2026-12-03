@@ -17,7 +17,7 @@
     @apply pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden;
   }
 
-  .tcn-accordion-trigger-icon-2 {
+  .tcn-accordion-trigger-icon-expanded {
     @apply pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline;
   }
 

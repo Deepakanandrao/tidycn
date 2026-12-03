@@ -16,7 +16,7 @@
     @apply border-transparent bg-muted/50;
   }
 
-  .tcn-item-default-2 {
+  .tcn-item-md {
     @apply gap-2.5 px-3 py-2.5;
   }
 

@@ -60,7 +60,7 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
-      className={cn("tcn-popover-header-2", className)}
+      className={cn("tcn-popover-title", className)}
       {...props}
     />
   )
