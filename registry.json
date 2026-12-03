@@ -265,7 +265,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -348,7 +348,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -415,7 +415,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -624,7 +624,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/separator#v0.1.0"
+        "Deepakanandrao/tidycn/separator#v0.2.0"
       ],
       "files": [
         {
@@ -664,7 +664,7 @@
         "react-day-picker@latest"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -691,7 +691,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -747,7 +747,7 @@
         "recharts@3.8.0"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/card#v0.1.0"
+        "Deepakanandrao/tidycn/card#v0.2.0"
       ],
       "files": [
         {
@@ -801,8 +801,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0",
-        "Deepakanandrao/tidycn/use-highlighted-code#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0",
+        "Deepakanandrao/tidycn/use-highlighted-code#v0.2.0"
       ],
       "files": [
         {
@@ -883,8 +883,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0",
-        "Deepakanandrao/tidycn/input-group#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0",
+        "Deepakanandrao/tidycn/input-group#v0.2.0"
       ],
       "files": [
         {
@@ -947,8 +947,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/dialog#v0.1.0",
-        "Deepakanandrao/tidycn/input-group#v0.1.0"
+        "Deepakanandrao/tidycn/dialog#v0.2.0",
+        "Deepakanandrao/tidycn/input-group#v0.2.0"
       ],
       "files": [
         {
@@ -1218,8 +1218,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/label#v0.1.0",
-        "Deepakanandrao/tidycn/separator#v0.1.0"
+        "Deepakanandrao/tidycn/label#v0.2.0",
+        "Deepakanandrao/tidycn/separator#v0.2.0"
       ],
       "files": [
         {
@@ -1316,9 +1316,9 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0",
-        "Deepakanandrao/tidycn/input#v0.1.0",
-        "Deepakanandrao/tidycn/textarea#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0",
+        "Deepakanandrao/tidycn/input#v0.2.0",
+        "Deepakanandrao/tidycn/textarea#v0.2.0"
       ],
       "files": [
         {
@@ -1411,7 +1411,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/separator#v0.1.0"
+        "Deepakanandrao/tidycn/separator#v0.2.0"
       ],
       "files": [
         {
@@ -1575,7 +1575,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/dropdown-menu#v0.1.0"
+        "Deepakanandrao/tidycn/dropdown-menu#v0.2.0"
       ],
       "files": [
         {
@@ -1669,7 +1669,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -1785,7 +1785,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -1891,7 +1891,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -2139,7 +2139,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -2185,13 +2185,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0",
-        "Deepakanandrao/tidycn/input#v0.1.0",
-        "Deepakanandrao/tidycn/separator#v0.1.0",
-        "Deepakanandrao/tidycn/sheet#v0.1.0",
-        "Deepakanandrao/tidycn/skeleton#v0.1.0",
-        "Deepakanandrao/tidycn/tooltip#v0.1.0",
-        "Deepakanandrao/tidycn/use-mobile#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0",
+        "Deepakanandrao/tidycn/input#v0.2.0",
+        "Deepakanandrao/tidycn/separator#v0.2.0",
+        "Deepakanandrao/tidycn/sheet#v0.2.0",
+        "Deepakanandrao/tidycn/skeleton#v0.2.0",
+        "Deepakanandrao/tidycn/tooltip#v0.2.0",
+        "Deepakanandrao/tidycn/use-mobile#v0.2.0"
       ],
       "files": [
         {
@@ -2523,7 +2523,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/button#v0.1.0"
+        "Deepakanandrao/tidycn/button#v0.2.0"
       ],
       "files": [
         {
@@ -2613,7 +2613,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/toggle#v0.1.0"
+        "Deepakanandrao/tidycn/toggle#v0.2.0"
       ],
       "files": [
         {
@@ -2665,7 +2665,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "Deepakanandrao/tidycn/collapsible#v0.1.0"
+        "Deepakanandrao/tidycn/collapsible#v0.2.0"
       ],
       "files": [
         {
