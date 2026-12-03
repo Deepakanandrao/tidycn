@@ -42,6 +42,12 @@
     "shiki": "^3.2.2",
     "sonner": "^2.0.3"
   },
+  "license": "MIT",
+  "pnpm": {
+    "overrides": {
+      "minimatch@<11.0.8": "^11.0.8"
+    }
+  },
   "engines": {
     "node": ">=22.0.0",
     "pnpm": ">=9.0.0"
