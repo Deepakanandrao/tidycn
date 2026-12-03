@@ -2715,8 +2715,8 @@
       "kind": "variant",
       "target": "itemVariants (size=\"xs\")",
       "meaning": "Extra-small compact size for Item (size=\"xs\").",
-      "utilities": "gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0",
-      "utilityCount": 4
+      "utilities": "gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0",
+      "utilityCount": 5
     },
     {
       "component": "item",

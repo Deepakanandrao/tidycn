@@ -458,7 +458,7 @@ Install: `npx shadcn@latest add Deepakanandrao/tidycn/item` · CSS: `registry/st
 | `.tcn-item-muted` | — | `variant` | `itemVariants (variant="muted")` | Muted background surface variant for Item (variant="muted"). | 2 utilities |
 | `.tcn-item-md` | — | `variant` | `itemVariants (size="default")` | Default primary visual style for Item (size="default"). | 3 utilities |
 | `.tcn-item-sm` | — | `variant` | `itemVariants (size="sm")` | Small compact size for Item (size="sm"). | 3 utilities |
-| `.tcn-item-xs` | — | `variant` | `itemVariants (size="xs")` | Extra-small compact size for Item (size="xs"). | 4 utilities |
+| `.tcn-item-xs` | — | `variant` | `itemVariants (size="xs")` | Extra-small compact size for Item (size="xs"). | 5 utilities |
 | `.tcn-item-media` | — | `base` | `itemMediaVariants (base)` | Base structural and interactive styles for Item. | 8 utilities |
 | `.tcn-item-media-default` | — | `variant` | `itemMediaVariants (variant="default")` | Default primary visual style for Item (variant="default"). | 1 utility |
 | `.tcn-item-media-icon` | — | `variant` | `itemMediaVariants (variant="icon")` | Square icon-only sizing for Item (variant="icon"). | 1 utility |
