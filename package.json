@@ -12,6 +12,7 @@
     "sync": "pnpm run sync:fetch && pnpm run sync:transform",
     "sync:all": "pnpm run sync:fetch:all && pnpm run mappings:generate && pnpm run sync:transform",
     "registry:validate": "pnpm dlx shadcn@latest registry validate ./registry.json",
+    "test:install": "node scripts/smoke-install.mjs",
     "playground:dev": "pnpm --filter @tidycn/playground run dev",
     "playground:build": "pnpm --filter @tidycn/playground run build",
     "typecheck": "pnpm -r run typecheck"

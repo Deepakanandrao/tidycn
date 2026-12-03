@@ -44,4 +44,5 @@ pnpm run typecheck           # Typecheck transformer and playground
 pnpm run playground:dev      # Start Vite side-by-side comparison playground
 pnpm run playground:build    # Build playground and verify Tailwind v4 compilation
 pnpm run registry:validate   # Validate root registry.json against shadcn schema
+pnpm run test:install        # Install components into a fresh Vite app and check they are Tidycn's, then build
 ```

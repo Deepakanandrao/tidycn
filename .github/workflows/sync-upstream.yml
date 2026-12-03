@@ -57,6 +57,7 @@ jobs:
           pnpm run typecheck
           pnpm run playground:build
           pnpm run registry:validate
+          pnpm run test:install
 
       - name: Open Pull Request
         if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
@@ -72,5 +73,6 @@ jobs:
             - Verified `pnpm run typecheck`
             - Verified `pnpm run playground:build`
             - Verified `pnpm run registry:validate`
+            - Verified `pnpm run test:install` (fresh Vite app installs Tidycn, not upstream, components)
 
             Review `upstream-snapshot.json` for any drifted hashes or unmapped slot warnings.

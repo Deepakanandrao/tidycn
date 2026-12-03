@@ -666,6 +666,26 @@ async function main(): Promise<void> {
   const combinedCssPath = path.join(stylesOutDir, "tidycn.css");
   await writeFile(combinedCssPath, buildCombinedCss(results), "utf8");
 
+  // Upstream lists dependencies by bare name ("button"), which the shadcn CLI
+  // resolves against upstream shadcn/ui, not this registry. Point every
+  // dependency this registry also publishes at its own GitHub address
+  // ("owner/repo/button") so installing one Tidycn component never pulls in
+  // (or overwrites a Tidycn file with) the upstream version.
+  const githubRepo = mapping.registry.homepage.match(
+    /^https:\/\/github\.com\/([^/]+\/[^/]+?)\/?$/
+  )?.[1];
+  if (!githubRepo) {
+    throw new Error(
+      `mapping.registry.homepage must be a GitHub repository URL, got "${mapping.registry.homepage}"`
+    );
+  }
+  const ownItemNames = new Set<string>([
+    ...results.map((result) => result.name),
+    ...hookItems.map((item) => String(item.name)),
+  ]);
+  const toOwnRegistryDependency = (dep: string) =>
+    ownItemNames.has(dep) ? `${githubRepo}/${dep}` : dep;
+
   // Write root registry.json following shadcn GitHub Registry schema
   const registryItems = [
     ...results.map((result) => {
@@ -677,7 +697,11 @@ async function main(): Promise<void> {
         description: meta.description,
         ...(result.dependencies.length > 0 ? { dependencies: result.dependencies } : {}),
         ...(result.registryDependencies.length > 0
-          ? { registryDependencies: result.registryDependencies }
+          ? {
+              registryDependencies: result.registryDependencies.map(
+                toOwnRegistryDependency
+              ),
+            }
           : {}),
         files: [
           {
