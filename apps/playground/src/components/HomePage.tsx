@@ -13,6 +13,7 @@ import {
 } from "../data/button-sample";
 import { href } from "../hooks/use-hash-route";
 import { BMC_URL, BuyMeACoffeeButton } from "./BuyMeACoffeeButton";
+import { HomeStory } from "./HomeStory";
 import { InstallCommand } from "./InstallCommand";
 
 interface HomePageProps {
@@ -135,6 +136,9 @@ export function HomePage({
           <Stat value={totalLiveDemos} label="Side-by-side demos" />
         </div>
       </section>
+
+      {/* Why it exists, in the maker's words */}
+      <HomeStory />
 
       {/* Statement band */}
       <section className="bg-band text-white">
