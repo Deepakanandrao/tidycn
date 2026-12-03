@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:40:09.505Z",
+  "generatedAt": "2026-12-03T16:13:00.838Z",
   "style": "base-nova",
   "components": {
     "button": {
@@ -1824,7 +1824,7 @@
       }
     },
     "item": {
-      "upstreamHash": "8f9c425d0513d6d38748c186f4fa34017f9dc9ad3211a46fabc520d486f09524",
+      "upstreamHash": "fe3d5114398b8d4b117644d201b7b2c8662cc901f8a3d6ddd17bca01e9360c8d",
       "rules": {
         "cva.itemVariants.base": {
           "selectors": [
@@ -1872,8 +1872,8 @@
           "selectors": [
             ".tcn-item-xs"
           ],
-          "hash": "2107bbd22cc92062ab3aac5d23ec4be10c0c7f408822dc4cadfc760ed84076ff",
-          "drifted": false
+          "hash": "1cfb75891d5e264bd26bc753932eb636699b3eef19e886437ee4920bbb7cd928",
+          "drifted": true
         },
         "cva.itemMediaVariants.base": {
           "selectors": [
