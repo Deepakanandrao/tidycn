@@ -69,6 +69,22 @@ const DERIVED_PROPERTIES = new Set([
   "transform-origin", "perspective-origin",
 ]);
 
+// Base UI measures an open popup in JavaScript and writes the result to these
+// variables. The numbers depend on the frame it measured in, so two renders of
+// the same popup can differ by a fraction of a pixel on a busy machine.
+const MEASURED_VARIABLES = new Set([
+  "--available-width", "--available-height", "--anchor-width", "--anchor-height",
+]);
+const MEASURED_TOLERANCE_PX = 1;
+
+function sameValue(property, upstream, tidy) {
+  if (upstream === tidy) return true;
+  if (!MEASURED_VARIABLES.has(property)) return false;
+  const a = Number.parseFloat(upstream);
+  const b = Number.parseFloat(tidy);
+  return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < MEASURED_TOLERANCE_PX;
+}
+
 async function startServer() {
   const child = spawn("pnpm", ["--filter", "@tidycn/playground", "exec", "vite", "--port", String(PORT), "--strictPort"], {
     cwd: REPO_ROOT,
@@ -277,7 +293,7 @@ function diffSnapshots(upstream, tidy) {
         continue;
       }
       for (const property of Object.keys(left)) {
-        if (left[property] !== right[property]) {
+        if (!sameValue(property, left[property], right[property])) {
           differences.push({ index, element: describe(a), slot: a.slot, pseudo, property, upstream: left[property], tidy: right[property] });
         }
       }
