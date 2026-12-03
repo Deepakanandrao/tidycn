@@ -14,7 +14,13 @@
 // Exits 1 if any difference is not listed in scripts/compare/known-differences.json,
 // or if a component in mapping.json has no demo (unless --allow-missing).
 //
+// It also reports which .tcn-* classes of classes.json appear in a demo. A class
+// no demo renders has not been compared with anything.
+//
 // Uses the installed Google Chrome through playwright-core; nothing is downloaded.
+//
+// Environment: COMPARE_PORT (4610), COMPARE_WORKERS (4), COMPARE_BROWSER_MAX_AGE
+// in ms (12000), COMPARE_DUMP=<file> writes every result as JSON.
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -25,6 +31,10 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const PORT = Number(process.env.COMPARE_PORT ?? 4610);
 const BASE_URL = `http://localhost:${PORT}`;
 const WORKERS = Number(process.env.COMPARE_WORKERS ?? 4);
+// A headless Chrome can exit on its own while a long demo is still running
+// (Chrome 158 on macOS does, 30 seconds after launch, busy or idle). No browser
+// is used for longer than this before a step; a new one takes its place.
+const BROWSER_MAX_AGE_MS = Number(process.env.COMPARE_BROWSER_MAX_AGE ?? 12_000);
 const SNAPSHOT_SOURCE = readFileSync(path.join(REPO_ROOT, "scripts/compare/snapshot.js"), "utf8");
 const KNOWN = JSON.parse(readFileSync(path.join(REPO_ROOT, "scripts/compare/known-differences.json"), "utf8"));
 
@@ -81,6 +91,9 @@ async function settle(page) {
     while (Date.now() < deadline) {
       const running = [];
       for (const animation of document.getAnimations()) {
+        // A scroll-driven animation follows the scroll position, not the clock.
+        // It never finishes by waiting, and its state is the same on both sides.
+        if (animation.timeline && !(animation.timeline instanceof DocumentTimeline)) continue;
         const timing = animation.effect?.getComputedTiming();
         if (timing && timing.iterations === Infinity) {
           animation.pause();
@@ -134,28 +147,61 @@ async function setSyntheticAttributes(page, kind) {
   }, kind);
 }
 
-async function collectSide(page, cdp, demo, side, theme) {
+/** One Chrome with one page. `renew()` swaps it for a new one once it is old. */
+class Session {
+  async open() {
+    this.browser = await chromium.launch({ channel: "chrome", headless: true });
+    this.startedAt = Date.now();
+    const context = await this.browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    this.page = await context.newPage();
+    this.cdp = await context.newCDPSession(this.page);
+    await this.cdp.send("DOM.enable");
+    await this.cdp.send("CSS.enable");
+    return this;
+  }
+
+  /** Returns true when the page is a new, empty one and has to be loaded again. */
+  async renew() {
+    if (this.browser && Date.now() - this.startedAt < BROWSER_MAX_AGE_MS) return false;
+    await this.close();
+    await this.open();
+    return true;
+  }
+
+  async close() {
+    await this.browser?.close().catch(() => {});
+    this.browser = undefined;
+  }
+}
+
+async function collectSide(session, demo, side, theme) {
   const url = `${BASE_URL}/compare.html?demo=${demo}&side=${side}&theme=${theme}`;
   const states = {};
   const load = async () => {
-    await page.goto(url);
-    await page.waitForFunction(() => window.__TIDYCN_READY__ === true);
-    await page.mouse.move(0, 0);
+    await session.renew();
+    await session.page.goto(url);
+    await session.page.waitForFunction(() => window.__TIDYCN_READY__ === true);
+    await session.page.mouse.move(0, 0);
   };
 
   await load();
-  await snapshotWithForcedStates(page, cdp, states, "rest");
+  await snapshotWithForcedStates(session.page, session.cdp, states, "rest");
 
   for (const kind of ["invalid", "disabled"]) {
     await load();
-    await setSyntheticAttributes(page, kind);
-    await settle(page);
-    states[kind] = await page.evaluate(SNAPSHOT_SOURCE);
+    await setSyntheticAttributes(session.page, kind);
+    await settle(session.page);
+    states[kind] = await session.page.evaluate(SNAPSHOT_SOURCE);
   }
 
   await load();
-  const triggerCount = await page.locator(TRIGGER_SELECTOR).count();
+  const triggerCount = await session.page.locator(TRIGGER_SELECTOR).count();
   for (let index = 0; index < triggerCount; index++) {
+    // Every trigger gets a freshly loaded page. Nothing an earlier trigger left
+    // behind (a toast, a later step of a form) reaches this one, and the browser
+    // can be replaced at this point without changing what is compared.
+    if (index > 0) await load();
+    const { page, cdp } = session;
     const trigger = page.locator(TRIGGER_SELECTOR).nth(index);
     const slot = (await trigger.getAttribute("data-slot").catch(() => "")) ?? "";
     try {
@@ -172,14 +218,6 @@ async function collectSide(page, cdp, demo, side, theme) {
       continue;
     }
     await snapshotWithForcedStates(page, cdp, states, `open:${index}`);
-
-    await page.keyboard.press("Escape");
-    await page.mouse.move(0, 0);
-    await settle(page);
-    if ((await trigger.getAttribute("aria-expanded").catch(() => null)) === "true") {
-      await trigger.click({ timeout: 2000 }).catch(() => {});
-      await settle(page);
-    }
   }
   return states;
 }
@@ -230,28 +268,23 @@ function isKnown(component, difference) {
   );
 }
 
-// One browser per demo: a long-lived Chrome dies after a few dozen forced-state
-// passes, and a fresh process keeps one demo's crash from failing the rest.
+// Each demo has its own browsers, so one demo's crash does not fail the rest.
 async function compareDemo(demo) {
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
-  const page = await context.newPage();
-  const cdp = await context.newCDPSession(page);
-  await cdp.send("DOM.enable");
-  await cdp.send("CSS.enable");
-
-  const result = { elements: 0, statesChecked: 0, structural: [], differences: [], known: [] };
+  const session = new Session();
+  const result = { elements: 0, statesChecked: 0, structural: [], differences: [], known: [], classes: [] };
+  const classes = new Set();
   // key -> grouped difference
   const grouped = new Map();
   try {
     for (const theme of themes) {
-      const upstream = await collectSide(page, cdp, demo, "upstream", theme);
-      const tidy = await collectSide(page, cdp, demo, "tidy", theme);
+      const upstream = await collectSide(session, demo, "upstream", theme);
+      const tidy = await collectSide(session, demo, "tidy", theme);
       for (const state of new Set([...Object.keys(upstream), ...Object.keys(tidy)])) {
         const left = upstream[state] ?? [];
         const right = tidy[state] ?? [];
         result.statesChecked++;
         if (state === "rest" && theme === themes[0]) result.elements = left.length;
+        for (const record of right) for (const name of record.classes) classes.add(name);
         const { structural, differences } = diffSnapshots(left, right);
         if (structural) result.structural.push(`${theme}/${state}: ${structural}`);
         const hasDirect = differences.some((d) => !DERIVED_PROPERTIES.has(d.property));
@@ -266,8 +299,9 @@ async function compareDemo(demo) {
       }
     }
   } finally {
-    await browser.close().catch(() => {});
+    await session.close();
   }
+  result.classes = [...classes].sort();
 
   for (const entry of grouped.values()) {
     const known = isKnown(demo, entry);
@@ -303,14 +337,13 @@ async function main() {
   const components = Object.keys(mapping.components).sort();
 
   const server = await startServer();
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
   const results = {};
   let missing = [];
   try {
-    const probe = await browser.newPage();
-    await probe.goto(`${BASE_URL}/compare.html?demo=button&side=tidy&theme=light`);
-    await probe.waitForFunction(() => window.__TIDYCN_READY__ === true);
-    const available = await probe.evaluate(() => window.__TIDYCN_DEMOS__);
+    const probe = await new Session().open();
+    await probe.page.goto(`${BASE_URL}/compare.html?demo=button&side=tidy&theme=light`);
+    await probe.page.waitForFunction(() => window.__TIDYCN_READY__ === true);
+    const available = await probe.page.evaluate(() => window.__TIDYCN_DEMOS__);
     await probe.close();
 
     missing = components.filter((name) => !available.includes(name));
@@ -328,7 +361,7 @@ async function main() {
               results[demo] = await compareDemo(demo);
               break;
             } catch (error) {
-              results[demo] = { elements: 0, statesChecked: 0, structural: [`comparison crashed: ${error.message.split("\n")[0]}`], differences: [], known: [] };
+              results[demo] = { elements: 0, statesChecked: 0, structural: [`comparison crashed: ${error.message.split("\n")[0]}`], differences: [], known: [], classes: [] };
             }
           }
           printResult(demo, results[demo]);
@@ -336,7 +369,6 @@ async function main() {
       })
     );
   } finally {
-    await browser.close();
     server.kill();
   }
 
@@ -356,12 +388,28 @@ async function main() {
   if (failing.length > 0) console.log(`Differences in: ${failing.join(", ")}`);
   if (missing.length > 0) console.log(`No demo for ${missing.length} component(s): ${missing.join(", ")}`);
 
+  // Which generated classes did a demo put on an element, in any state?
+  const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "classes.json"), "utf8"));
+  const rendered = new Set(names.flatMap((name) => results[name].classes));
+  const notRendered = catalog.classes
+    .filter((entry) => !rendered.has(entry.className))
+    .map((entry) => ({ component: entry.component, className: entry.className }));
+  totals.classes = catalog.classes.length;
+  totals.classesRendered = totals.classes - notRendered.length;
+  if (!onlyDemos) {
+    console.log(`${totals.classesRendered}/${totals.classes} classes are on an element in a demo.`);
+    if (notRendered.length > 0 && flag("--verbose")) {
+      for (const entry of notRendered) console.log(`       not rendered: .${entry.className} (${entry.component})`);
+    }
+  }
+
   if (flag("--write-report")) {
     const report = {
       generatedAt: new Date().toISOString(),
       upstreamStyle: mapping.upstream.style,
       themes,
       totals,
+      classesNotRendered: notRendered,
       components: Object.fromEntries(
         names.map((name) => [
           name,

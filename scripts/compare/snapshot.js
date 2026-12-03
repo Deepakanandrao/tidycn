@@ -23,7 +23,9 @@
     for (const node of element.childNodes) {
       if (node.nodeType === Node.TEXT_NODE) text += node.textContent;
     }
-    return text.trim().slice(0, 24);
+    // Base UI toggles an invisible character in live regions so screen readers
+    // announce them again. It is not content, and it comes and goes with timing.
+    return text.replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").trim().slice(0, 24);
   }
 
   const elements = [...document.body.querySelectorAll("*")].filter(
@@ -36,6 +38,8 @@
       tag: element.tagName.toLowerCase(),
       slot: element.getAttribute("data-slot") || "",
       text: ownText(element),
+      // Not compared (upstream has none); used to report which classes a demo renders.
+      classes: [...element.classList].filter((name) => name.startsWith("tcn-")),
       styles: { "": readStyles(element, "") },
     };
     for (const pseudo of ["::before", "::after"]) {
