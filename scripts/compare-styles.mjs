@@ -212,23 +212,39 @@ async function collectSide(session, demo, side, theme) {
     // behind (a toast, a later step of a form) reaches this one, and the browser
     // can be replaced at this point without changing what is compared.
     if (index > 0) await load();
-    const { page, cdp } = session;
-    const trigger = page.locator(TRIGGER_SELECTOR).nth(index);
-    const slot = (await trigger.getAttribute("data-slot").catch(() => "")) ?? "";
-    try {
-      if (/^(tooltip|hover-card)-trigger$/.test(slot)) {
-        await trigger.hover({ timeout: 2000 });
-        await page.waitForTimeout(900);
-      } else if (slot === "context-menu-trigger") {
-        await trigger.click({ button: "right", timeout: 2000 });
-      } else {
-        await trigger.click({ timeout: 2000 });
+    // A trigger that is hidden or disabled cannot be opened on either side and
+    // is recorded as empty. One that could be opened but did not respond in
+    // time, as happens on a busy CI runner, gets a fresh page and more time, so
+    // a slow click on one side is not reported as a popup that is missing.
+    let opened = false;
+    for (const timeout of [2000, 10_000]) {
+      const trigger = session.page.locator(TRIGGER_SELECTOR).nth(index);
+      const slot = (await trigger.getAttribute("data-slot").catch(() => "")) ?? "";
+      try {
+        if (/^(tooltip|hover-card)-trigger$/.test(slot)) {
+          await trigger.hover({ timeout });
+          await session.page.waitForTimeout(900);
+        } else if (slot === "context-menu-trigger") {
+          await trigger.click({ button: "right", timeout });
+        } else {
+          await trigger.click({ timeout });
+        }
+        opened = true;
+        break;
+      } catch {
+        const usable =
+          (await trigger.isVisible().catch(() => false)) &&
+          (await trigger.isEnabled().catch(() => false));
+        if (!usable) break;
+        await load();
       }
-    } catch {
+    }
+    if (!opened) {
+      if (flag("--verbose")) console.log(`       ${demo} ${side} ${theme}: trigger ${index} did not open`);
       states[`open:${index}`] = [];
       continue;
     }
-    await snapshotWithForcedStates(page, cdp, states, `open:${index}`);
+    await snapshotWithForcedStates(session.page, session.cdp, states, `open:${index}`);
   }
   return states;
 }
