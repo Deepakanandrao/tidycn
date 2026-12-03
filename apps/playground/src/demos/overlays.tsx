@@ -158,7 +158,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
         <TidyAlert>
           <AlertCircleIcon />
           <TidyAlertTitle>Heads up!</TidyAlertTitle>
-          <TidyAlertDescription>TidyCN alert banner.</TidyAlertDescription>
+          <TidyAlertDescription>Tidycn alert banner.</TidyAlertDescription>
         </TidyAlert>
         <TidyAlert variant="destructive">
           <AlertCircleIcon />
@@ -193,10 +193,10 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           <TidyTabsTrigger value="password">Password</TidyTabsTrigger>
         </TidyTabsList>
         <TidyTabsContent value="account" className="pt-2">
-          TidyCN account settings panel.
+          Tidycn account settings panel.
         </TidyTabsContent>
         <TidyTabsContent value="password" className="pt-2">
-          TidyCN password settings panel.
+          Tidycn password settings panel.
         </TidyTabsContent>
       </TidyTabs>
     ),
@@ -224,11 +224,11 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
     renderTidy: () => (
       <TidyDialog>
         <TidyDialogTrigger render={<TidyButton variant="outline" />}>
-          Open TidyCN Dialog
+          Open Tidycn Dialog
         </TidyDialogTrigger>
         <TidyDialogContent>
           <TidyDialogHeader>
-            <TidyDialogTitle>TidyCN Dialog</TidyDialogTitle>
+            <TidyDialogTitle>Tidycn Dialog</TidyDialogTitle>
             <TidyDialogDescription>
               Rendered with .tcn-modal-* classes and Base UI primitives.
             </TidyDialogDescription>
@@ -301,11 +301,11 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
     renderTidy: () => (
       <TidySheet>
         <TidySheetTrigger render={<TidyButton variant="outline" />}>
-          Open TidyCN Sheet
+          Open Tidycn Sheet
         </TidySheetTrigger>
         <TidySheetContent>
           <TidySheetHeader>
-            <TidySheetTitle>TidyCN Sheet</TidySheetTitle>
+            <TidySheetTitle>Tidycn Sheet</TidySheetTitle>
             <TidySheetDescription>
               Styled via .tcn-offcanvas (.tcn-sheet-content alias).
             </TidySheetDescription>
@@ -369,7 +369,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           <TidyTooltipTrigger render={<TidyButton variant="outline" />}>
             Hover for Tooltip
           </TidyTooltipTrigger>
-          <TidyTooltipContent>TidyCN .tcn-tooltip</TidyTooltipContent>
+          <TidyTooltipContent>Tidycn .tcn-tooltip</TidyTooltipContent>
         </TidyTooltip>
       </TidyTooltipProvider>
     ),
@@ -394,7 +394,7 @@ export const OVERLAY_DEMOS: ComponentDemo[] = [
           @tidycn
         </TidyHoverCardTrigger>
         <TidyHoverCardContent>
-          TidyCN HoverCard preview (.tcn-hover-card-content).
+          Tidycn HoverCard preview (.tcn-hover-card-content).
         </TidyHoverCardContent>
       </TidyHoverCard>
     ),

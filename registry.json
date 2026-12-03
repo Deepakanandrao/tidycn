@@ -2680,8 +2680,8 @@
     {
       "name": "tidycn-styles",
       "type": "registry:style",
-      "title": "TidyCN Full Stylesheet",
-      "description": "Optional combined Tailwind v4 @layer components bundle for all TidyCN components.",
+      "title": "Tidycn Full Stylesheet",
+      "description": "Optional combined Tailwind v4 @layer components bundle for all Tidycn components.",
       "files": [],
       "css": {
         "@layer components": {

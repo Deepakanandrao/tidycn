@@ -1,4 +1,4 @@
-# TidyCN Requirements
+# Tidycn Requirements
 
 ## 1. Goal
 
@@ -57,5 +57,5 @@ All code transformations must run through `ts-morph` driven by a version-control
 
 - Validate `registry.json` via `pnpm dlx shadcn@latest registry validate`.
 - Typecheck all packages and `apps/playground` via `tsc --noEmit`.
-- Visually compare upstream Base UI components against TidyCN components side-by-side in `apps/playground`, including utility override tests (for example, `<Button className="bg-blue-600 hover:bg-blue-700">`).
+- Visually compare upstream Base UI components against Tidycn components side-by-side in `apps/playground`, including utility override tests (for example, `<Button className="bg-blue-600 hover:bg-blue-700">`).
 - Document in `README.md` that users should override styles via React props (`variant`, `size`), Tailwind utilities, or CSS variables—not by stacking conflicting `.tcn-*` variant classes.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
-  "title": "TidyCN Mapping Configuration",
+  "title": "Tidycn Mapping Configuration",
   "type": "object",
   "required": ["upstream", "prefix", "registry", "components"],
   "properties": {

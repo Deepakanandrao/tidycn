@@ -1,4 +1,4 @@
-# TidyCN Class Reference
+# Tidycn Class Reference
 
 Auto-generated reference of all **427** `.tcn-*` component classes and **50** Bootstrap/shadcn aliases across **64** Base UI components (upstream style: `base-nova`).
 

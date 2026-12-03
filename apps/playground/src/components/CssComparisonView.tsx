@@ -171,10 +171,10 @@ export function CssComparisonView({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* Left Pane: Generated TidyCN CSS */}
+        {/* Left Pane: Generated Tidycn CSS */}
         <div className="border-b lg:border-b-0 lg:border-r border-border/60 min-w-0">
           <div className="border-b bg-muted/20 px-3 py-1.5 text-xs font-semibold text-muted-foreground flex items-center justify-between">
-            <span>TidyCN CSS (@layer components)</span>
+            <span>Tidycn CSS (@layer components)</span>
             <span className="font-mono font-normal">css</span>
           </div>
           <div className="max-h-[560px] overflow-auto font-mono text-xs leading-5 py-1">

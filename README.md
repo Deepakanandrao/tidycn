@@ -1,8 +1,8 @@
-# TidyCN
+# Tidycn
 
 A self-updating, Bootstrap-styled **shadcn/ui GitHub Registry** targeting **Base UI** (`@base-ui/react`) and **Tailwind CSS v4**.
 
-TidyCN transforms upstream `shadcn/ui` Base UI components via `ts-morph` AST transforms, replacing long utility strings in JSX with concise `.tcn-*` component classes inside `@layer components`.
+Tidycn transforms upstream `shadcn/ui` Base UI components via `ts-morph` AST transforms, replacing long utility strings in JSX with concise `.tcn-*` component classes inside `@layer components`.
 
 ## Install Components from GitHub
 
@@ -16,7 +16,7 @@ Each item injects only its own component CSS rules into your Tailwind v4 stylesh
 
 ## Class Naming, Aliases & Reference
 
-All generated classes use the `tcn-` prefix to prevent collisions with third-party stylesheets. Where Bootstrap and shadcn use different names, TidyCN emits the shadcn-aligned class in JSX and defines both selectors in CSS:
+All generated classes use the `tcn-` prefix to prevent collisions with third-party stylesheets. Where Bootstrap and shadcn use different names, Tidycn emits the shadcn-aligned class in JSX and defines both selectors in CSS:
 
 - `variant="destructive"` -> `.tcn-btn-destructive, .tcn-btn-danger`
 - `CardContent` -> `.tcn-card-body, .tcn-card-content`

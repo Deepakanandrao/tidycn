@@ -1,239 +1,326 @@
-import { CheckIcon, CopyIcon } from "lucide-react";
-import { useState } from "react";
-import { Button } from "../../../../registry/ui/button";
+import {
+  LayersIcon,
+  PaletteIcon,
+  ShieldCheckIcon,
+  SlidersHorizontalIcon,
+  TagIcon,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { href } from "../hooks/use-hash-route";
 import { BMC_URL, BuyMeACoffeeButton } from "./BuyMeACoffeeButton";
+import { InstallCommand } from "./InstallCommand";
 
 interface HomePageProps {
   totalComponents: number;
   totalLiveDemos: number;
   totalClasses: number;
   totalAliases: number;
-  onOpenGallery: () => void;
-  onOpenInspector: (component?: string) => void;
-  onOpenClasses: () => void;
 }
 
 const QUICK_INSTALL_CMD = "npx shadcn@latest add Deepakanandrao/tidycn/button";
+
+const NORMAL_USAGE_SNIPPET = `import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+
+export function DeleteAccount() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Delete account</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Input placeholder="Type DELETE to confirm" />
+      </CardContent>
+      <CardFooter>
+        <Button variant="destructive">Delete</Button>
+      </CardFooter>
+    </Card>
+  )
+}`;
+
+function Stat({ value, label }: { value: number; label: string }) {
+  return (
+    <div className="space-y-1">
+      <div className="font-mono text-title font-bold text-ink">{value}</div>
+      <div className="text-body font-normal text-ink-muted">{label}</div>
+    </div>
+  );
+}
+
+function SectionHeading({
+  title,
+  lead,
+  onDark = false,
+}: {
+  title: ReactNode;
+  lead?: ReactNode;
+  onDark?: boolean;
+}) {
+  return (
+    <div className="max-w-3xl space-y-4">
+      <h2 className={`text-title font-bold ${onDark ? "text-white" : "text-ink"}`}>{title}</h2>
+      {lead && (
+        <p className={`max-w-[60ch] text-body font-normal ${onDark ? "text-band-muted" : "text-ink-body"}`}>
+          {lead}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function FeatureCard({
+  icon,
+  title,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="site-card-on-alt space-y-4">
+      <div className="inline-flex size-12 items-center justify-center rounded-md bg-surface-alt text-brand-strong">
+        {icon}
+      </div>
+      <h3 className="text-heading font-semibold text-ink">{title}</h3>
+      <p className="text-body font-normal text-ink-muted">{children}</p>
+    </div>
+  );
+}
 
 export function HomePage({
   totalComponents,
   totalLiveDemos,
   totalClasses,
   totalAliases,
-  onOpenGallery,
-  onOpenInspector,
-  onOpenClasses,
 }: HomePageProps) {
-  const [copied, setCopied] = useState(false);
-
-  const copyInstall = () => {
-    navigator.clipboard?.writeText(QUICK_INSTALL_CMD);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-
   return (
-    <div className="space-y-10 max-w-4xl">
-      {/* Intro & Quick Start */}
-      <section className="space-y-4 border-b pb-8">
-        <p className="text-xs font-bold text-muted-foreground">
-          {totalComponents} Base UI components · {totalClasses} .tcn-* classes ·{" "}
-          {totalAliases} Bootstrap aliases · Tailwind CSS v4
-        </p>
-
-        <h2 className="text-xl font-bold tracking-tight">
-          Clean, Bootstrap-styled shadcn/ui Base UI components without utility clutter in JSX.
-        </h2>
-
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          TidyCN is a self-updating GitHub Registry for <strong className="text-foreground">shadcn/ui Base UI</strong>{" "}
-          (<code className="text-xs font-mono font-bold text-foreground">@base-ui/react</code>). It
-          keeps every upstream primitive, prop type, and accessibility attribute intact while
-          replacing long multi-line Tailwind strings in JSX with short, predictable{" "}
-          <code className="text-xs font-mono font-bold text-foreground">.tcn-*</code> classes
-          inside Tailwind CSS v4 <code className="text-xs font-mono font-bold text-foreground">@layer components</code>.
-        </p>
-
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2 text-xs font-mono w-fit max-w-full">
-          <span className="truncate">{QUICK_INSTALL_CMD}</span>
-          <Button
-            size="icon-xs"
-            variant="ghost"
-            aria-label="Copy install command"
-            onClick={copyInstall}
-          >
-            {copied ? <CheckIcon /> : <CopyIcon />}
-          </Button>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <Button size="sm" onClick={onOpenGallery}>
-            Browse Live Gallery ({totalLiveDemos})
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => onOpenInspector("button")}>
-            Inspect JSX &amp; CSS Diffs ({totalComponents})
-          </Button>
-          <Button size="sm" variant="outline" onClick={onOpenClasses}>
-            Explore Class Reference ({totalClasses})
-          </Button>
-        </div>
-      </section>
-
-      {/* Why TidyCN Exists */}
-      <section className="space-y-3">
-        <h3 className="text-sm font-bold">Why TidyCN Exists</h3>
-
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          Modern <strong className="text-foreground">shadcn/ui</strong> components give you full
-          code ownership, but reading and maintaining components stuffed with 30 to 60 inline
-          Tailwind utilities per element turns JSX into visual noise. Wrapping everything in a
-          closed npm package solves readability at the cost of losing shadcn&apos;s copy-and-own
-          model.
-        </p>
-
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          TidyCN gives you both. Every component stays plain TypeScript in your repository,
-          installed directly from GitHub with the standard{" "}
-          <code className="text-xs font-mono font-bold text-foreground">shadcn</code> CLI. Visual
-          utilities move into per-component{" "}
-          <code className="text-xs font-mono font-bold text-foreground">@layer components</code>{" "}
-          rules with Bootstrap-familiar names and aliases (for example,{" "}
-          <code className="text-xs font-mono font-bold text-foreground">.tcn-btn-destructive</code>{" "}
-          and{" "}
-          <code className="text-xs font-mono font-bold text-foreground">.tcn-btn-danger</code>,{" "}
-          <code className="text-xs font-mono font-bold text-foreground">.tcn-form-control</code>,{" "}
-          <code className="text-xs font-mono font-bold text-foreground">.tcn-modal-content</code>
-          ). Because every rule sits in{" "}
-          <code className="text-xs font-mono font-bold text-foreground">@layer components</code>,
-          any Tailwind utility you pass through{" "}
-          <code className="text-xs font-mono font-bold text-foreground">className</code> wins
-          cleanly without{" "}
-          <code className="text-xs font-mono font-bold text-foreground">!important</code>.
-        </p>
-
-        <div className="grid gap-4 md:grid-cols-2 pt-2">
-          <div className="rounded-lg border p-4 space-y-1.5">
-            <h4 className="text-xs font-bold text-foreground">Zero Logic Drift</h4>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Base UI primitives, exported{" "}
-              <code className="font-mono font-bold text-foreground">*Variants</code> helpers,{" "}
-              <code className="font-mono font-bold text-foreground">data-slot</code> attributes, and
-              TypeScript prop interfaces remain identical to upstream.
+    <div>
+      {/* Hero */}
+      <section className="bg-surface">
+        <div className="site-container py-16 md:py-24 lg:py-band">
+          <div className="max-w-3xl space-y-6">
+            <h1 className="text-title font-bold text-ink">
+              Bootstrap-style classes for shadcn/ui Base UI
+            </h1>
+            <p className="max-w-[58ch] text-body font-normal text-ink-body">
+              TidyCN transforms upstream shadcn/ui Base UI components with{" "}
+              <code className="site-code">ts-morph</code>, moving long Tailwind utility strings into{" "}
+              <code className="site-code">@layer components</code> as short{" "}
+              <code className="site-code">.tcn-*</code> classes. A daily GitHub Actions workflow
+              keeps the registry up to date with upstream.
             </p>
-          </div>
-
-          <div className="rounded-lg border p-4 space-y-1.5">
-            <h4 className="text-xs font-bold text-foreground">Per-Component CSS Injection</h4>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Installing <code className="font-mono font-bold text-foreground">button</code> injects
-              only button rules into your Tailwind v4 stylesheet—no unused CSS and no missing
-              optional plugin tokens.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* How Automatic Updates Work */}
-      <section className="space-y-3">
-        <h3 className="text-sm font-bold">How It Updates Automatically</h3>
-
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          TidyCN never relies on fragile regexes or manual copy-pasting. A scheduled GitHub Actions
-          workflow (<code className="text-xs font-mono font-bold text-foreground">sync-upstream.yml</code>)
-          runs daily to keep all {totalComponents} Base UI components synchronized with upstream{" "}
-          <code className="text-xs font-mono font-bold text-foreground">shadcn-ui/ui</code>:
-        </p>
-
-        <ol className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground leading-relaxed">
-          <li>
-            <strong className="text-foreground">Upstream SHA check:</strong> Compares the latest{" "}
-            <code className="text-xs font-mono font-bold text-foreground">shadcn-ui/ui</code>{" "}
-            <code className="text-xs font-mono font-bold text-foreground">main</code> commit against{" "}
-            <code className="text-xs font-mono font-bold text-foreground">.upstream-sha</code> and
-            exits immediately when nothing changed.
-          </li>
-          <li>
-            <strong className="text-foreground">Deterministic AST transform:</strong> Uses{" "}
-            <code className="text-xs font-mono font-bold text-foreground">ts-morph</code> and{" "}
-            <code className="text-xs font-mono font-bold text-foreground">mapping.json</code> to
-            extract <code className="text-xs font-mono font-bold text-foreground">cva()</code> and{" "}
-            <code className="text-xs font-mono font-bold text-foreground">data-slot</code> utilities
-            while preserving Tailwind v4 marker tokens (
-            <code className="text-xs font-mono font-bold text-foreground">group/*</code>,{" "}
-            <code className="text-xs font-mono font-bold text-foreground">peer/*</code>,{" "}
-            <code className="text-xs font-mono font-bold text-foreground">@container/*</code>) in
-            JSX.
-          </li>
-          <li>
-            <strong className="text-foreground">Hash-based drift detection:</strong> Tracks SHA-256
-            hashes of every upstream utility string so styling updates refresh the generated CSS
-            automatically without renaming your{" "}
-            <code className="text-xs font-mono font-bold text-foreground">.tcn-*</code> classes.
-          </li>
-          <li>
-            <strong className="text-foreground">Docs &amp; validation gates:</strong> Regenerates{" "}
-            <code className="text-xs font-mono font-bold text-foreground">registry.json</code>,{" "}
-            <code className="text-xs font-mono font-bold text-foreground">CLASSES.md</code>, and{" "}
-            <code className="text-xs font-mono font-bold text-foreground">classes.json</code>, runs{" "}
-            <code className="text-xs font-mono font-bold text-foreground">tsc --noEmit</code>,
-            compiles all CSS rules with Vite + Tailwind CSS v4, validates the registry with{" "}
-            <code className="text-xs font-mono font-bold text-foreground">
-              shadcn registry validate
-            </code>
-            , and opens a pull request with the exact diff.
-          </li>
-        </ol>
-      </section>
-
-      {/* Sponsor & Buy Me a Coffee */}
-      <section className="space-y-4 rounded-lg border bg-card p-6">
-        <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-          <div className="space-y-3">
-            <h3 className="text-sm font-bold">Sponsor TidyCN or Buy Me a Coffee</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              TidyCN is free, open source, and sponsored by{" "}
-              <a
-                href="https://arktiscode.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-foreground underline underline-offset-4 hover:opacity-80"
-              >
-                Arktis (arktiscode.com)
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a href={href.docs()} className="site-btn-primary">
+                Get started
               </a>
-              . If TidyCN saves you time reading JSX or keeps your Base UI design system cleaner,
-              consider sponsoring ongoing maintenance or buying me a coffee to support new
-              components, visual checks, and automated upstream updates.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <BuyMeACoffeeButton />
-              <a
-                href={BMC_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-mono text-muted-foreground hover:text-foreground underline underline-offset-2"
-              >
-                buymeacoffee.com/huesion
+              <a href={href.components()} className="site-btn-secondary">
+                Browse components
               </a>
             </div>
+            <InstallCommand command={QUICK_INSTALL_CMD} className="max-w-2xl" />
           </div>
+        </div>
+      </section>
 
-          <div className="flex flex-col items-center gap-1.5">
+      {/* Stats strip */}
+      <section className="bg-surface-alt">
+        <div className="site-container grid grid-cols-2 gap-8 py-12 md:grid-cols-4">
+          <Stat value={totalComponents} label="Base UI components" />
+          <Stat value={totalClasses} label=".tcn-* classes" />
+          <Stat value={totalAliases} label="Bootstrap aliases" />
+          <Stat value={totalLiveDemos} label="Side-by-side demos" />
+        </div>
+      </section>
+
+      {/* Statement band */}
+      <section className="bg-band text-white">
+        <div className="site-container grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-section">
+          <div className="space-y-6">
+            <SectionHeading
+              onDark
+              title="Keep code ownership without 50 utilities per element"
+              lead="With shadcn/ui you own the component source, but JSX packed with dozens of Tailwind classes per element gets noisy fast. Moving components into an npm package cleans up the markup at the cost of direct source control. TidyCN keeps plain TypeScript files in your repo and moves the visual rules into per-component CSS."
+            />
+            <a href={href.docs("why-tidycn")} className="site-btn-primary">
+              Read why it exists
+            </a>
+          </div>
+          <div className="overflow-x-auto rounded-lg bg-band-raised p-6">
+            <pre className="font-mono text-body leading-relaxed text-white">
+              <code>{NORMAL_USAGE_SNIPPET}</code>
+            </pre>
+          </div>
+        </div>
+      </section>
+
+      {/* Explore */}
+      <section className="bg-surface">
+        <div className="site-container space-y-12 py-16 md:py-section">
+          <SectionHeading
+            title="Browse the registry"
+            lead="Open any component to compare the live Base UI output, inspect its classes, and read the JSX diff against upstream."
+          />
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                to: href.components(),
+                title: "Components",
+                desc: `${totalComponents} Base UI components with install commands, class tables, JSX diffs, and generated CSS.`,
+                icon: <LayersIcon className="size-6" />,
+              },
+              {
+                to: href.gallery(),
+                title: "Gallery",
+                desc: `${totalLiveDemos} interactive demos showing upstream Base UI next to TidyCN with the same tokens and props.`,
+                icon: <PaletteIcon className="size-6" />,
+              },
+              {
+                to: href.classes(),
+                title: "Classes",
+                desc: `Search all ${totalClasses} .tcn-* classes and ${totalAliases} Bootstrap aliases, also exported to CLASSES.md and classes.json.`,
+                icon: <TagIcon className="size-6" />,
+              },
+            ].map((card) => (
+              <a key={card.title} href={card.to} className="site-card-link group flex flex-col gap-4">
+                <div className="inline-flex size-12 items-center justify-center rounded-md bg-brand-soft text-brand-strong">
+                  {card.icon}
+                </div>
+                <h3 className="text-heading font-semibold text-ink">{card.title}</h3>
+                <p className="flex-1 text-body font-normal text-ink-muted">{card.desc}</p>
+                <span className="site-link mt-2">
+                  View {card.title.toLowerCase()}
+                  <span className="site-link-chevron">›</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why */}
+      <section className="bg-surface-alt">
+        <div className="site-container space-y-12 py-16 md:py-section">
+          <SectionHeading
+            title="What stays the same and what moves"
+            lead="You install components with the standard shadcn CLI and keep plain TypeScript files in your repository."
+          />
+          <div className="grid gap-6 md:grid-cols-2">
+            <FeatureCard icon={<ShieldCheckIcon className="size-6" />} title="Zero logic drift">
+              Base UI primitives, exported <code className="site-code">*Variants</code> helpers,{" "}
+              <code className="site-code">data-slot</code> attributes, and TypeScript prop
+              interfaces match upstream.
+            </FeatureCard>
+            <FeatureCard icon={<LayersIcon className="size-6" />} title="Per-component CSS">
+              Installing <code className="site-code">button</code> adds only the button rules to
+              your Tailwind v4 stylesheet.
+            </FeatureCard>
+            <FeatureCard icon={<TagIcon className="size-6" />} title="Bootstrap aliases">
+              <code className="site-code">.tcn-btn-danger</code>,{" "}
+              <code className="site-code">.tcn-form-control</code>, and{" "}
+              <code className="site-code">.tcn-modal-content</code> work alongside the shadcn
+              names. Where Bootstrap and shadcn differ, both selectors are defined.
+            </FeatureCard>
+            <FeatureCard
+              icon={<SlidersHorizontalIcon className="size-6" />}
+              title="Standard Tailwind overrides"
+            >
+              Every rule lives in <code className="site-code">@layer components</code>, so Tailwind
+              utilities passed through <code className="site-code">className</code> take precedence
+              without <code className="site-code">!important</code>.
+            </FeatureCard>
+          </div>
+        </div>
+      </section>
+
+      {/* How it syncs */}
+      <section className="bg-surface">
+        <div className="site-container grid gap-12 py-16 md:py-section lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+          <div className="space-y-6">
+            <SectionHeading
+              title="Daily upstream sync"
+              lead="A scheduled GitHub Actions workflow checks shadcn-ui/ui every day and opens a pull request when upstream components change."
+            />
+            <a href={href.docs("how-sync-works")} className="site-link">
+              How the sync works
+              <span className="site-link-chevron">›</span>
+            </a>
+          </div>
+          <ol className="space-y-8">
+            {[
+              {
+                title: "Check upstream commit",
+                body: "Compares the latest shadcn-ui/ui main commit against .upstream-sha and exits early if nothing changed.",
+              },
+              {
+                title: "Run AST transform",
+                body: "Uses ts-morph and mapping.json to extract cva() and data-slot utilities while leaving Tailwind v4 marker classes (group/*, peer/*, @container/*) in JSX.",
+              },
+              {
+                title: "Track style hashes",
+                body: "Hashes each upstream utility string with SHA-256 so style changes update the generated CSS while keeping existing .tcn-* names stable.",
+              },
+              {
+                title: "Verify and open a PR",
+                body: "Regenerates registry.json, CLASSES.md, and classes.json, runs tsc --noEmit, compiles with Tailwind v4, validates the registry, and opens a pull request.",
+              },
+            ].map((step, i) => (
+              <li key={step.title} className="grid gap-4 sm:grid-cols-[3rem_1fr]">
+                <span className="font-mono text-heading font-semibold text-brand-strong">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="space-y-1.5">
+                  <h3 className="text-heading font-semibold text-ink">{step.title}</h3>
+                  <p className="text-body font-normal text-ink-muted">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Sponsor */}
+      <section className="bg-surface-alt">
+        <div className="site-container py-16 md:py-section">
+          <div className="site-card-on-alt grid gap-8 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+            <div className="space-y-4">
+              <h2 className="text-title font-bold text-ink">Sponsor Tidycn</h2>
+              <p className="max-w-[60ch] text-body font-normal text-ink-body">
+                TidyCN is free, open source, and sponsored by{" "}
+                <a
+                  href="https://arktiscode.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-ink underline underline-offset-4 hover:text-brand"
+                >
+                  Arktis
+                </a>
+                . If it saves you time working with Base UI components, consider supporting ongoing
+                maintenance, visual checks, and upstream updates.
+              </p>
+              <div className="pt-1">
+                <BuyMeACoffeeButton />
+              </div>
+            </div>
             <a
               href={BMC_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="block rounded-lg border bg-white p-2 shadow-xs hover:opacity-95 transition-opacity"
               aria-label="Scan QR code to support TidyCN on Buy Me a Coffee"
+              className="flex flex-col items-center gap-2 justify-self-start md:justify-self-end"
             >
-              <img
-                src="/bmc-qr.svg"
-                alt="Buy Me a Coffee QR code for huesion"
-                width={124}
-                height={124}
-                className="size-[124px] block"
-              />
+              <span className="block rounded-md bg-white p-2">
+                <img
+                  src="/bmc-qr.svg"
+                  alt="Buy Me a Coffee QR code for huesion"
+                  width={124}
+                  height={124}
+                  className="block size-[124px]"
+                />
+              </span>
+              <span className="text-body font-normal text-ink-muted">Scan to buy a coffee</span>
             </a>
-            <span className="text-xs text-muted-foreground">Scan to buy a coffee</span>
           </div>
         </div>
       </section>

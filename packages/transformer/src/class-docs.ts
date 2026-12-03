@@ -293,7 +293,7 @@ export function renderClassesMarkdown(
   catalog: ClassCatalog
 ): string {
   const lines: string[] = [
-    "# TidyCN Class Reference",
+    "# Tidycn Class Reference",
     "",
     `Auto-generated reference of all **${catalog.totalClasses}** \`.${catalog.prefix}-*\` component classes and **${catalog.totalAliases}** Bootstrap/shadcn aliases across **${catalog.totalComponents}** Base UI components (upstream style: \`${catalog.style}\`).`,
     "",

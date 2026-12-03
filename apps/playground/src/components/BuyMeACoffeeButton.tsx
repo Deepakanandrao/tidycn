@@ -1,24 +1,18 @@
-interface BuyMeACoffeeButtonProps {
-  compact?: boolean;
-}
-
 export const BMC_URL = "https://www.buymeacoffee.com/huesion";
 
-export function BuyMeACoffeeButton({ compact = false }: BuyMeACoffeeButtonProps) {
+export function BuyMeACoffeeButton() {
   return (
     <a
       href={BMC_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 rounded-lg border border-black bg-[#5F7FFF] text-white font-semibold transition-opacity hover:opacity-90 ${
-        compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"
-      }`}
+      className="inline-flex items-center gap-2 rounded-[4px] border border-black bg-[#5F7FFF] px-4 py-2.5 text-body font-semibold text-white transition-opacity hover:opacity-90"
     >
       <svg
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
-        className={compact ? "size-4 shrink-0" : "size-5 shrink-0"}
+        className="size-5 shrink-0"
       >
         <path
           d="M5.5 7.5h13l-1.2 11a2.5 2.5 0 0 1-2.5 2.2H9.2a2.5 2.5 0 0 1-2.5-2.2l-1.2-11Z"
