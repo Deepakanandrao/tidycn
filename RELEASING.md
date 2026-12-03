@@ -10,11 +10,13 @@
 
 Nothing is committed to `main` directly. It only moves forward to a commit on `dev` that passed every check, so merging a pull request or a sync into `dev` does not change what users install.
 
-## Who can update main
+## Who can update main and dev
 
-A ruleset on GitHub named "main: releases only" blocks updates, force pushes and deletion of `main`. The only bypass is the repository admin role, which the owner holds. A pull request cannot be merged into `main` by anyone else, and the token GitHub gives a workflow cannot push to it.
+Two rulesets on GitHub guard the branches. Both are under Settings, Rules, Rulesets, and the only bypass in both is the repository admin role, which the owner holds.
 
-The ruleset is under Settings, Rules, Rulesets.
+"main: releases only" blocks updates, force pushes and deletion of `main`. A pull request cannot be merged into `main` by anyone else, and the token GitHub gives a workflow cannot push to it.
+
+"dev: pull requests with approval" blocks direct pushes, force pushes and deletion of `dev`. A change reaches `dev` through a pull request with one approval from someone who has write access to the repository, and a new commit on the pull request cancels earlier approvals. The daily sync opens a pull request, so it needs that approval too. The owner can still push to `dev` directly, and the release push relies on that.
 
 ## Dependencies are pinned to the release
 
