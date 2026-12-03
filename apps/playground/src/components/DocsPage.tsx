@@ -22,7 +22,7 @@ const DOCS: DocEntry[] = [
   {
     slug: "getting-started",
     title: "Getting started",
-    lead: "Install any TidyCN component directly from GitHub with the standard shadcn CLI.",
+    lead: "Install any Tidycn component directly from GitHub with the standard shadcn CLI.",
     render: ({ totalComponents }) => (
       <>
         <h2>Prerequisites</h2>
@@ -73,7 +73,7 @@ export function Save() {
   },
   {
     slug: "why-tidycn",
-    title: "Why TidyCN exists",
+    title: "Why Tidycn exists",
     lead: "Keep plain TypeScript components in your repository while moving long utility strings into component CSS.",
     render: () => (
       <>
@@ -84,7 +84,7 @@ export function Save() {
           source files in your own codebase.
         </p>
         <p>
-          TidyCN keeps the copy-and-own workflow. You install plain TypeScript files with the
+          Tidycn keeps the copy-and-own workflow. You install plain TypeScript files with the
           standard <code>shadcn</code> CLI, and the styling moves into per-component{" "}
           <code>@layer components</code> rules with short <code>.tcn-*</code> names and Bootstrap
           aliases. Because those rules stay in <code>@layer components</code>, standard Tailwind
@@ -132,7 +132,7 @@ export function Save() {
         <h2>Naming</h2>
         <p>
           All generated classes start with <code>tcn-</code> to avoid colliding with third-party
-          stylesheets. When Bootstrap and shadcn use different names, TidyCN emits the
+          stylesheets. When Bootstrap and shadcn use different names, Tidycn emits the
           shadcn-aligned class in JSX and defines both selectors in CSS:
         </p>
         <ul>

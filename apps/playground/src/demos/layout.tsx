@@ -172,7 +172,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
     renderTidy: () => (
       <TidyCard>
         <TidyCardHeader>
-          <TidyCardTitle>TidyCN Card</TidyCardTitle>
+          <TidyCardTitle>Tidycn Card</TidyCardTitle>
           <TidyCardDescription>Default spacing with action slot.</TidyCardDescription>
           <TidyCardAction>
             <TidyButton size="xs" variant="outline">
@@ -253,7 +253,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
           <ChevronDownIcon />
         </TidyCollapsibleTrigger>
         <TidyCollapsibleContent className="rounded-lg border p-3 text-sm">
-          TidyCN collapsible panel content.
+          Tidycn collapsible panel content.
         </TidyCollapsibleContent>
       </TidyCollapsible>
     ),
@@ -413,7 +413,7 @@ export const LAYOUT_DEMOS: ComponentDemo[] = [
       <TidyScrollArea className="h-28 rounded-lg border p-3 text-sm">
         {Array.from({ length: 8 }, (_, i) => (
           <div key={i} className="py-1 border-b last:border-b-0">
-            TidyCN scrollable row #{i + 1}
+            Tidycn scrollable row #{i + 1}
           </div>
         ))}
       </TidyScrollArea>

@@ -230,7 +230,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
     renderTidy: () => (
       <div className="flex items-center gap-3 text-sm">
         <TidySpinner />
-        <span>Loading TidyCN data...</span>
+        <span>Loading Tidycn data...</span>
       </div>
     ),
   },
@@ -240,7 +240,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
     category: getComponentCategory("separator"),
     renderUpstream: () => (
       <div className="space-y-2 text-sm">
-        <div>TidyCN Base UI</div>
+        <div>Tidycn Base UI</div>
         <UpstreamSeparator />
         <div className="flex h-5 items-center gap-3">
           <span>Docs</span>
@@ -253,7 +253,7 @@ export const ACTION_DEMOS: ComponentDemo[] = [
     ),
     renderTidy: () => (
       <div className="space-y-2 text-sm">
-        <div>TidyCN Base UI</div>
+        <div>Tidycn Base UI</div>
         <TidySeparator />
         <div className="flex h-5 items-center gap-3">
           <span>Docs</span>

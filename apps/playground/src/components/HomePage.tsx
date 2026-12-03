@@ -105,7 +105,7 @@ export function HomePage({
               Bootstrap-style classes for shadcn/ui Base UI
             </h1>
             <p className="max-w-[58ch] text-body font-normal text-ink-body">
-              TidyCN transforms upstream shadcn/ui Base UI components with{" "}
+              Tidycn transforms upstream shadcn/ui Base UI components with{" "}
               <code className="site-code">ts-morph</code>, moving long Tailwind utility strings into{" "}
               <code className="site-code">@layer components</code> as short{" "}
               <code className="site-code">.tcn-*</code> classes. A daily GitHub Actions workflow
@@ -141,7 +141,7 @@ export function HomePage({
             <SectionHeading
               onDark
               title="Keep code ownership without 50 utilities per element"
-              lead="With shadcn/ui you own the component source, but JSX packed with dozens of Tailwind classes per element gets noisy fast. Moving components into an npm package cleans up the markup at the cost of direct source control. TidyCN keeps plain TypeScript files in your repo and moves the visual rules into per-component CSS."
+              lead="With shadcn/ui you own the component source, but JSX packed with dozens of Tailwind classes per element gets noisy fast. Moving components into an npm package cleans up the markup at the cost of direct source control. Tidycn keeps plain TypeScript files in your repo and moves the visual rules into per-component CSS."
             />
             <a href={href.docs("why-tidycn")} className="site-btn-primary">
               Read why it exists
@@ -173,7 +173,7 @@ export function HomePage({
               {
                 to: href.gallery(),
                 title: "Gallery",
-                desc: `${totalLiveDemos} interactive demos showing upstream Base UI next to TidyCN with the same tokens and props.`,
+                desc: `${totalLiveDemos} interactive demos showing upstream Base UI next to Tidycn with the same tokens and props.`,
                 icon: <PaletteIcon className="size-6" />,
               },
               {
@@ -287,7 +287,7 @@ export function HomePage({
             <div className="space-y-4">
               <h2 className="text-title font-bold text-ink">Sponsor Tidycn</h2>
               <p className="max-w-[60ch] text-body font-normal text-ink-body">
-                TidyCN is free, open source, and sponsored by{" "}
+                Tidycn is free, open source, and sponsored by{" "}
                 <a
                   href="https://arktiscode.com"
                   target="_blank"
@@ -307,7 +307,7 @@ export function HomePage({
               href={BMC_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Scan QR code to support TidyCN on Buy Me a Coffee"
+              aria-label="Scan QR code to support Tidycn on Buy Me a Coffee"
               className="flex flex-col items-center gap-2 justify-self-start md:justify-self-end"
             >
               <span className="block rounded-md bg-white p-2">

@@ -84,7 +84,7 @@ export function SiteFooter() {
             </a>
             . Free and open source.
           </span>
-          <span>© {new Date().getFullYear()} TidyCN. Components © shadcn, Base UI.</span>
+          <span>© {new Date().getFullYear()} Tidycn. Components © shadcn, Base UI.</span>
         </div>
         </div>
     </footer>

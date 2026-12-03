@@ -38,7 +38,7 @@ export function GalleryPage({ demos, classCountByComponent }: GalleryPageProps) 
       <div className="site-container pt-10 lg:pt-16">
         <PageIntro
           title="Live gallery"
-          lead="Each demo shows the upstream shadcn/ui Base UI component next to the TidyCN version. Both use the same tokens and props."
+          lead="Each demo shows the upstream shadcn/ui Base UI component next to the Tidycn version. Both use the same tokens and props."
         />
       </div>
 

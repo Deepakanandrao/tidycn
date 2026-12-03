@@ -265,7 +265,7 @@ export function SideBySideDiff({
           <span className="font-normal text-red-600 dark:text-red-400">Removed utilities</span>
         </div>
         <div className="px-3 py-1.5 flex items-center justify-between">
-          <span>TidyCN (registry/ui/{componentName}.tsx)</span>
+          <span>Tidycn (registry/ui/{componentName}.tsx)</span>
           <span className="font-normal text-emerald-600 dark:text-emerald-400">Concise .tcn-* classes</span>
         </div>
       </div>

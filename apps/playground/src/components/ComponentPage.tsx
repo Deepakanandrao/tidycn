@@ -75,7 +75,7 @@ export function ComponentPage({
 
           {/* Live demo */}
           <section className="space-y-4 pt-12">
-            <h2 className="text-heading font-semibold text-ink">Upstream vs TidyCN</h2>
+            <h2 className="text-heading font-semibold text-ink">Upstream vs Tidycn</h2>
             {demo ? (
               <ComparisonPanels upstream={demo.renderUpstream()} tidy={demo.renderTidy()} />
             ) : (
