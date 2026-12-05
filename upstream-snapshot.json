@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T16:13:00.838Z",
+  "generatedAt": "2026-12-05T14:46:21.082Z",
   "style": "base-nova",
   "components": {
     "button": {
@@ -1873,7 +1873,7 @@
             ".tcn-item-xs"
           ],
           "hash": "1cfb75891d5e264bd26bc753932eb636699b3eef19e886437ee4920bbb7cd928",
-          "drifted": true
+          "drifted": false
         },
         "cva.itemMediaVariants.base": {
           "selectors": [
