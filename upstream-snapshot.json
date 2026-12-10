@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T16:13:00.838Z",
+  "generatedAt": "2026-12-10T21:28:48.311Z",
   "style": "base-nova",
   "components": {
     "button": {
@@ -1701,7 +1701,7 @@
       }
     },
     "input-group": {
-      "upstreamHash": "48060559704b4d23af453cac46012c60450ff8c9ff105723039434e10bc1216c",
+      "upstreamHash": "15e717000310a49949d571e5e08f160112e7e49a90562682ab20d63a0ce17730",
       "rules": {
         "cva.inputGroupAddonVariants.base": {
           "selectors": [
@@ -1771,8 +1771,8 @@
           "selectors": [
             ".tcn-input-group"
           ],
-          "hash": "0bef96898b14d4b4614d602b81b5c2dd10e22dda23339bdde1842dfd38f484ea",
-          "drifted": false
+          "hash": "8c4c73c6f5c081c859750d899b621b1fd514cf7202035bf0bedc0035c2656f4e",
+          "drifted": true
         },
         "slot.input-group-control": {
           "selectors": [
@@ -1873,7 +1873,7 @@
             ".tcn-item-xs"
           ],
           "hash": "1cfb75891d5e264bd26bc753932eb636699b3eef19e886437ee4920bbb7cd928",
-          "drifted": true
+          "drifted": false
         },
         "cva.itemMediaVariants.base": {
           "selectors": [
