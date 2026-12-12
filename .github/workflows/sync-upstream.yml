@@ -94,6 +94,28 @@ jobs:
         continue-on-error: true
         run: pnpm run test:compare -- --write-report
 
+      # The same three checks for the Rhea style.
+      - name: Build playground (Rhea)
+        id: build_rhea
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run playground:build
+        env:
+          TIDYCN_STYLE: rhea
+
+      - name: Install test (all components, Rhea)
+        id: install_rhea
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run test:install -- --all --style rhea
+
+      # --write-report refreshes registry/rhea/compare-report.json.
+      - name: Style comparison against upstream (Rhea)
+        id: compare_rhea
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run test:compare -- --style rhea --write-report
+
       - name: Open Pull Request
         if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: peter-evans/create-pull-request@v7
@@ -105,7 +127,7 @@ jobs:
           body: |
             Automated sync against upstream `shadcn-ui/ui` commit `${{ steps.upstream.outputs.latest_sha }}`.
 
-            Re-ran `pnpm run sync` (Base UI `base-nova` style) on `dev`. Checks run by this workflow:
+            Re-ran `pnpm run sync` (Base UI `base-nova` and `base-rhea` styles) on `dev`. Checks run by this workflow:
 
             | Check | Result |
             | --- | --- |
@@ -115,7 +137,10 @@ jobs:
             | `pnpm run registry:validate` | ${{ steps.validate.outcome }} |
             | `pnpm run test:install -- --all` | ${{ steps.install.outcome }} |
             | `pnpm run test:compare -- --write-report` | ${{ steps.compare.outcome }} |
+            | `TIDYCN_STYLE=rhea pnpm run playground:build` | ${{ steps.build_rhea.outcome }} |
+            | `pnpm run test:install -- --all --style rhea` | ${{ steps.install_rhea.outcome }} |
+            | `pnpm run test:compare -- --style rhea --write-report` | ${{ steps.compare_rhea.outcome }} |
 
             Pull requests opened by this workflow do not start the CI workflow, so the table above is the check result. Look at the workflow run for the log of anything that failed.
 
-            Review `upstream-snapshot.json` for drifted hashes and warnings (unmapped slots, `merge-order`). Merging this into `dev` does not change what users install. That happens on the next release (see `RELEASING.md`).
+            Review `upstream-snapshot.json` (Nova) and `registry/rhea/upstream-snapshot.json` (Rhea) for drifted hashes and warnings (unmapped slots, `merge-order`). Merging this into `dev` does not change what users install. That happens on the next release (see `RELEASING.md`).

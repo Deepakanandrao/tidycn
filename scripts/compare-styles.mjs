@@ -2,8 +2,11 @@
 // Style comparison: renders every playground demo from upstream shadcn/ui and
 // from Tidycn, and diffs the computed styles of every element.
 //
-//   node scripts/compare-styles.mjs [--demo a,b] [--themes light,dark]
+//   node scripts/compare-styles.mjs [--style rhea] [--demo a,b] [--themes light,dark]
 //                                   [--allow-missing] [--write-report] [--verbose]
+//
+// One style per run: the default style of mapping.json, or the one named with
+// --style. Each style is compared with its own upstream style.
 //
 // For each demo and theme it compares these states on both sides:
 //   rest; :hover, :focus(-visible/-within) and :active forced on every element;
@@ -17,8 +20,8 @@
 // Exits 1 if any difference is not listed in scripts/compare/known-differences.json,
 // or if a component in mapping.json has no demo (unless --allow-missing).
 //
-// It also reports which .tcn-* classes of classes.json appear in a demo. A class
-// no demo renders has not been compared with anything.
+// It also reports which .tcn-* classes of the style's classes.json appear in a
+// demo. A class no demo renders has not been compared with anything.
 //
 // Uses the installed Google Chrome through playwright-core; nothing is downloaded.
 //
@@ -29,6 +32,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { readMapping, resolveStyle, styleArgument } from "./lib/styles.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.COMPARE_PORT ?? 4610);
@@ -45,6 +49,8 @@ const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const onlyDemos = option("--demo")?.split(",");
+const MAPPING = readMapping(REPO_ROOT);
+const STYLE = resolveStyle(MAPPING, styleArgument(args));
 const themes = option("--themes")?.split(",") ?? ["light", "dark"];
 
 const DESKTOP_VIEWPORT = { width: 1280, height: 900 };
@@ -86,9 +92,11 @@ function sameValue(property, upstream, tidy) {
 }
 
 async function startServer() {
+  // TIDYCN_STYLE makes the playground serve this style on both sides (vite.config.ts).
   const child = spawn("pnpm", ["--filter", "@tidycn/playground", "exec", "vite", "--port", String(PORT), "--strictPort"], {
     cwd: REPO_ROOT,
     stdio: ["ignore", "pipe", "pipe"],
+    env: { ...process.env, TIDYCN_STYLE: STYLE.name },
   });
   let log = "";
   child.stdout.on("data", (chunk) => (log += chunk));
@@ -400,8 +408,9 @@ function printResult(demo, result) {
 }
 
 async function main() {
-  const mapping = JSON.parse(readFileSync(path.join(REPO_ROOT, "mapping.json"), "utf8"));
+  const mapping = MAPPING;
   const components = Object.keys(mapping.components).sort();
+  console.log(`Comparing the ${STYLE.name} style with upstream ${STYLE.upstream}.\n`);
 
   const server = await startServer();
   const results = {};
@@ -411,7 +420,18 @@ async function main() {
     await probe.page.goto(`${BASE_URL}/compare.html?demo=button&side=tidy&theme=light`);
     await probe.page.waitForFunction(() => window.__TIDYCN_READY__ === true);
     const available = await probe.page.evaluate(() => window.__TIDYCN_DEMOS__);
+    const served = await probe.page.evaluate(() => window.__TIDYCN_STYLE_SERVED__);
     await probe.close();
+
+    // A server that serves another style (one left running on this port, or a
+    // playground that ignored TIDYCN_STYLE) would compare the wrong files and
+    // could pass. The page reports the style and the upstream copy it loaded.
+    const upstreamFolder = `/${path.basename(STYLE.playgroundUpstreamDir)}/`;
+    if (served?.style !== STYLE.name || !served.upstream.includes(upstreamFolder)) {
+      throw new Error(
+        `The playground on port ${PORT} does not serve the ${STYLE.name} style: it reports ${JSON.stringify(served)}, expected style "${STYLE.name}" and an upstream copy from ${upstreamFolder}`
+      );
+    }
 
     missing = components.filter((name) => !available.includes(name));
     const queue = (onlyDemos ?? available).filter((name) => available.includes(name));
@@ -456,7 +476,7 @@ async function main() {
   if (missing.length > 0) console.log(`No demo for ${missing.length} component(s): ${missing.join(", ")}`);
 
   // Which generated classes did a demo put on an element, in any state?
-  const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "classes.json"), "utf8"));
+  const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, STYLE.reportDir, "classes.json"), "utf8"));
   const rendered = new Set(names.flatMap((name) => results[name].classes));
   const notRendered = catalog.classes
     .filter((entry) => !rendered.has(entry.className))
@@ -473,7 +493,7 @@ async function main() {
   if (flag("--write-report")) {
     const report = {
       generatedAt: new Date().toISOString(),
-      upstreamStyle: mapping.upstream.style,
+      upstreamStyle: STYLE.upstream,
       themes,
       totals,
       classesNotRendered: notRendered,
@@ -489,8 +509,9 @@ async function main() {
         ])
       ),
     };
-    writeFileSync(path.join(REPO_ROOT, "compare-report.json"), `${JSON.stringify(report, null, 2)}\n`);
-    console.log("Wrote compare-report.json");
+    const reportPath = path.join(STYLE.reportDir, "compare-report.json");
+    writeFileSync(path.join(REPO_ROOT, reportPath), `${JSON.stringify(report, null, 2)}\n`);
+    console.log(`Wrote ${reportPath}`);
   }
   if (process.env.COMPARE_DUMP) {
     writeFileSync(process.env.COMPARE_DUMP, JSON.stringify(results, null, 1));

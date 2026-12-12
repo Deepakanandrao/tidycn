@@ -7,11 +7,24 @@
     "$schema": { "type": "string" },
     "upstream": {
       "type": "object",
-      "required": ["base", "style", "registryBaseUrl"],
+      "required": ["base", "registryBaseUrl", "defaultStyle", "styles"],
       "properties": {
         "base": { "type": "string", "enum": ["base"] },
-        "style": { "type": "string" },
-        "registryBaseUrl": { "type": "string", "format": "uri" }
+        "registryBaseUrl": { "type": "string", "format": "uri" },
+        "defaultStyle": {
+          "type": "string",
+          "description": "The style published under the plain item names (\"button\") and in registry/ui. Must be a key of styles."
+        },
+        "styles": {
+          "type": "object",
+          "description": "Tidycn's name for a style -> the upstream shadcn/ui style it is generated from. Every style other than the default is published as \"<name>/<item>\" from registry/<name>.",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "not": { "enum": ["ui", "styles", "hooks", "lib"] }
+          },
+          "additionalProperties": { "type": "string" }
+        }
       }
     },
     "prefix": { "type": "string" },
@@ -71,14 +84,18 @@
   "definitions": {
     "classRule": {
       "type": "object",
-      "required": ["className", "hash"],
+      "required": ["className", "hashes"],
       "properties": {
         "className": { "type": "string" },
         "aliases": {
           "type": "array",
           "items": { "type": "string" }
         },
-        "hash": { "type": "string" }
+        "hashes": {
+          "type": "object",
+          "description": "SHA-256 of the upstream utility string behind this class, one per style that has the element. Written by the transformer.",
+          "additionalProperties": { "type": "string" }
+        }
       }
     }
   }
