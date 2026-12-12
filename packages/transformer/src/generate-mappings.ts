@@ -10,14 +10,16 @@ import {
   isStringTernary,
   normalizeConditionKey,
 } from "./ast-helpers.js";
+import {
+  resolveStyles,
+  selectStyles,
+  type StoredClassRule as ClassRuleMapping,
+  type StoredComponentMapping as ComponentMapping,
+  type StoredCvaMapping as CvaMapping,
+  type StoredMappingConfig as MappingConfig,
+} from "./styles.js";
 import { splitMarkerAndUtilityTokens } from "./tokens.js";
-import type {
-  ClassRuleMapping,
-  ComponentMapping,
-  CvaMapping,
-  MappingConfig,
-  UpstreamRegistryItem,
-} from "./types.js";
+import type { UpstreamRegistryItem } from "./types.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../../..");
@@ -148,9 +150,10 @@ function allocateRule(
     }
   }
 
+  // No hash yet: the transformer writes one per style on its next run.
   return aliases.length > 0
-    ? { className, aliases, hash: "" }
-    : { className, hash: "" };
+    ? { className, aliases, hashes: {} }
+    : { className, hashes: {} };
 }
 
 /**
@@ -210,207 +213,129 @@ function inferModifierSuffixes(conditionText: string): [string, string] {
   return ["on", "off"];
 }
 
+/** `--style rhea` or `--style nova,rhea`. Without it, every style of mapping.json. */
+function requestedStyles(argv: string[]): string[] | undefined {
+  const index = argv.indexOf("--style");
+  return index === -1 ? undefined : argv[index + 1]?.split(",").filter(Boolean);
+}
+
 async function main(): Promise<void> {
   const mappingPath = path.join(REPO_ROOT, "mapping.json");
   const mapping = JSON.parse(await readFile(mappingPath, "utf8")) as MappingConfig;
-  const style = mapping.upstream.style;
   const prefix = mapping.prefix;
-
-  const cacheDir = path.join(REPO_ROOT, "upstream-cache", style);
-  const manifest = JSON.parse(
-    await readFile(path.join(cacheDir, "_manifest.json"), "utf8")
-  ) as { components: string[]; hooks: string[] };
+  const styles = selectStyles(resolveStyles(mapping.upstream), requestedStyles(process.argv.slice(2)));
 
   const usedSelectors = collectExistingSelectors(mapping);
   const project = new Project({ useInMemoryFileSystem: true });
 
   let addedComponents = 0;
   let addedRules = 0;
+  const hooks = new Set<string>(mapping.hooks ?? []);
 
-  for (const name of manifest.components) {
-    const item = JSON.parse(
-      await readFile(path.join(cacheDir, `${name}.json`), "utf8")
-    ) as UpstreamRegistryItem;
-    const tsxFile = item.files.find((f) => f.path.endsWith(".tsx"));
-    if (!tsxFile) continue;
+  // A class name belongs to a component part, not to a style. Every style is
+  // read, and a part that only one of them has gets its name here like any other.
+  for (const style of styles) {
+    const cacheDir = path.join(REPO_ROOT, "upstream-cache", style.upstream);
+    const manifest = JSON.parse(
+      await readFile(path.join(cacheDir, "_manifest.json"), "utf8")
+    ) as { components: string[]; hooks: string[] };
+    for (const hook of manifest.hooks) hooks.add(hook);
 
-    const sourceFile = project.createSourceFile(`${name}.tsx`, tsxFile.content, {
-      overwrite: true,
-    });
+    for (const name of manifest.components) {
+      const item = JSON.parse(
+        await readFile(path.join(cacheDir, `${name}.json`), "utf8")
+      ) as UpstreamRegistryItem;
+      const tsxFile = item.files.find((f) => f.path.endsWith(".tsx"));
+      if (!tsxFile) continue;
 
-    let compMapping: ComponentMapping | undefined = mapping.components[name];
-    if (!compMapping) {
-      compMapping = {
-        title: toTitleCase(name),
-        description: `Base UI ${toTitleCase(name).toLowerCase()} component styled with concise .${prefix}-* classes.`,
-        slots: {},
-      };
-      mapping.components[name] = compMapping;
-      addedComponents++;
-    }
+      const sourceFile = project.createSourceFile(`${name}.tsx`, tsxFile.content, {
+        overwrite: true,
+      });
 
-    // 1. Discover cva() declarations
-    const cvaDecls = findCvaDeclarations(sourceFile);
-    if (cvaDecls.length > 0 && !compMapping.cva) {
-      compMapping.cva = {};
-    }
-
-    for (const cvaDecl of cvaDecls) {
-      const existingCva: CvaMapping | undefined = compMapping.cva![cvaDecl.varName];
-      const baseSlug = cvaVarNameToBaseSlug(cvaDecl.varName);
-
-      let cvaMap = existingCva;
-      if (!cvaMap) {
-        const baseRule = buildSlotRule(prefix, baseSlug, usedSelectors);
-        cvaMap = { base: baseRule };
-        compMapping.cva![cvaDecl.varName] = cvaMap;
-        addedRules++;
+      let compMapping: ComponentMapping | undefined = mapping.components[name];
+      if (!compMapping) {
+        compMapping = {
+          title: toTitleCase(name),
+          description: `Base UI ${toTitleCase(name).toLowerCase()} component styled with concise .${prefix}-* classes.`,
+          slots: {},
+        };
+        mapping.components[name] = compMapping;
+        addedComponents++;
       }
 
-      const baseClass = cvaMap.base.className;
-
-      if (cvaDecl.variantGroups.length > 0 && !cvaMap.variants) {
-        cvaMap.variants = {};
+      // 1. Discover cva() declarations
+      const cvaDecls = findCvaDeclarations(sourceFile);
+      if (cvaDecls.length > 0 && !compMapping.cva) {
+        compMapping.cva = {};
       }
 
-      for (const group of cvaDecl.variantGroups) {
-        if (!cvaMap.variants![group.groupKey]) {
-          cvaMap.variants![group.groupKey] = {};
+      for (const cvaDecl of cvaDecls) {
+        const existingCva: CvaMapping | undefined = compMapping.cva![cvaDecl.varName];
+        const baseSlug = cvaVarNameToBaseSlug(cvaDecl.varName);
+
+        let cvaMap = existingCva;
+        if (!cvaMap) {
+          const baseRule = buildSlotRule(prefix, baseSlug, usedSelectors);
+          cvaMap = { base: baseRule };
+          compMapping.cva![cvaDecl.varName] = cvaMap;
+          addedRules++;
         }
 
-        for (const opt of group.options) {
-          if (opt.literalValue === null) continue;
-          const { utilityTokens } = splitMarkerAndUtilityTokens(opt.literalValue);
+        const baseClass = cvaMap.base.className;
+
+        if (cvaDecl.variantGroups.length > 0 && !cvaMap.variants) {
+          cvaMap.variants = {};
+        }
+
+        for (const group of cvaDecl.variantGroups) {
+          if (!cvaMap.variants![group.groupKey]) {
+            cvaMap.variants![group.groupKey] = {};
+          }
+
+          for (const opt of group.options) {
+            if (opt.literalValue === null) continue;
+            const { utilityTokens } = splitMarkerAndUtilityTokens(opt.literalValue);
+            if (utilityTokens.length === 0) continue;
+
+            if (cvaMap.variants![group.groupKey][opt.optionKey]) continue;
+
+            // size="default" is named "md": "default" belongs to variant="default",
+            // and the two would collide (.tcn-toggle-default twice).
+            const optSlug =
+              group.groupKey === "size" && opt.optionKey === "default"
+                ? "md"
+                : toKebabCase(opt.optionKey);
+            const groupSlug = toKebabCase(group.groupKey);
+            const preferred =
+              group.groupKey === "variant" || group.groupKey === "size"
+                ? `${baseClass}-${optSlug}`
+                : `${baseClass}-${groupSlug}-${optSlug}`;
+
+            const aliases: string[] = [];
+            if (opt.optionKey === "destructive") {
+              aliases.push(`${baseClass}-danger`);
+            }
+
+            cvaMap.variants![group.groupKey][opt.optionKey] = allocateRule(
+              usedSelectors,
+              preferred,
+              aliases
+            );
+            addedRules++;
+          }
+        }
+      }
+
+      // 2. Discover styled data-slot & useRender targets
+      const slotTargets = findSlotClassTargets(sourceFile);
+      for (const target of slotTargets) {
+        if (target.kind === "jsx-string" && target.stringNode) {
+          const raw = getStringLiteralValue(target.stringNode);
+          if (raw === null) continue;
+          const { utilityTokens } = splitMarkerAndUtilityTokens(raw);
           if (utilityTokens.length === 0) continue;
 
-          if (cvaMap.variants![group.groupKey][opt.optionKey]) continue;
-
-          // size="default" is named "md": "default" belongs to variant="default",
-          // and the two would collide (.tcn-toggle-default twice).
-          const optSlug =
-            group.groupKey === "size" && opt.optionKey === "default"
-              ? "md"
-              : toKebabCase(opt.optionKey);
-          const groupSlug = toKebabCase(group.groupKey);
-          const preferred =
-            group.groupKey === "variant" || group.groupKey === "size"
-              ? `${baseClass}-${optSlug}`
-              : `${baseClass}-${groupSlug}-${optSlug}`;
-
-          const aliases: string[] = [];
-          if (opt.optionKey === "destructive") {
-            aliases.push(`${baseClass}-danger`);
-          }
-
-          cvaMap.variants![group.groupKey][opt.optionKey] = allocateRule(
-            usedSelectors,
-            preferred,
-            aliases
-          );
-          addedRules++;
-        }
-      }
-    }
-
-    // 2. Discover styled data-slot & useRender targets
-    const slotTargets = findSlotClassTargets(sourceFile);
-    for (const target of slotTargets) {
-      if (target.kind === "jsx-string" && target.stringNode) {
-        const raw = getStringLiteralValue(target.stringNode);
-        if (raw === null) continue;
-        const { utilityTokens } = splitMarkerAndUtilityTokens(raw);
-        if (utilityTokens.length === 0) continue;
-
-        if (!compMapping.slots[target.slotKey]) {
-          compMapping.slots[target.slotKey] = buildSlotRule(
-            prefix,
-            target.slotKey,
-            usedSelectors
-          );
-          addedRules++;
-        }
-        continue;
-      }
-
-      if (target.kind === "cn-call" && target.cnCall) {
-        const args = target.cnCall.getArguments();
-        const staticValues: string[] = [];
-
-        for (const arg of args) {
-          const lit = getStringLiteralValue(Node.isExpression(arg) ? arg : undefined);
-          if (lit !== null) {
-            staticValues.push(lit);
-            continue;
-          }
-
-          // Auto-map `cond && "classes"` modifiers
-          if (Node.isBinaryExpression(arg) && arg.getOperatorToken().getText() === "&&") {
-            const rightValue = getStringLiteralValue(arg.getRight());
-            if (rightValue !== null && splitMarkerAndUtilityTokens(rightValue).utilityTokens.length > 0) {
-              const condKey = normalizeConditionKey(arg.getLeft());
-              const modKey = `${target.slotKey}:${condKey}`;
-              if (!compMapping.modifiers) {
-                compMapping.modifiers = {};
-              }
-              if (!compMapping.modifiers[modKey]) {
-                const baseClass =
-                  compMapping.slots[target.slotKey]?.className ??
-                  preferredSlotClass(prefix, target.baseSlot);
-                const condSlug = toKebabCase(condKey);
-                compMapping.modifiers[modKey] = allocateRule(
-                  usedSelectors,
-                  `${baseClass}-${condSlug}`
-                );
-                addedRules++;
-              }
-            }
-            continue;
-          }
-
-          // Auto-map ternary modifiers (cond ? "a" : "b")
-          if (isStringTernary(arg)) {
-            const condKey = normalizeConditionKey(arg.getCondition());
-            const [trueSuffix, falseSuffix] = inferModifierSuffixes(condKey);
-            const trueKey = `${target.slotKey}?true:${condKey}`;
-            const falseKey = `${target.slotKey}?false:${condKey}`;
-            const trueRaw = getStringLiteralValue(arg.getWhenTrue())!;
-            const falseRaw = getStringLiteralValue(arg.getWhenFalse())!;
-
-            if (!compMapping.modifiers) {
-              compMapping.modifiers = {};
-            }
-
-            const baseClass =
-              compMapping.slots[target.slotKey]?.className ??
-              preferredSlotClass(prefix, target.baseSlot);
-
-            if (
-              splitMarkerAndUtilityTokens(trueRaw).utilityTokens.length > 0 &&
-              !compMapping.modifiers[trueKey]
-            ) {
-              compMapping.modifiers[trueKey] = allocateRule(
-                usedSelectors,
-                `${baseClass}-${trueSuffix}`
-              );
-              addedRules++;
-            }
-            if (
-              splitMarkerAndUtilityTokens(falseRaw).utilityTokens.length > 0 &&
-              !compMapping.modifiers[falseKey]
-            ) {
-              compMapping.modifiers[falseKey] = allocateRule(
-                usedSelectors,
-                `${baseClass}-${falseSuffix}`
-              );
-              addedRules++;
-            }
-          }
-        }
-
-        if (staticValues.length > 0) {
-          const merged = staticValues.join(" ");
-          const { utilityTokens } = splitMarkerAndUtilityTokens(merged);
-          if (utilityTokens.length > 0 && !compMapping.slots[target.slotKey]) {
+          if (!compMapping.slots[target.slotKey]) {
             compMapping.slots[target.slotKey] = buildSlotRule(
               prefix,
               target.slotKey,
@@ -418,13 +343,103 @@ async function main(): Promise<void> {
             );
             addedRules++;
           }
+          continue;
+        }
+
+        if (target.kind === "cn-call" && target.cnCall) {
+          const args = target.cnCall.getArguments();
+          const staticValues: string[] = [];
+
+          for (const arg of args) {
+            const lit = getStringLiteralValue(Node.isExpression(arg) ? arg : undefined);
+            if (lit !== null) {
+              staticValues.push(lit);
+              continue;
+            }
+
+            // Auto-map `cond && "classes"` modifiers
+            if (Node.isBinaryExpression(arg) && arg.getOperatorToken().getText() === "&&") {
+              const rightValue = getStringLiteralValue(arg.getRight());
+              if (rightValue !== null && splitMarkerAndUtilityTokens(rightValue).utilityTokens.length > 0) {
+                const condKey = normalizeConditionKey(arg.getLeft());
+                const modKey = `${target.slotKey}:${condKey}`;
+                if (!compMapping.modifiers) {
+                  compMapping.modifiers = {};
+                }
+                if (!compMapping.modifiers[modKey]) {
+                  const baseClass =
+                    compMapping.slots[target.slotKey]?.className ??
+                    preferredSlotClass(prefix, target.baseSlot);
+                  const condSlug = toKebabCase(condKey);
+                  compMapping.modifiers[modKey] = allocateRule(
+                    usedSelectors,
+                    `${baseClass}-${condSlug}`
+                  );
+                  addedRules++;
+                }
+              }
+              continue;
+            }
+
+            // Auto-map ternary modifiers (cond ? "a" : "b")
+            if (isStringTernary(arg)) {
+              const condKey = normalizeConditionKey(arg.getCondition());
+              const [trueSuffix, falseSuffix] = inferModifierSuffixes(condKey);
+              const trueKey = `${target.slotKey}?true:${condKey}`;
+              const falseKey = `${target.slotKey}?false:${condKey}`;
+              const trueRaw = getStringLiteralValue(arg.getWhenTrue())!;
+              const falseRaw = getStringLiteralValue(arg.getWhenFalse())!;
+
+              if (!compMapping.modifiers) {
+                compMapping.modifiers = {};
+              }
+
+              const baseClass =
+                compMapping.slots[target.slotKey]?.className ??
+                preferredSlotClass(prefix, target.baseSlot);
+
+              if (
+                splitMarkerAndUtilityTokens(trueRaw).utilityTokens.length > 0 &&
+                !compMapping.modifiers[trueKey]
+              ) {
+                compMapping.modifiers[trueKey] = allocateRule(
+                  usedSelectors,
+                  `${baseClass}-${trueSuffix}`
+                );
+                addedRules++;
+              }
+              if (
+                splitMarkerAndUtilityTokens(falseRaw).utilityTokens.length > 0 &&
+                !compMapping.modifiers[falseKey]
+              ) {
+                compMapping.modifiers[falseKey] = allocateRule(
+                  usedSelectors,
+                  `${baseClass}-${falseSuffix}`
+                );
+                addedRules++;
+              }
+            }
+          }
+
+          if (staticValues.length > 0) {
+            const merged = staticValues.join(" ");
+            const { utilityTokens } = splitMarkerAndUtilityTokens(merged);
+            if (utilityTokens.length > 0 && !compMapping.slots[target.slotKey]) {
+              compMapping.slots[target.slotKey] = buildSlotRule(
+                prefix,
+                target.slotKey,
+                usedSelectors
+              );
+              addedRules++;
+            }
+          }
         }
       }
     }
   }
 
   // Record auxiliary hooks in mapping.json
-  mapping.hooks = manifest.hooks;
+  mapping.hooks = [...hooks].sort();
 
   await writeFile(mappingPath, `${JSON.stringify(mapping, null, 2)}\n`, "utf8");
   console.log(

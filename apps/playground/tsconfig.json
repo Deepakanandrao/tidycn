@@ -8,5 +8,10 @@
       "@/lib/*": ["../../registry/lib/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "../../registry/ui/**/*.tsx"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "../../registry/ui/**/*.tsx",
+    "../../registry/*/ui/**/*.tsx"
+  ]
 }

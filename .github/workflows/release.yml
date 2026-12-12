@@ -73,6 +73,9 @@ jobs:
           pnpm run registry:validate
           pnpm run test:install -- --all
           pnpm run test:compare
+          TIDYCN_STYLE=rhea pnpm run playground:build
+          pnpm run test:install -- --all --style rhea
+          pnpm run test:compare -- --style rhea
 
       # All three refs move together or not at all. The push to main is made
       # with the owner's token, so it also starts the site deploy.

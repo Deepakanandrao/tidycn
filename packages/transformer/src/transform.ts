@@ -35,6 +35,14 @@ import {
   type ChildRule,
   type RuleGuard,
 } from "./merge-guards.js";
+import {
+  mappingForStyle,
+  registryDependencyAddress,
+  resolveStyles,
+  storeStyleHashes,
+  type StoredMappingConfig,
+  type StyleTarget,
+} from "./styles.js";
 import { loadDeclarations } from "./tailwind-props.js";
 import {
   sha256,
@@ -855,16 +863,42 @@ function buildCombinedCss(results: ComponentTransformResult[]): string {
   return sections.join("\n");
 }
 
-async function main(): Promise<void> {
-  const mappingPath = path.join(REPO_ROOT, "mapping.json");
-  const mapping = JSON.parse(await readFile(mappingPath, "utf8")) as MappingConfig;
-  const style = mapping.upstream.style;
+/** What the transform of one style produced. main() turns these into registry.json and the reports. */
+interface StyleRun {
+  style: StyleTarget;
+  /** The mapping with this style's hashes, as the transform left it. */
+  mapping: MappingConfig;
+  results: ComponentTransformResult[];
+  /** The components in the order their rules must have in one stylesheet. */
+  stylesheetOrder: ComponentTransformResult[];
+  warnings: TransformWarning[];
+  guardCount: number;
+  childRuleCount: number;
+  /** Hook and lib items. The same for every style, so registry.json lists them once. */
+  hookItems: Array<Record<string, unknown>>;
+  /** Repository path -> content of every hook and lib file this style needs. */
+  auxiliaryFiles: Map<string, string>;
+}
 
-  const uiOutDir = path.join(REPO_ROOT, "registry", "ui");
-  const stylesOutDir = path.join(REPO_ROOT, "registry", "styles");
+/**
+ * Transforms every component of one style and writes its component files,
+ * stylesheets and the playground's copy of upstream. `defaultRun` is the run
+ * of the default style, or undefined while that one is being transformed.
+ */
+async function transformStyle(
+  stored: StoredMappingConfig,
+  style: StyleTarget,
+  defaultRun: StyleRun | undefined
+): Promise<StyleRun> {
+  const mapping = mappingForStyle(stored, style);
+  const upstreamStyle = style.upstream;
+
+  const uiOutDir = path.join(REPO_ROOT, style.registryDir, "ui");
+  const stylesOutDir = path.join(REPO_ROOT, style.registryDir, "styles");
+  // Hooks and lib files do not depend on the style. They are published once.
   const hooksOutDir = path.join(REPO_ROOT, "registry", "hooks");
   const libOutDir = path.join(REPO_ROOT, "registry", "lib");
-  const playgroundUpstreamDir = path.join(REPO_ROOT, "apps", "playground", "src", "upstream");
+  const playgroundUpstreamDir = path.join(REPO_ROOT, style.playgroundUpstreamDir);
   const playgroundHooksDir = path.join(REPO_ROOT, "apps", "playground", "src", "hooks");
   const playgroundLibDir = path.join(REPO_ROOT, "apps", "playground", "src", "lib");
 
@@ -888,7 +922,7 @@ async function main(): Promise<void> {
   const upstreamItems = new Map<string, UpstreamRegistryItem>();
   const probes: ClassProbe[] = [];
   for (const componentName of Object.keys(mapping.components)) {
-    const cachePath = path.join(REPO_ROOT, "upstream-cache", style, `${componentName}.json`);
+    const cachePath = path.join(REPO_ROOT, "upstream-cache", upstreamStyle, `${componentName}.json`);
     const item = JSON.parse(await readFile(cachePath, "utf8")) as UpstreamRegistryItem;
     upstreamItems.set(componentName, item);
     for (const file of item.files.filter((f) => f.path.endsWith(".tsx"))) {
@@ -909,7 +943,7 @@ async function main(): Promise<void> {
   }
 
   for (const [componentName, componentMapping] of Object.entries(mapping.components)) {
-    const cachePath = path.join(REPO_ROOT, "upstream-cache", style, `${componentName}.json`);
+    const cachePath = path.join(REPO_ROOT, "upstream-cache", upstreamStyle, `${componentName}.json`);
     const upstreamItem = upstreamItems.get(componentName)!;
 
     const primaryFile = upstreamItem.files.find((f) => f.path.endsWith(".tsx"));
@@ -924,14 +958,14 @@ async function main(): Promise<void> {
       primaryFile.content,
       { overwrite: true }
     );
-    normalizeUpstreamImportsAndIcons(upstreamMirrorFile, style, "mirror");
+    normalizeUpstreamImportsAndIcons(upstreamMirrorFile, upstreamStyle, "mirror");
 
     const sourceFile = project.createSourceFile(
       `${componentName}.tsx`,
       primaryFile.content,
       { overwrite: true }
     );
-    normalizeUpstreamImportsAndIcons(sourceFile, style, "registry");
+    normalizeUpstreamImportsAndIcons(sourceFile, upstreamStyle, "registry");
 
     const rules: ExtractedCssRule[] = [];
     const warnings: TransformWarning[] = [];
@@ -1031,8 +1065,9 @@ async function main(): Promise<void> {
 
   // Copy auxiliary hook/lib registry items
   const hookItems: Array<Record<string, unknown>> = [];
+  const auxiliaryFiles = new Map<string, string>();
   for (const hookName of mapping.hooks ?? []) {
-    const cachePath = path.join(REPO_ROOT, "upstream-cache", style, `${hookName}.json`);
+    const cachePath = path.join(REPO_ROOT, "upstream-cache", upstreamStyle, `${hookName}.json`);
     const upstreamHook = JSON.parse(
       await readFile(cachePath, "utf8")
     ) as UpstreamRegistryItem;
@@ -1054,8 +1089,8 @@ async function main(): Promise<void> {
         const hookSource = project.createSourceFile(`aux_${target}_${fileName}`, file.content, {
           overwrite: true,
         });
-        normalizeUpstreamImportsAndIcons(hookSource, style, target);
-        await writeFile(filePath, hookSource.getFullText(), "utf8");
+        normalizeUpstreamImportsAndIcons(hookSource, upstreamStyle, target);
+        auxiliaryFiles.set(path.relative(REPO_ROOT, filePath), hookSource.getFullText());
       }
 
       itemFiles.push({
@@ -1074,11 +1109,63 @@ async function main(): Promise<void> {
     });
   }
 
+  if (!defaultRun) {
+    for (const [file, content] of auxiliaryFiles) {
+      await writeFile(path.join(REPO_ROOT, file), content, "utf8");
+    }
+  } else {
+    // One copy of each hook and lib file serves every style. That only holds
+    // while upstream ships the same file in each of them.
+    const files = new Set([...auxiliaryFiles.keys(), ...defaultRun.auxiliaryFiles.keys()]);
+    const differing = [...files].filter(
+      (file) => auxiliaryFiles.get(file) !== defaultRun.auxiliaryFiles.get(file)
+    );
+    if (
+      differing.length > 0 ||
+      JSON.stringify(hookItems) !== JSON.stringify(defaultRun.hookItems)
+    ) {
+      throw new Error(
+        `Style "${style.name}" needs hook or lib files that differ from the ones of "${defaultRun.style.name}": ${
+          differing.join(", ") || "the item definitions"
+        }. They are published once for all styles; publish them per style before syncing this change.`
+      );
+    }
+  }
+
   // Write combined optional stylesheet bundle. A component that restyles
   // another one (Field restyles Label) must come after it to win in CSS.
   const stylesheetOrder = orderByDependencies(results);
   const combinedCssPath = path.join(stylesOutDir, "tidycn.css");
   await writeFile(combinedCssPath, buildCombinedCss(stylesheetOrder), "utf8");
+
+  return {
+    style,
+    mapping,
+    results,
+    stylesheetOrder,
+    warnings: allWarnings,
+    guardCount,
+    childRuleCount,
+    hookItems,
+    auxiliaryFiles,
+  };
+}
+
+function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+async function main(): Promise<void> {
+  const mappingPath = path.join(REPO_ROOT, "mapping.json");
+  const stored = JSON.parse(await readFile(mappingPath, "utf8")) as StoredMappingConfig;
+  const styles = resolveStyles(stored.upstream);
+
+  // The default style first: the other styles are checked against its hooks.
+  const runs: StyleRun[] = [];
+  for (const style of styles) {
+    runs.push(await transformStyle(stored, style, runs[0]));
+  }
+  const defaultRun = runs[0];
 
   // Upstream lists dependencies by bare name ("button"), which the shadcn CLI
   // resolves against upstream shadcn/ui, not this registry. Point every
@@ -1090,12 +1177,12 @@ async function main(): Promise<void> {
   // release bumps that version, regenerates this file and tags the commit, so
   // an item and its dependencies always come from the same release, also when
   // someone installs an older tag. See RELEASING.md.
-  const githubRepo = mapping.registry.homepage.match(
+  const githubRepo = stored.registry.homepage.match(
     /^https:\/\/github\.com\/([^/]+\/[^/]+?)\/?$/
   )?.[1];
   if (!githubRepo) {
     throw new Error(
-      `mapping.registry.homepage must be a GitHub repository URL, got "${mapping.registry.homepage}"`
+      `mapping.registry.homepage must be a GitHub repository URL, got "${stored.registry.homepage}"`
     );
   }
   const { version: releaseVersion } = JSON.parse(
@@ -1104,59 +1191,74 @@ async function main(): Promise<void> {
   if (!releaseVersion || !/^\d+\.\d+\.\d+$/.test(releaseVersion)) {
     throw new Error(`package.json version must look like 1.2.3, got "${releaseVersion}"`);
   }
-  const ownItemNames = new Set<string>([
-    ...results.map((result) => result.name),
-    ...hookItems.map((item) => String(item.name)),
-  ]);
-  const toOwnRegistryDependency = (dep: string) =>
-    ownItemNames.has(dep) ? `${githubRepo}/${dep}#v${releaseVersion}` : dep;
+  const sharedItemNames = new Set(defaultRun.hookItems.map((item) => String(item.name)));
 
-  // Write root registry.json following shadcn GitHub Registry schema
-  const registryItems = [
-    ...results.map((result) => {
-      const meta = mapping.components[result.name];
-      return {
-        name: result.name,
-        type: "registry:ui",
-        title: meta.title,
-        description: meta.description,
-        ...(result.dependencies.length > 0 ? { dependencies: result.dependencies } : {}),
-        ...(result.registryDependencies.length > 0
-          ? {
-              registryDependencies: result.registryDependencies.map(
-                toOwnRegistryDependency
-              ),
-            }
-          : {}),
-        files: [
-          {
-            path: result.outputTsxPath,
-            type: "registry:ui",
-          },
-        ],
-        ...(result.rules.length > 0
-          ? { css: buildRegistryCssObject(result.rules) }
-          : {}),
-      };
-    }),
-    ...hookItems,
-    {
-      // A plain item: as "registry:style" the CLI treats it as a new style
-      // and asks before overwriting the project's CSS variables.
-      name: "tidycn-styles",
-      type: "registry:item",
-      title: "Tidycn Full Stylesheet",
-      description:
-        "Optional combined Tailwind v4 @layer components bundle for all Tidycn components.",
-      files: [],
-      css: buildRegistryCssObject(stylesheetOrder.flatMap((result) => result.rules)),
-    },
-  ];
+  // Write root registry.json following shadcn GitHub Registry schema. The
+  // default style keeps its plain item names ("button"); every other style
+  // follows under its own name ("rhea/button").
+  const registryItems = runs.flatMap((run) => {
+    const { style, results, stylesheetOrder } = run;
+    const componentNames = new Set(results.map((result) => result.name));
+    const toOwnRegistryDependency = (dep: string) =>
+      registryDependencyAddress(dep, {
+        repo: githubRepo,
+        version: releaseVersion,
+        style,
+        componentNames,
+        sharedItemNames,
+      });
+
+    return [
+      ...results.map((result) => {
+        const meta = run.mapping.components[result.name];
+        return {
+          name: `${style.itemPrefix}${result.name}`,
+          type: "registry:ui",
+          title: meta.title,
+          description: style.isDefault
+            ? meta.description
+            : `${meta.description} ${capitalize(style.name)} style.`,
+          ...(result.dependencies.length > 0 ? { dependencies: result.dependencies } : {}),
+          ...(result.registryDependencies.length > 0
+            ? {
+                registryDependencies: result.registryDependencies.map(
+                  toOwnRegistryDependency
+                ),
+              }
+            : {}),
+          files: [
+            {
+              path: result.outputTsxPath,
+              type: "registry:ui",
+            },
+          ],
+          ...(result.rules.length > 0
+            ? { css: buildRegistryCssObject(result.rules) }
+            : {}),
+        };
+      }),
+      ...(style.isDefault ? run.hookItems : []),
+      {
+        // A plain item: as "registry:style" the CLI treats it as a new style
+        // and asks before overwriting the project's CSS variables.
+        name: `${style.itemPrefix}tidycn-styles`,
+        type: "registry:item",
+        title: style.isDefault
+          ? "Tidycn Full Stylesheet"
+          : `Tidycn Full Stylesheet (${capitalize(style.name)})`,
+        description: style.isDefault
+          ? "Optional combined Tailwind v4 @layer components bundle for all Tidycn components."
+          : `Optional combined Tailwind v4 @layer components bundle for all Tidycn components in the ${capitalize(style.name)} style.`,
+        files: [],
+        css: buildRegistryCssObject(stylesheetOrder.flatMap((result) => result.rules)),
+      },
+    ];
+  });
 
   const registryJson = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: mapping.registry.name,
-    homepage: mapping.registry.homepage,
+    name: stored.registry.name,
+    homepage: stored.registry.homepage,
     items: registryItems,
   };
 
@@ -1167,74 +1269,83 @@ async function main(): Promise<void> {
   );
 
   // Persist updated hashes back into mapping.json
-  await writeFile(mappingPath, `${JSON.stringify(mapping, null, 2)}\n`, "utf8");
-
-  // Write upstream-snapshot.json report
-  const snapshot: SnapshotReport = {
-    generatedAt: new Date().toISOString(),
-    style,
-    components: Object.fromEntries(
-      results.map((result) => [
-        result.name,
-        {
-          upstreamHash: result.upstreamHash,
-          rules: Object.fromEntries(
-            result.rules.map((rule) => [
-              rule.sourceKey,
-              {
-                selectors: rule.selectors,
-                hash: rule.hash,
-                drifted: rule.drifted,
-              },
-            ])
-          ),
-        },
-      ])
-    ),
-    warnings: allWarnings,
-  };
-
-  // Keep the previous timestamp when nothing else changed, so a run that
-  // changes no output leaves the working tree clean.
-  const snapshotPath = path.join(REPO_ROOT, "upstream-snapshot.json");
-  try {
-    const previous = JSON.parse(await readFile(snapshotPath, "utf8")) as SnapshotReport;
-    const sameContent =
-      JSON.stringify({ ...previous, generatedAt: "" }) ===
-      JSON.stringify({ ...snapshot, generatedAt: "" });
-    if (sameContent) snapshot.generatedAt = previous.generatedAt;
-  } catch {
-    // No readable previous snapshot: write a fresh one.
+  for (const run of runs) {
+    storeStyleHashes(stored, run.mapping, run.style);
   }
+  await writeFile(mappingPath, `${JSON.stringify(stored, null, 2)}\n`, "utf8");
 
-  await writeFile(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
+  for (const run of runs) {
+    const { style, mapping, results } = run;
+    const reportDir = path.join(REPO_ROOT, style.reportDir);
+    await mkdir(reportDir, { recursive: true });
 
-  // Generate structured class reference (classes.json + CLASSES.md) for humans and AI
-  const classCatalog = buildClassCatalog(mapping, results);
-  await writeFile(
-    path.join(REPO_ROOT, "classes.json"),
-    `${JSON.stringify(classCatalog, null, 2)}\n`,
-    "utf8"
-  );
-  await writeFile(
-    path.join(REPO_ROOT, "CLASSES.md"),
-    renderClassesMarkdown(mapping, classCatalog),
-    "utf8"
-  );
+    // Write upstream-snapshot.json report
+    const snapshot: SnapshotReport = {
+      generatedAt: new Date().toISOString(),
+      style: style.upstream,
+      components: Object.fromEntries(
+        results.map((result) => [
+          result.name,
+          {
+            upstreamHash: result.upstreamHash,
+            rules: Object.fromEntries(
+              result.rules.map((rule) => [
+                rule.sourceKey,
+                {
+                  selectors: rule.selectors,
+                  hash: rule.hash,
+                  drifted: rule.drifted,
+                },
+              ])
+            ),
+          },
+        ])
+      ),
+      warnings: run.warnings,
+    };
 
-  const totalRules = results.reduce((sum, r) => sum + r.rules.length, 0);
-  const totalDrifted = results.reduce(
-    (sum, r) => sum + r.rules.filter((rule) => rule.drifted).length,
-    0
-  );
-  console.log(
-    `Transformed ${results.length} UI component(s) and ${hookItems.length} auxiliary item(s): ${totalRules} CSS rule(s), ${guardCount} merge guard(s), ${childRuleCount} child rule(s), ${totalDrifted} drifted, ${allWarnings.length} warning(s).`
-  );
+    // Keep the previous timestamp when nothing else changed, so a run that
+    // changes no output leaves the working tree clean.
+    const snapshotPath = path.join(reportDir, "upstream-snapshot.json");
+    try {
+      const previous = JSON.parse(await readFile(snapshotPath, "utf8")) as SnapshotReport;
+      const sameContent =
+        JSON.stringify({ ...previous, generatedAt: "" }) ===
+        JSON.stringify({ ...snapshot, generatedAt: "" });
+      if (sameContent) snapshot.generatedAt = previous.generatedAt;
+    } catch {
+      // No readable previous snapshot: write a fresh one.
+    }
 
-  if (allWarnings.length > 0) {
-    console.warn("\nWarnings:");
-    for (const warning of allWarnings) {
-      console.warn(`  [${warning.component}] (${warning.kind}) ${warning.detail}`);
+    await writeFile(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
+
+    // Generate structured class reference (classes.json + CLASSES.md) for humans and AI
+    const classCatalog = buildClassCatalog(mapping, results);
+    await writeFile(
+      path.join(reportDir, "classes.json"),
+      `${JSON.stringify(classCatalog, null, 2)}\n`,
+      "utf8"
+    );
+    await writeFile(
+      path.join(reportDir, "CLASSES.md"),
+      renderClassesMarkdown(mapping, classCatalog, style),
+      "utf8"
+    );
+
+    const totalRules = results.reduce((sum, r) => sum + r.rules.length, 0);
+    const totalDrifted = results.reduce(
+      (sum, r) => sum + r.rules.filter((rule) => rule.drifted).length,
+      0
+    );
+    console.log(
+      `[${style.name}] Transformed ${results.length} UI component(s) and ${run.hookItems.length} auxiliary item(s): ${totalRules} CSS rule(s), ${run.guardCount} merge guard(s), ${run.childRuleCount} child rule(s), ${totalDrifted} drifted, ${run.warnings.length} warning(s).`
+    );
+
+    if (run.warnings.length > 0) {
+      console.warn(`\n[${style.name}] Warnings:`);
+      for (const warning of run.warnings) {
+        console.warn(`  [${warning.component}] (${warning.kind}) ${warning.detail}`);
+      }
     }
   }
 }

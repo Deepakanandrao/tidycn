@@ -315,7 +315,8 @@ function escapeMdCell(value: string): string {
 
 export function renderClassesMarkdown(
   mapping: MappingConfig,
-  catalog: ClassCatalog
+  catalog: ClassCatalog,
+  style: { itemPrefix: string; registryDir: string } = { itemPrefix: "", registryDir: "registry" }
 ): string {
   const lines: string[] = [
     "# Tidycn Class Reference",
@@ -359,7 +360,7 @@ export function renderClassesMarkdown(
     lines.push(`## ${meta.title}`);
     lines.push("");
     lines.push(
-      `Install: \`npx shadcn@latest add Deepakanandrao/tidycn/${name}\` · CSS: \`registry/styles/${name}.css\``
+      `Install: \`npx shadcn@latest add Deepakanandrao/tidycn/${style.itemPrefix}${name}\` · CSS: \`${style.registryDir}/styles/${name}.css\``
     );
     lines.push("");
     lines.push("| Class | Aliases | Type | Upstream Target | Meaning | Utilities |");
