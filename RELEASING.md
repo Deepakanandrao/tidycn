@@ -26,9 +26,11 @@ Some components depend on others (Dialog needs Button). In `registry.json` each 
 "registryDependencies": ["Deepakanandrao/tidycn/button#v0.2.0"]
 ```
 
+A component of the Rhea style depends on the Rhea component of the same release (`Deepakanandrao/tidycn/rhea/button#v0.2.0`).
+
 The transformer writes the tag from the `version` in the root `package.json`. A release sets that version, moves the dependencies to the new tag and tags the same commit. An item and its dependencies therefore always come from one release, also when someone installs an older tag.
 
-On `dev`, between releases, the dependencies keep pointing at the last release. Installing from `#dev` gives you the named component from `dev` and its dependencies from the last release.
+On `dev`, between releases, the dependencies keep pointing at the last release. Installing from `#dev` gives you the named component from `dev` and its dependencies from the last release. A style that is new on `dev` is not in the last release, so its components that depend on other components install from GitHub only after the next release.
 
 ## Cut a release
 
@@ -40,7 +42,7 @@ The workflow then:
 
 1. stops if the release token is missing, then checks out `dev` and confirms `main` can fast-forward to it,
 2. runs `node scripts/release.mjs <version>`, which sets the version, points the dependencies at the new tag, commits `release: v<version>` and creates the tag,
-3. runs typecheck, the transformer unit tests, the playground build, registry validation, the install test for all components and the style comparison against upstream,
+3. runs typecheck, the transformer unit tests and registry validation, then for each style (Nova and Rhea) the playground build, the install test for all components and the style comparison against upstream,
 4. pushes the tag, `dev` and `main` in one atomic push, which starts the site deploy.
 
 If a check fails, nothing is pushed.

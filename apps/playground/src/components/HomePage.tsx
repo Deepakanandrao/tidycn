@@ -117,7 +117,7 @@ export function HomePage({
             </div>
             <InstallCommand command={QUICK_INSTALL_CMD} className="max-w-2xl" />
             <p className="max-w-[58ch] text-body font-normal text-ink-muted">
-              For shadcn/ui projects on Base UI with the Nova preset, Tailwind CSS v4 and React 19.{" "}
+              For shadcn/ui projects on Base UI with the Nova or Rhea preset, Tailwind CSS v4 and React 19.{" "}
               <a href={href.docs("getting-started")} className="site-link">
                 Requirements
                 <span className="site-link-chevron">›</span>

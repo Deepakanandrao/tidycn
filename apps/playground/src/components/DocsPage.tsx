@@ -55,14 +55,16 @@ const DOCS: DocEntry[] = [
             A shadcn/ui project on Base UI. The Radix UI version of shadcn/ui is not supported.
           </li>
           <li>
-            The Nova preset. Tidycn is generated from shadcn&apos;s <code>base-nova</code> style,
-            so its components have the Nova look. In a project set up with another preset they
-            will not match the components you already have.
+            The Nova or the Rhea preset. Tidycn is generated from shadcn&apos;s{" "}
+            <code>base-nova</code> and <code>base-rhea</code> styles and publishes both. In a
+            project set up with another preset the components will not match the ones you already
+            have.
           </li>
           <li>Tailwind CSS v4 and React 19.</li>
         </ul>
-        <p>This command creates a new Vite project that meets all three:</p>
+        <p>One of these commands creates a new Vite project that meets all three:</p>
         <InstallCommand command="npx shadcn@latest init -t vite -b base -p nova" />
+        <InstallCommand command="npx shadcn@latest init -t vite -b base -p rhea" />
 
         <h2>Install a component</h2>
         <p>
@@ -84,6 +86,20 @@ const DOCS: DocEntry[] = [
         </p>
         <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/button --overwrite" />
 
+        <h2>Install the Rhea style</h2>
+        <p>
+          The commands above install the Nova style. For a project on the Rhea preset, put{" "}
+          <code>rhea/</code> in front of the name:
+        </p>
+        <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/rhea/button" />
+        <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/rhea/dialog" />
+        <p>
+          Both styles install the same files with the same <code>.tcn-*</code> class names and the
+          same props. Only the CSS rules behind the class names differ, so use one style in a
+          project. A Rhea component brings the Rhea version of the components it needs:{" "}
+          <code>rhea/dialog</code> brings <code>rhea/button</code>. This site shows the Nova style.
+        </p>
+
         <h2>Install a specific release</h2>
         <p>
           The commands above install the latest release. To stay on one release, add its tag. The
@@ -97,6 +113,9 @@ const DOCS: DocEntry[] = [
           stylesheet in one step. It installs CSS only, so you still add the components you use.
         </p>
         <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/tidycn-styles" />
+        <p>
+          For the Rhea style the item is <code>rhea/tidycn-styles</code>.
+        </p>
         <p>
           Tailwind keeps every one of these rules in your build, used or not. Read{" "}
           <a href={href.docs("trade-offs")}>the size numbers</a> before you install it.
@@ -378,7 +397,7 @@ export function Save() {
         <h2>Scope</h2>
         <ul>
           <li>Base UI only. There is no Radix UI version.</li>
-          <li>The Nova preset only. Other shadcn presets are not generated.</li>
+          <li>The Nova and Rhea presets only. Other shadcn presets are not generated.</li>
           <li>
             Upstream changes arrive through a reviewed pull request and a release, so Tidycn is
             behind shadcn/ui between an upstream change and the next release.
