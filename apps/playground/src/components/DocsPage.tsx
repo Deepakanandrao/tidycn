@@ -55,16 +55,17 @@ const DOCS: DocEntry[] = [
             A shadcn/ui project on Base UI. The Radix UI version of shadcn/ui is not supported.
           </li>
           <li>
-            The Nova or the Rhea preset. Tidycn is generated from shadcn&apos;s{" "}
-            <code>base-nova</code> and <code>base-rhea</code> styles and publishes both. In a
-            project set up with another preset the components will not match the ones you already
-            have.
+            The Nova, Rhea or Vega preset. Tidycn is generated from shadcn&apos;s{" "}
+            <code>base-nova</code>, <code>base-rhea</code> and <code>base-vega</code> styles and
+            publishes all three. In a project set up with another preset the components will not
+            match the ones you already have.
           </li>
           <li>Tailwind CSS v4 and React 19.</li>
         </ul>
         <p>One of these commands creates a new Vite project that meets all three:</p>
         <InstallCommand command="npx shadcn@latest init -t vite -b base -p nova" />
         <InstallCommand command="npx shadcn@latest init -t vite -b base -p rhea" />
+        <InstallCommand command="npx shadcn@latest init -t vite -b base -p vega" />
 
         <h2>Install a component</h2>
         <p>
@@ -86,18 +87,19 @@ const DOCS: DocEntry[] = [
         </p>
         <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/button --overwrite" />
 
-        <h2>Install the Rhea style</h2>
+        <h2>Install the Rhea or the Vega style</h2>
         <p>
-          The commands above install the Nova style. For a project on the Rhea preset, put{" "}
-          <code>rhea/</code> in front of the name:
+          The commands above install the Nova style. For a project on the Rhea or the Vega preset,
+          put <code>rhea/</code> or <code>vega/</code> in front of the name:
         </p>
         <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/rhea/button" />
-        <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/rhea/dialog" />
+        <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/vega/button" />
         <p>
-          Both styles install the same files with the same <code>.tcn-*</code> class names and the
-          same props. Only the CSS rules behind the class names differ, so use one style in a
-          project. A Rhea component brings the Rhea version of the components it needs:{" "}
-          <code>rhea/dialog</code> brings <code>rhea/button</code>. This site shows the Nova style.
+          All three styles install the same files with the same <code>.tcn-*</code> class names and
+          the same props. Only the CSS rules behind the class names differ, so use one style in a
+          project. A component brings the components it needs in its own style:{" "}
+          <code>rhea/dialog</code> brings <code>rhea/button</code>, and <code>vega/dialog</code>{" "}
+          brings <code>vega/button</code>. This site shows the Nova style.
         </p>
 
         <h2>Install a specific release</h2>
@@ -114,7 +116,8 @@ const DOCS: DocEntry[] = [
         </p>
         <InstallCommand command="npx shadcn@latest add Deepakanandrao/tidycn/tidycn-styles" />
         <p>
-          For the Rhea style the item is <code>rhea/tidycn-styles</code>.
+          For the Rhea style the item is <code>rhea/tidycn-styles</code>, and for the Vega style{" "}
+          <code>vega/tidycn-styles</code>.
         </p>
         <p>
           Tailwind keeps every one of these rules in your build, used or not. Read{" "}
@@ -397,7 +400,7 @@ export function Save() {
         <h2>Scope</h2>
         <ul>
           <li>Base UI only. There is no Radix UI version.</li>
-          <li>The Nova and Rhea presets only. Other shadcn presets are not generated.</li>
+          <li>The Nova, Rhea and Vega presets only. Other shadcn presets are not generated.</li>
           <li>
             Upstream changes arrive through a reviewed pull request and a release, so Tidycn is
             behind shadcn/ui between an upstream change and the next release.

@@ -5,7 +5,7 @@
 Track upstream `shadcn/ui` **Base UI** components (`@base-ui/react`), replace verbose multi-utility `className` and `cva()` strings with concise, Bootstrap-inspired `.tcn-*` classes, and publish the output as a valid shadcn GitHub Registry (`registry.json`).
 
 - **Primitive target (v1):** Base UI only (`@base-ui/react`).
-- **Styles:** One set of components per upstream style listed in `mapping.json` (`upstream.styles`): `base-nova` as `nova` and `base-rhea` as `rhea`. The styles are published side by side in the same registry (see section 7).
+- **Styles:** One set of components per upstream style listed in `mapping.json` (`upstream.styles`): `base-nova` as `nova`, `base-rhea` as `rhea` and `base-vega` as `vega`. The styles are published side by side in the same registry (see section 7).
 - **Distribution:** Direct GitHub Registry (`npx shadcn@latest add <owner>/tidycn/<component>`, or `<owner>/tidycn/<style>/<component>` for a style other than the default). No custom registry server required.
 
 ## 2. Class Naming & Prefix Convention
@@ -65,9 +65,9 @@ All code transformations must run through `ts-morph` driven by a version-control
 
 A user picks a style by the name they install. Nothing else changes for them.
 
-1. **One class name per component part, in every style.** `mapping.json` holds each `.tcn-*` name once. A style only decides which utilities stand behind the name, so the component code, the props and the class names are the same in Nova and in Rhea. A part that only one style has gets its name like any other.
+1. **One class name per component part, in every style.** `mapping.json` holds each `.tcn-*` name once. A style only decides which utilities stand behind the name, so the component code, the props and the class names are the same in Nova, Rhea and Vega. A part that only one style has gets its name like any other.
 2. **The default style keeps the plain names.** `upstream.defaultStyle` (`nova`) is published as `button`, from `registry/ui` and `registry/styles`, with its reports (`classes.json`, `CLASSES.md`, `upstream-snapshot.json`, `compare-report.json`) at the repository root. Adding a style must not change one byte of what the default style publishes.
-3. **Every other style has its own names and folder.** Style `rhea` is published as `rhea/button`, from `registry/rhea/ui` and `registry/rhea/styles`, with its reports in `registry/rhea`. Its full stylesheet is the item `rhea/tidycn-styles`.
+3. **Every other style has its own names and folder.** Style `rhea` is published as `rhea/button`, from `registry/rhea/ui` and `registry/rhea/styles`, with its reports in `registry/rhea`. Its full stylesheet is the item `rhea/tidycn-styles`. Style `vega` follows the same rule: `vega/button`, `registry/vega`, `vega/tidycn-styles`.
 4. **A component depends only on components of its own style.** `rhea/dialog` depends on `rhea/button`, never on `button`.
 5. **Hooks and lib files are published once.** They do not depend on the style. The transform stops if upstream ships a different hook or lib file in one of the styles.
 6. **Every check runs for every style.** The install test creates a project with the style's shadcn preset, and the style comparison compares each style with its own upstream style.

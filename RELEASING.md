@@ -26,7 +26,7 @@ Some components depend on others (Dialog needs Button). In `registry.json` each 
 "registryDependencies": ["Deepakanandrao/tidycn/button#v0.2.0"]
 ```
 
-A component of the Rhea style depends on the Rhea component of the same release (`Deepakanandrao/tidycn/rhea/button#v0.2.0`).
+A component of the Rhea or the Vega style depends on the component of its own style in the same release (`Deepakanandrao/tidycn/rhea/button#v0.2.0`, `Deepakanandrao/tidycn/vega/button#v0.2.0`).
 
 The transformer writes the tag from the `version` in the root `package.json`. A release sets that version, moves the dependencies to the new tag and tags the same commit. An item and its dependencies therefore always come from one release, also when someone installs an older tag.
 
@@ -42,7 +42,7 @@ The workflow then:
 
 1. stops if the release token is missing, then checks out `dev` and confirms `main` can fast-forward to it,
 2. runs `node scripts/release.mjs <version>`, which sets the version, points the dependencies at the new tag, commits `release: v<version>` and creates the tag,
-3. runs typecheck, the transformer unit tests and registry validation, then for each style (Nova and Rhea) the playground build, the install test for all components and the style comparison against upstream,
+3. runs typecheck, the transformer unit tests and registry validation, then for each style (Nova, Rhea and Vega) the playground build, the install test for all components and the style comparison against upstream,
 4. pushes the tag, `dev` and `main` in one atomic push, which starts the site deploy.
 
 If a check fails, nothing is pushed.
@@ -66,6 +66,12 @@ pnpm run playground:build
 pnpm run registry:validate
 pnpm run test:install -- --all
 pnpm run test:compare
+TIDYCN_STYLE=rhea pnpm run playground:build
+pnpm run test:install -- --all --style rhea
+pnpm run test:compare -- --style rhea
+TIDYCN_STYLE=vega pnpm run playground:build
+pnpm run test:install -- --all --style vega
+pnpm run test:compare -- --style vega
 git push --atomic origin v0.2.0 dev dev:main
 ```
 
