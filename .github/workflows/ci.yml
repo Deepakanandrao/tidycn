@@ -70,3 +70,15 @@ jobs:
 
       - name: Style comparison against upstream (Rhea)
         run: pnpm run test:compare -- --style rhea
+
+      # And for the Vega style, published as vega/<name>.
+      - name: Build playground (Vega)
+        run: pnpm run playground:build
+        env:
+          TIDYCN_STYLE: vega
+
+      - name: Install test (all components, Vega)
+        run: pnpm run test:install -- --all --style vega
+
+      - name: Style comparison against upstream (Vega)
+        run: pnpm run test:compare -- --style vega

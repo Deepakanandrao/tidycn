@@ -1,5 +1,5 @@
 /**
- * Tidycn publishes one set of components per upstream style (Nova, Rhea).
+ * Tidycn publishes one set of components per upstream style (Nova, Rhea, Vega).
  *
  * The class names are the same in every style: mapping.json holds each name
  * once. Only the utilities behind a name differ, so mapping.json stores one
