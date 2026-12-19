@@ -79,7 +79,7 @@ test("the default style comes first, whatever the order in mapping.json", () => 
 });
 
 test("a default style that is not listed is refused", () => {
-  assert.throws(() => resolveStyles({ ...UPSTREAM, defaultStyle: "vega" }), /defaultStyle "vega"/);
+  assert.throws(() => resolveStyles({ ...UPSTREAM, defaultStyle: "unlisted" }), /defaultStyle "unlisted"/);
 });
 
 test("a style name that would collide with a registry folder or break an address is refused", () => {
@@ -97,7 +97,7 @@ test("selectStyles returns every style by default and the named ones on request"
   assert.deepEqual(selectStyles(styles, undefined).map((style) => style.name), ["nova", "rhea"]);
   assert.deepEqual(selectStyles(styles, ["rhea"]).map((style) => style.name), ["rhea"]);
   assert.deepEqual(selectStyles(styles, ["base-rhea"]).map((style) => style.name), ["rhea"]);
-  assert.throws(() => selectStyles(styles, ["vega"]), /Unknown style "vega".*nova, rhea/);
+  assert.throws(() => selectStyles(styles, ["unlisted"]), /Unknown style "unlisted".*nova, rhea/);
 });
 
 test("mappingForStyle gives every rule the hash of that style", () => {
@@ -218,5 +218,5 @@ test("the scripts' copy of the layout agrees with resolveStyles", async () => {
   }
   assert.equal(helper.resolveStyle({ upstream: UPSTREAM }).name, "nova");
   assert.equal(helper.resolveStyle({ upstream: UPSTREAM }, "base-rhea").name, "rhea");
-  assert.throws(() => helper.resolveStyle({ upstream: UPSTREAM }, "vega"), /Unknown style "vega".*nova, rhea/);
+  assert.throws(() => helper.resolveStyle({ upstream: UPSTREAM }, "unlisted"), /Unknown style "unlisted".*nova, rhea/);
 });

@@ -116,6 +116,28 @@ jobs:
         continue-on-error: true
         run: pnpm run test:compare -- --style rhea --write-report
 
+      # And for the Vega style.
+      - name: Build playground (Vega)
+        id: build_vega
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run playground:build
+        env:
+          TIDYCN_STYLE: vega
+
+      - name: Install test (all components, Vega)
+        id: install_vega
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run test:install -- --all --style vega
+
+      # --write-report refreshes registry/vega/compare-report.json.
+      - name: Style comparison against upstream (Vega)
+        id: compare_vega
+        if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: pnpm run test:compare -- --style vega --write-report
+
       - name: Open Pull Request
         if: steps.upstream.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: peter-evans/create-pull-request@v7
@@ -127,7 +149,7 @@ jobs:
           body: |
             Automated sync against upstream `shadcn-ui/ui` commit `${{ steps.upstream.outputs.latest_sha }}`.
 
-            Re-ran `pnpm run sync` (Base UI `base-nova` and `base-rhea` styles) on `dev`. Checks run by this workflow:
+            Re-ran `pnpm run sync` (Base UI `base-nova`, `base-rhea` and `base-vega` styles) on `dev`. Checks run by this workflow:
 
             | Check | Result |
             | --- | --- |
@@ -140,7 +162,10 @@ jobs:
             | `TIDYCN_STYLE=rhea pnpm run playground:build` | ${{ steps.build_rhea.outcome }} |
             | `pnpm run test:install -- --all --style rhea` | ${{ steps.install_rhea.outcome }} |
             | `pnpm run test:compare -- --style rhea --write-report` | ${{ steps.compare_rhea.outcome }} |
+            | `TIDYCN_STYLE=vega pnpm run playground:build` | ${{ steps.build_vega.outcome }} |
+            | `pnpm run test:install -- --all --style vega` | ${{ steps.install_vega.outcome }} |
+            | `pnpm run test:compare -- --style vega --write-report` | ${{ steps.compare_vega.outcome }} |
 
             Pull requests opened by this workflow do not start the CI workflow, so the table above is the check result. Look at the workflow run for the log of anything that failed.
 
-            Review `upstream-snapshot.json` (Nova) and `registry/rhea/upstream-snapshot.json` (Rhea) for drifted hashes and warnings (unmapped slots, `merge-order`). Merging this into `dev` does not change what users install. That happens on the next release (see `RELEASING.md`).
+            Review `upstream-snapshot.json` (Nova), `registry/rhea/upstream-snapshot.json` (Rhea) and `registry/vega/upstream-snapshot.json` (Vega) for drifted hashes and warnings (unmapped slots, `merge-order`). Merging this into `dev` does not change what users install. That happens on the next release (see `RELEASING.md`).
